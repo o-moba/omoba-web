@@ -134,7 +134,8 @@ const nativeFixtures = [], profiles = [], checks = [], browserAccounts = [];
 let vkUser = "", behavior = "success", callbackUrl = "";
   await ready(apiOrigin + "/health/ready", api);
   await ready(origin + "/login", portal);
-  browser = await chromium.launch({ channel: "chrome", headless: true });
+  const executablePath = process.env.OMOBA_E2E_CHROMIUM;
+  browser = await chromium.launch({ ...(executablePath ? { executablePath } : { channel: "chrome" }), headless: true });
   const context = await browser.newContext({ locale: "ru-RU", viewport: { width: 852, height: 393 } });
   // No vendor analytics, frame or authorization request leaves this test.
   await context.route(url => url.origin !== origin, route => {
@@ -410,6 +411,26 @@ let vkUser = "", behavior = "success", callbackUrl = "";
   assert.match(await page.locator("[data-progress-follows-vk]").innerText(), progressNote, "/devices");
   checks.push("Devices explains linked-account recovery beside recovery codes");
   checks.push("game-first link clears old browser identity, reviews device and preserves signed current profile/progress");
+
+  // A brand-new install can create its own profile before reaching the lobby.
+  await context.clearCookies();
+  const firstKey = keyOf(randomBytes(32)), firstDevice = await enrollment(firstKey);
+  const firstTarget = "/connect?code=" + firstDevice.code;
+  vkUser = String(900000000 + Math.floor(Math.random() * 90000000));
+  await page.goto(origin + "/login?returnTo=" + encodeURIComponent(firstTarget));
+  await signIn("vkid", firstTarget);
+  await page.getByRole("button", { name: "Создать новый аккаунт OMOBA", exact: true }).click();
+  await page.getByRole("heading", { name: /Войти как .* на устройстве «Desktop»\?/ }).waitFor();
+  const freshProfile = (await me()).body.profile.profile_id;
+  assert.match(freshProfile, /^[a-f0-9]{64}$/);
+  assert.ok((await device(firstKey, firstDevice.e, "complete", freshProfile)).status >= 400);
+  await page.getByRole("button", { name: "Подтвердить вход", exact: true }).click();
+  await page.locator("[data-connect-done]").waitFor();
+  const completed = await device(firstKey, firstDevice.e, "complete", freshProfile);
+  assert.equal(completed.status, 200);
+  assert.equal(completed.body.account_region, "ru");
+  assert.equal(completed.body.profile_id, freshProfile);
+  checks.push("a fresh game install creates a RU profile and binds only the signed and approved enrollment key");
 
   await context.clearCookies();
   for (const [mode, reason] of [["cancelled", "cancelled"], ["foreign", "failed"], ["success", "provider_unavailable"]]) {

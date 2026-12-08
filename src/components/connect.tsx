@@ -10,6 +10,7 @@ import { ProgressFollowsVk, VkSignInButtons, fill, type SocialTicket } from '@/c
 import { SignInLegalNotice } from '@/components/legal';
 import { useContour } from '@/components/contour';
 import { canOfferIosReturn, iosReturnUrl } from '@/lib/ios-universal-links.mjs';
+import RegionalSignIn from './regional-sign-in';
 
 type Enrollment = { enrollment_id: string; public_key: string; label: string; expires_at: string; nickname?: string; profile_id?: string };
 type Phase =
@@ -27,7 +28,9 @@ export default function ConnectView({ signedIn, currentProfileId, socialTicket, 
   const { t, locale } = useLocale();
   const { features, market } = useMarket();
   const contour = useContour();
-  const raw = useSearchParams().get('code') || '';
+  const query = useSearchParams();
+  const raw = query.get('code') || '';
+  const emailFirst = query.get('method') === 'email';
   const code = CONNECT_CODE.test(raw) ? raw : null;
   const here = code ? '/connect?code=' + code : '/me';
   const [phase, setPhase] = useState<Phase>({ kind: 'idle' }), [busy, setBusy] = useState(false), [revision, setRevision] = useState(0);
@@ -49,7 +52,7 @@ export default function ConnectView({ signedIn, currentProfileId, socialTicket, 
   }
   useEffect(() => {
     setPhase({ kind: 'idle' });
-    if (!code || (!signedIn && !socialTicket)) return;
+    if (!code || emailFirst || (!signedIn && !socialTicket)) return;
     let live = true;
     setPhase({ kind: 'checking' });
     api<Enrollment>(signedIn ? 'me/devices/lookup' : 'auth/social/enrollment', 'POST', { code })
@@ -59,7 +62,7 @@ export default function ConnectView({ signedIn, currentProfileId, socialTicket, 
       })
       .catch(error => { if (live) setPhase(failed(error)); });
     return () => { live = false; };
-  }, [code, signedIn, currentProfileId, socialTicket, revision]);
+  }, [code, emailFirst, signedIn, currentProfileId, socialTicket, revision]);
   async function run(job: () => Promise<Phase>) {
     if (busy) return;
     setBusy(true);
@@ -74,13 +77,15 @@ export default function ConnectView({ signedIn, currentProfileId, socialTicket, 
   }
   const signIn = <>
     {features.vkSignIn ? <VkSignInButtons returnTo={here} /> : null}
+    <RegionalSignIn returnTo={here} device />
     <ProgressFollowsVk />
     <p className="muted separated"><Link href={portalLoginHref(here, features)}>{t('Connect your game instead')} →</Link></p>
   </>;
   let body: React.ReactNode;
   if (!code) body = <p role="alert" className="notice error">{t('This link has no valid device code. Open it again from the game.')}</p>;
+  else if (emailFirst) body = <RegionalSignIn returnTo={here} emailFirst device />;
   else if (phase.kind === 'approved' || phase.kind === 'attached') body = <p role="status" className="notice" data-connect-done>{phase.kind === 'approved' ? t('Done. Return to the game and confirm sign-in.') : t('Return to the game and confirm.')}</p>;
-  else if (phase.kind === 'expired') body = <p role="alert" className="notice error">{socialTicket && !signedIn ? t('The code or the VK confirmation expired. Start again in the game.') : t('The code expired. Start again in the game.')}</p>;
+  else if (phase.kind === 'expired') body = <p role="alert" className="notice error">{t('The code expired. Start again in the game.')}</p>;
   else if (phase.kind === 'conflict') body = <p role="status" className="notice">{t('This code is already linked. Return to the game and confirm.')}</p>;
   else if (phase.kind === 'fresh') body = <><p role="alert" className="notice">{features.vkSignIn ? t('For your security, sign in with VK again to confirm this device.') : t('Confirm sign-in through the game again.')}</p>{signIn}</>;
   else if (phase.kind === 'error') body = <div role="alert" className="notice error"><p>{phase.status === 429 ? t('Too many requests. Please wait a moment.') : t('The account service is unavailable. Please try again shortly.')}</p><button disabled={busy} onClick={() => setRevision(value => value + 1)}>{t('Try again')}</button></div>;
@@ -91,7 +96,7 @@ export default function ConnectView({ signedIn, currentProfileId, socialTicket, 
       body = <div className="device-confirm" data-connect-review>
         <h2>{signedIn
           ? fill(t('Sign in as {nickname} on the device “{label}”?'), { nickname: enrollment.nickname || '', label: enrollment.label })
-          : fill(t('Link VK “{name}” from the game on device “{label}”?'), { name: socialTicket!.display_name, label: enrollment.label })}</h2>
+          : fill(t(socialTicket?.provider && socialTicket.provider !== 'vk' ? 'Link {name} to the game on “{label}”?' : 'Link VK “{name}” from the game on device “{label}”?'), { name: socialTicket!.display_name, label: enrollment.label })}</h2>
         {!signedIn ? <p>{t('Your current game profile and progress will be kept. Continue here, then confirm the link in the game.')}</p> : null}
         <p>{t('Key fingerprint')}: <code>{fingerprint(enrollment.public_key)}</code></p>
         <p className="muted">{t('Compare it with the fingerprint shown in the game.')} {t('Expires at')} {new Date(enrollment.expires_at).toLocaleTimeString(locale)}</p>
@@ -104,6 +109,11 @@ export default function ConnectView({ signedIn, currentProfileId, socialTicket, 
           await api('auth/social/attach', 'POST', { code });
           return { kind: 'attached' };
         })}>{signedIn ? t('Confirm sign-in') : t('Continue')}</button>
+        {!signedIn ? <button disabled={busy} onClick={() => void run(async () => {
+          await api('auth/register', 'POST', { code });
+          window.location.assign(here);
+          return { kind: 'checking' };
+        })}>{t('Create a new OMOBA account')}</button> : null}
       </div>;
     }
   } else body = <><p>{t('Sign in to confirm this device.')}</p>{signIn}</>;

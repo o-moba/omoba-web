@@ -1,6 +1,6 @@
 import { timingSafeEqual } from 'node:crypto';
 import { isIP } from 'node:net';
-import { CONTOURS, CONTOUR_VARIABLE, DEV_ACCOUNT_API_ORIGIN, contourName, foreignOrigin, isLoopbackHost } from './contour.mjs';
+import { CONTOURS, CONTOUR_VARIABLE, DEV_ACCOUNT_API_ORIGIN, DEV_RU_ACCOUNT_API_ORIGIN, DEV_RU_PORTAL_ORIGIN, contourName, foreignOrigin, isLoopbackHost } from './contour.mjs';
 import { marketFeatures, marketName, paymentProviders } from './market-profile.mjs';
 
 export function portalConfig(env = process.env) {
@@ -72,17 +72,24 @@ export function assertPortalConfig(env = process.env) {
  * @param {Record<string, string | undefined>} env
  */
 function contourPortal(contour, origin, api, env) {
+  const market = marketName(env);
   for (const [label, url] of [['Portal origin', origin], ['Account API', api]]) {
     const foreign = foreignOrigin(contour, url);
     if (foreign) throw new Error(label + ' ' + url.origin + ' ' + foreign);
+    const suffix = /(?:^|\.)omoba\.(ru|io)$/.exec(url.hostname.replace(/\.$/, ''))?.[1];
+    if (suffix && (suffix === 'ru') !== (market === 'ru'))
+      throw new Error(label + ' belongs to a different account market');
   }
   if (contour !== 'dev') return;
-  if (origin.origin !== CONTOURS.dev.portal && !(isLoopbackHost(origin.hostname) && env.OMOBA_ALLOW_INSECURE_LOCAL === '1'))
-    throw new Error('Portal origin must be ' + CONTOURS.dev.portal + ' when ' + CONTOUR_VARIABLE + '=dev (loopback only with OMOBA_ALLOW_INSECURE_LOCAL=1)');
+  const portal = market === 'ru' ? DEV_RU_PORTAL_ORIGIN : CONTOURS.dev.portal;
+  const expectedApi = market === 'ru' ? DEV_RU_ACCOUNT_API_ORIGIN : DEV_ACCOUNT_API_ORIGIN;
+  if (origin.origin !== portal && !(isLoopbackHost(origin.hostname) && env.OMOBA_ALLOW_INSECURE_LOCAL === '1'))
+    throw new Error('Portal origin must be ' + portal + ' when ' + CONTOUR_VARIABLE + '=dev (loopback only with OMOBA_ALLOW_INSECURE_LOCAL=1)');
   const enabled = (env.OMOBA_ACCOUNT_MODE || 'enabled') === 'enabled';
   const localFixture = isLoopbackHost(api.hostname) && (!enabled || env.OMOBA_ALLOW_INSECURE_LOCAL === '1');
-  if (api.origin !== DEV_ACCOUNT_API_ORIGIN && !localFixture)
-    throw new Error('Account API must be ' + DEV_ACCOUNT_API_ORIGIN + ' when ' + CONTOUR_VARIABLE + '=dev (enabled loopback requires an explicit local fixture)');
+  const sameHostRu = market === 'ru' && isLoopbackHost(api.hostname) && env.OMOBA_TRUST_LOOPBACK_PROXY === '1';
+  if (api.origin !== expectedApi && !localFixture && !sameHostRu)
+    throw new Error('Account API must be ' + expectedApi + ' when ' + CONTOUR_VARIABLE + '=dev (enabled loopback requires a trusted RU ingress or explicit local fixture)');
   // The hosted dev API is reached through its ingress: accountRoute requires the key.
 }
 
@@ -100,20 +107,26 @@ export function accountIngressHeaders(env = process.env) {
 
 /**
  * Server-to-server headers of one Account API call: the ingress key (above) and,
- * with `OMOBA_TRUST_LOOPBACK_PROXY=1`, the player's address that the portal's own
- * ingress wrote into `X-Real-IP`, so per-IP limits stay per player. Null when that
- * address is required but missing or not an IP address (`trusted_ingress_required`).
- * @param {string | null | undefined} realIp the request's `X-Real-IP`
+ * with `OMOBA_TRUST_LOOPBACK_PROXY=1`, the player's address from the portal's
+ * trusted ingress, so geolocation and limits stay per player. Hosted Vercel uses
+ * its reserved header. The self-hosted ingress must overwrite `X-Real-IP`.
+ * @param {Pick<Headers, 'get'>} requestHeaders
  * @param {Record<string, string | undefined>} [env]
  * @returns {Record<string, string> | null}
  */
-export function accountUpstreamHeaders(realIp, env = process.env) {
-  const headers = { ...accountIngressHeaders(env) };
+export function accountUpstreamHeaders(requestHeaders, env = process.env) {
+  const headers = { ...accountIngressHeaders(env), 'X-Omoba-Account-Region': marketName(env) };
   if (env.OMOBA_TRUST_LOOPBACK_PROXY === '1') {
-    if (typeof realIp !== 'string' || !isIP(realIp)) return null;
+    const realIp = requestHeaders.get(env.VERCEL === '1' ? 'x-vercel-forwarded-for' : 'x-real-ip');
+    if (!realIp || !isIP(realIp)) return null;
     headers['X-Real-IP'] = realIp;
   }
   return headers;
+}
+
+/** @param {Pick<Headers, 'get'>} headers @param {'ru'|'global'|'cn'} [region] */
+export function matchesAccountRegion(headers, region = marketName()) {
+  return headers.get('x-omoba-account-region') === region;
 }
 
 export function safeEqual(a, b) {

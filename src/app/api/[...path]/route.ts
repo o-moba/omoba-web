@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { cookies } from 'next/headers';
 import { randomBytes } from 'node:crypto';
-import { accountUpstreamHeaders, allowedPath, cookieNames, cookieOptions, expireCookie, mutationAllowed, portalConfig, socialTicketBody } from '@/lib/security.mjs';
+import { accountUpstreamHeaders, allowedPath, cookieNames, cookieOptions, expireCookie, matchesAccountRegion, mutationAllowed, portalConfig, socialTicketBody } from '@/lib/security.mjs';
 import { marketFeatures, marketName, paymentProviders } from '@/lib/market-profile.mjs';
 import { CHECKOUT_COOKIE_SECONDS, CHECKOUT_PATH, PAYMENTS_PATH, attemptFinished, attemptId, checkoutAttempt, checkoutCookie, checkoutFingerprint, checkoutFinished, checkoutRequest, confirmationUrl, parseCheckoutCookie } from '@/lib/checkout-attempt.mjs';
 import { contourHostProblem, contourName, requestHostname } from '@/lib/contour.mjs';
@@ -20,7 +20,10 @@ async function handle(request: NextRequest, context: { params: Promise<{path:str
   const path = (await context.params).path.join('/');
   // Routes of a feature or payment provider this market does not serve (Ekza library,
   // Supporter, Solana or YooKassa, VK ID) are 404.
-  const allowed = allowedPath(path, request.method, features, providers);
+  const ticket = request.cookies.get(cookieNames(config.secure).social)?.value;
+  const regionalTicket = marketName() === 'global' && /^[a-f0-9]{64}$/.test(ticket || '')
+    && request.method === 'POST' && /^auth\/social\/(?:attach|ticket|enrollment)$/.test(path);
+  const allowed = allowedPath(path, request.method, features, providers) || regionalTicket;
   if (!config.accountEnabled) return fail(
     (path === 'csrf' && request.method === 'GET') || allowed ? 'account_service_disabled' : 'not_found',
     (path === 'csrf' && request.method === 'GET') || allowed ? 503 : 404,
@@ -60,7 +63,7 @@ async function handle(request: NextRequest, context: { params: Promise<{path:str
   }
   const token = jar.get(names.session)?.value;
   // Ingress key (non-loopback API only) and the player's X-Real-IP from the portal's own ingress.
-  const headers = accountUpstreamHeaders(request.headers.get('x-real-ip'));
+  const headers = accountUpstreamHeaders(request.headers);
   if (!headers) return fail('trusted_ingress_required',503);
   headers['Content-Type']='application/json';
   if (token) headers.Authorization='Bearer '+token;
@@ -88,9 +91,11 @@ async function handle(request: NextRequest, context: { params: Promise<{path:str
       ? {pair_id:pieces[0],poll_secret:pieces[1]} : undefined;
     if (path === 'auth/pairings') {
       if (pairing) {
-        try { await fetch(config.api+'/v1/auth/pairings/cancel', {method:'POST',headers,
-          body:JSON.stringify(pairing),cache:'no-store',redirect:'error',signal:AbortSignal.timeout(5000)}); }
-        catch { return fail('account_service_unavailable',503); }
+        try {
+          const cancellation = await fetch(config.api+'/v1/auth/pairings/cancel', {method:'POST',headers,
+            body:JSON.stringify(pairing),cache:'no-store',redirect:'error',signal:AbortSignal.timeout(5000)});
+          if (!matchesAccountRegion(cancellation.headers)) return fail('account_region_mismatch',502);
+        } catch { return fail('account_service_unavailable',503); }
       }
       body={};
     } else {
@@ -109,6 +114,7 @@ async function handle(request: NextRequest, context: { params: Promise<{path:str
       method:request.method, headers, body:rawStrictBody ?? (body ? JSON.stringify(body):undefined),
       cache:'no-store',redirect:'error',signal:AbortSignal.timeout(12000),
     });
+    if (!matchesAccountRegion(upstream.headers)) return fail('account_region_mismatch',502);
     const content=await upstream.text();
     if(content.length>2*1024*1024) return fail('invalid_service_response',502);
     let result:Record<string,unknown>;

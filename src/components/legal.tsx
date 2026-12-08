@@ -96,16 +96,22 @@ function DocumentBlock({ block }: { block: Block }) {
   }
 }
 
-// The documents are Russian (LR-04): their banner and edition line are part of the
-// document and stay Russian whatever the page language; other languages get a note.
-const DRAFT_BANNER = 'Проект — требует проверки юристом.';
-const DRAFT_DETAIL = 'Это черновик документа, а не действующая редакция: оператор заменит его текстом, согласованным с юристом, до публичного запуска.';
+const DOCUMENT_COPY = {
+  ru: { draft: 'Проект — требует проверки юристом.',
+    draftDetail: 'Это черновик документа, а не действующая редакция: оператор заменит его текстом, согласованным с юристом, до публичного запуска.',
+    version: 'Редакция', effective: 'действует с', pending: 'не вступила в силу' },
+  en: { draft: 'Draft for legal review.', draftDetail: 'This edition has no effective date.',
+    version: 'Version', effective: 'effective', pending: 'pending' },
+};
 
 /** A legal document page: `/privacy`, `/terms`, `/offer` (readable without sign-in). */
-export function LegalDocumentView({ name, document, siteUrl }: { name: LegalDocumentName; document: LegalDocument; siteUrl: string }) {
+export function LegalDocumentView({ name, document, siteUrl, language }: {
+  name: LegalDocumentName; document: LegalDocument; siteUrl: string; language: 'ru' | 'en';
+}) {
   const { t, locale } = useLocale();
+  const copy = DOCUMENT_COPY[language];
   const { meta, blocks } = document;
-  const effective = meta.effective ? new Date(meta.effective + 'T00:00:00Z').toLocaleDateString('ru-RU', { timeZone: 'UTC', dateStyle: 'long' }) : null;
+  const effective = meta.effective ? new Date(meta.effective + 'T00:00:00Z').toLocaleDateString(language, { timeZone: 'UTC', dateStyle: 'long' }) : null;
   return <div className="legal-page">
     <header className="legal-header">
       <Link href="/" className="legal-brand" aria-label={t('OMOBA player portal')}><Brand section={t('Player portal')} /></Link>
@@ -113,12 +119,12 @@ export function LegalDocumentView({ name, document, siteUrl }: { name: LegalDocu
       <LanguageSelector />
     </header>
     <main className="legal-main">
-      <article lang="ru" className="legal-document" data-legal-document={name} data-legal-version={meta.version} data-legal-status={meta.status}>
-        {meta.status === 'draft' ? <div className="notice legal-draft" role="note" data-legal-draft><strong>{DRAFT_BANNER}</strong> {DRAFT_DETAIL}</div> : null}
-        {locale !== 'ru' ? <p className="notice" lang={locale === 'zh' ? 'zh-CN' : locale}>{t('This document is available in Russian only.')}</p> : null}
+      <article lang={language} className="legal-document" data-legal-document={name} data-legal-version={meta.version} data-legal-status={meta.status}>
+        {meta.status === 'draft' ? <div className="notice legal-draft" role="note" data-legal-draft><strong>{copy.draft}</strong> {copy.draftDetail}</div> : null}
+        {language === 'ru' && locale !== 'ru' ? <p className="notice" lang={locale === 'zh' ? 'zh-CN' : locale}>{t('This document is available in Russian only.')}</p> : null}
         <h1>{meta.title}</h1>
         <p className="legal-meta" data-legal-meta>
-          Редакция <strong>{meta.version}</strong> · {effective ? <>действует с {effective}</> : <>не вступила в силу</>}
+          {copy.version} <strong>{meta.version}</strong> · {effective ? <>{copy.effective} {effective}</> : copy.pending}
           {meta.review ? <> · {meta.review}</> : null}
         </p>
         {blocks.map((block, index) => <DocumentBlock key={index} block={block} />)}

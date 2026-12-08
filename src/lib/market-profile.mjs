@@ -53,11 +53,12 @@ export const MARKET_PAYMENT_PROVIDERS = Object.freeze({
 /** Fallback page language when the player has not chosen one; null keeps negotiation. */
 export const MARKET_LOCALES = Object.freeze({ global: null, ru: "ru", cn: "zh" });
 
-/** A market without legal documents, links or age sign (global, cn). */
+/** A market without legal documents, links or age sign configured. */
 const NO_LEGAL = Object.freeze({
   version: null, offerVersion: null, privacy: null, terms: null, offer: null, delete: null, source: null,
   supportEmail: null, communityVk: null, communityTelegram: null, ageRating: null,
 });
+export const LEGAL_VERSION = /^[0-9a-z][0-9a-z.-]{0,31}$/;
 
 /**
  * Each market's legal documents, source link, player channels and age sign (LR-06,
@@ -273,6 +274,9 @@ export function marketProblems(env = process.env) {
   } catch (error) {
     problems.push(message(error));
   }
+  const legalVersion = env.OMOBA_GLOBAL_LEGAL_VERSION;
+  if (legalVersion && (!LEGAL_VERSION.test(legalVersion) || legalVersion.includes('..')))
+    problems.push('OMOBA_GLOBAL_LEGAL_VERSION must be a document version');
   // Where the landing is this portal's own home page, its "OMOBA website" links lead
   // there; another website would send players to another market's site (LR-22).
   try {
@@ -349,10 +353,13 @@ export function marketLocale(market) {
 
 /**
  * The market's legal table (`MARKET_LEGAL`); an unknown market has none (fail closed).
- * The one accessor pages and components use, so LR-68 can switch it to the runtime region.
  * @param {"global" | "ru" | "cn"} market
+ * @param {Record<string, string | undefined>} [env]
  */
-export function marketLegal(market) {
+export function marketLegal(market, env = process.env) {
+  const version = env.OMOBA_GLOBAL_LEGAL_VERSION;
+  if (market === 'global' && version && LEGAL_VERSION.test(version) && !version.includes('..'))
+    return { ...NO_LEGAL, version, privacy: '/privacy', terms: '/terms' };
   return Object.hasOwn(MARKET_LEGAL, market) ? MARKET_LEGAL[market] : NO_LEGAL;
 }
 

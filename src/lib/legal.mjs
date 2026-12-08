@@ -4,7 +4,7 @@
 // Every market value comes from `marketLegal` (market-profile.mjs); nothing here
 // compares markets. Portable: no framework, network or Node-only APIs.
 
-import { supporterLinks } from "./market-profile.mjs";
+import { LEGAL_VERSION, supporterLinks } from "./market-profile.mjs";
 
 /** The documents this portal serves, each at a fixed page. */
 export const LEGAL_PAGES = Object.freeze({ privacy: "/privacy", terms: "/terms", offer: "/offer" });
@@ -13,7 +13,7 @@ export const CONTACTS_PAGE = "/contacts";
 /** The public account-deletion page (O-15): a page of this portal, not a versioned document. */
 export const DELETION_PAGE = "/delete";
 /** A document version is also a folder name: lower case, digits, dots and dashes. */
-export const LEGAL_VERSION = /^[0-9a-z][0-9a-z.-]{0,31}$/;
+export { LEGAL_VERSION };
 const STATUSES = new Set(["draft", "final"]);
 const META_KEYS = new Set(["title", "version", "status", "effective", "review"]);
 

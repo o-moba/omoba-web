@@ -46,5 +46,5 @@ export function routeFeature(pathname: string): "ekza" | "supporter" | null;
 export function routeEnabled(pathname: string, features: { ekza: boolean; supporter: boolean }): boolean;
 export function navForMarket<T extends string | readonly [string, ...unknown[]]>(items: readonly T[], features: { ekza: boolean; supporter: boolean }): T[];
 export function marketLocale(market: Market): "ru" | "zh" | null;
-export function marketLegal(market: Market): MarketLegal;
+export function marketLegal(market: Market, env?: Record<string, string | undefined>): MarketLegal;
 export function marketLanding(market: Market): MarketLanding;

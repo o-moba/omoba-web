@@ -3,7 +3,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile, readdir } from 'node:fs/promises';
-import { MARKETS, MARKET_LEGAL, MARKET_PRESETS, marketLegal } from '../src/lib/market-profile.mjs';
+import { MARKETS, MARKET_LEGAL, MARKET_PRESETS, marketLegal, marketProblems } from '../src/lib/market-profile.mjs';
 import { DELETION_PAGE, LEGAL_DIR, LEGAL_PAGES, deletionPage, legalDocumentFile, legalDocumentVersion, legalLinks, legalPlainText, legalSourceUrl, parseInline, parseLegalDocument, signInNotice } from '../src/lib/legal.mjs';
 
 // Written out by hand from the game's scripts/markets.py `Legal` (ru), independent of the module.
@@ -85,6 +85,17 @@ test('source links: a release tag with a version, the repository without', () =>
   assert.equal(legalSourceUrl(ru), 'https://github.com/o-moba/omoba-bevy');
   for (const bad of ['../main', '0.45.0 ', 'v/1', '']) assert.equal(legalSourceUrl(ru, bad), bad ? null : 'https://github.com/o-moba/omoba-bevy', JSON.stringify(bad));
   assert.equal(legalSourceUrl(marketLegal('global'), '0.45.0'), null);
+});
+
+test('the international portal selects its own legal edition when configured', () => {
+  const env = { OMOBA_GLOBAL_LEGAL_VERSION: '2026.1' };
+  const edition = marketLegal('global', env);
+  assert.equal(legalDocumentFile('global', edition, 'privacy'), 'global/2026.1/privacy.md');
+  assert.equal(legalDocumentFile('global', edition, 'terms'), 'global/2026.1/terms.md');
+  assert.deepEqual(signInNotice(edition), { version: '2026.1', privacy: '/privacy', terms: '/terms' });
+  assert.equal(marketLegal('ru', env), MARKET_LEGAL.ru);
+  assert.equal(marketLegal('cn', env), MARKET_LEGAL.cn);
+  assert.ok(marketProblems({ OMOBA_GLOBAL_LEGAL_VERSION: '../ru/1' }).some(problem => problem.includes('OMOBA_GLOBAL_LEGAL_VERSION')));
 });
 
 test('the deletion page: ru only, its contact from the legal table, a placeholder without one', () => {

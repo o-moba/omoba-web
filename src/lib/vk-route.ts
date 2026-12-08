@@ -31,7 +31,7 @@ export function vkContext(request: NextRequest): VkContext | NextResponse {
 
 /** Server-to-server headers, as the BFF sends them (ingress key, trusted client IP). */
 export function upstreamHeaders(request: NextRequest): Record<string, string> | null {
-  return accountUpstreamHeaders(request.headers.get('x-real-ip'));
+  return accountUpstreamHeaders(request.headers);
 }
 
 /** A 302 that carries cookie changes; relative locations stay on the portal origin. */
@@ -43,7 +43,7 @@ export function redirectWith(location: string, origin: string, cookies: CookieCh
 }
 
 /** The widget's two POSTs use the same origin/CSRF proof as all portal mutations. */
-export async function vkJsonBody(request: NextRequest, context: VkContext, keys: readonly string[]) {
+export async function vkJsonBody(request: NextRequest, context: Pick<VkContext, 'config' | 'names'>, keys: readonly string[]) {
   if (!mutationAllowed(request.headers.get('origin'), context.config.origin,
     request.headers.get('x-csrf-token'), request.cookies.get(context.names.csrf)?.value)) return fail('csrf_rejected', 403);
   if (request.headers.get('content-type')?.split(';')[0].trim().toLowerCase() !== 'application/json') return fail('json_required', 400);

@@ -17,6 +17,8 @@ const match={result_id:id,ended_at:now,started_at:now,duration_ms:'120000',outco
 const history={matches:[{result_id:id,ended_at:now,duration_ms:'120000',outcome:'interrupted',won:null,rated:true,hero_class:'mage',avatar:null,kills:0,deaths:0,assists:0,damage_to_heroes:0,rating:null}],next_cursor:null,data_as_of:now};
 const unknown=[];
 const api=createServer((req,res)=>{
+  res.setHeader('X-Omoba-Account-Region', 'ru');
+
  const pathname=new URL(req.url,'http://localhost').pathname;
  let value;
  if(pathname==='/v1/me')value=account;

@@ -4,7 +4,7 @@ import { readFile } from 'node:fs/promises';
 import { stripTypeScriptTypes } from 'node:module';
 import {
   CONTOURS, CONTOUR_VARIABLE, DEFAULT_CONTOUR, contourHostProblem, contourName, isDevContourHost,
-  isProductionContourHost, requestHostname, robotsTxt,
+  isProductionContourHost, otherAccountLogin, requestHostname, robotsTxt,
 } from '../src/lib/contour.mjs';
 import { assertBuiltContour, assertContour, assertContourHost, contourProblems } from '../src/lib/contour-guard.mjs';
 import { ekzaConfig, studioOrigin } from '../src/lib/ekza-link.mjs';
@@ -16,6 +16,15 @@ import { DEV_LOCALE_COOKIE, LOCALE_COOKIE, localeCookie, localeCookieName, store
 const PROD = { registry: 'https://registry.ekza.io', studio: 'https://hub.ekza.io', portal: 'https://app.omoba.io', site: 'https://omoba.io' };
 const DEV = { registry: 'https://registry.dev.ekza.io', studio: 'https://hub.dev.ekza.io', portal: 'https://app.dev.omoba.io', site: 'https://dev.omoba.io' };
 const ORIGINS = { production: PROD, dev: DEV };
+
+test('links to the other account region stay within the same contour', () => {
+  assert.equal(otherAccountLogin('production', 'global'), 'https://omoba.ru/login');
+  assert.equal(otherAccountLogin('production', 'ru'), 'https://app.omoba.io/login');
+  assert.equal(otherAccountLogin('dev', 'global'), 'https://dev.omoba.ru/login');
+  assert.equal(otherAccountLogin('dev', 'ru'), 'https://app.dev.omoba.io/login');
+  assert.equal(otherAccountLogin('production', 'cn'), null);
+});
+
 const other = (contour) => (contour === 'production' ? 'dev' : 'production');
 // The production project's environment today (docs/vercel.md) and the dev project's.
 const PROD_PROJECT = { NODE_ENV: 'production', OMOBA_PORTAL_ORIGIN: PROD.portal, OMOBA_ACCOUNT_MODE: 'disabled' };

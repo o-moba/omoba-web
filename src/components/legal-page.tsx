@@ -8,7 +8,7 @@ import { ContactsView, LegalDocumentView } from '@/components/legal';
 import { deletionText } from '@/lib/deletion-translations';
 import { LEGAL_DIR, deletionPage, legalDocumentFile, legalDocumentVersion, parseLegalDocument, type LegalDocumentName } from '@/lib/legal.mjs';
 import { getLocale } from '@/lib/locale-server';
-import { assertMarket, marketLegal } from '@/lib/market-profile.mjs';
+import { assertMarket, marketLegal, marketLocale } from '@/lib/market-profile.mjs';
 import { contourSiteUrl } from '@/lib/navigation.mjs';
 
 /**
@@ -40,7 +40,9 @@ export async function legalMetadata(name: LegalDocumentName): Promise<Metadata> 
 export async function LegalPage({ name }: { name: LegalDocumentName }) {
   const document = await loadLegalDocument(name);
   if (!document) notFound();
-  return <LegalDocumentView name={name} document={document} siteUrl={contourSiteUrl()} />;
+  const { market } = assertMarket();
+  const language = marketLocale(market) === 'ru' ? 'ru' : 'en';
+  return <LegalDocumentView name={name} document={document} siteUrl={contourSiteUrl()} language={language} />;
 }
 
 /** The market's deletion page (`deletionPage`), or null where it has none (global, cn). */

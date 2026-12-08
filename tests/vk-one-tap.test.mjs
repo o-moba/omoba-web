@@ -41,7 +41,7 @@ test('widget completion exchanges server-side at the registered root and creates
     assert.equal(body.code_verifier, a.saved.verifier);
     assert.equal(body.state, a.configuration.state);
     assert.equal(body.register, true);
-    return Response.json({ state: 'signed_in', session_token: 'a'.repeat(64) });
+    return Response.json({ state: 'signed_in', session_token: 'a'.repeat(64) }, { headers: { 'X-Omoba-Account-Region': 'ru' } });
   });
   assert.equal(calls, 1);
   assert.equal(result.location, '/me');
@@ -54,7 +54,7 @@ test('game enrollment retains the native profile linking path instead of registe
   const a = attempt('/connect?code=ABCD2345');
   const result = await finish(a, async (_url, init) => {
     assert.equal('register' in JSON.parse(init.body), false);
-    return Response.json({ state: 'unlinked', social_ticket: 'c'.repeat(64) });
+    return Response.json({ state: 'unlinked', social_ticket: 'c'.repeat(64) }, { headers: { 'X-Omoba-Account-Region': 'ru' } });
   });
   assert.equal(result.location, '/connect?code=ABCD2345');
   assert.equal(result.cookies.set[0][0], names.social);

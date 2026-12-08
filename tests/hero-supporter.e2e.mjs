@@ -4,6 +4,7 @@ import { createServer } from 'node:http';
 import { spawn } from 'node:child_process';
 import { mkdir, writeFile } from 'node:fs/promises';
 import { chromium } from '@playwright/test';
+import { marketName } from '../src/lib/market-profile.mjs';
 
 const out = process.env.HERO_WEB_EVIDENCE || '.agent/tasks/hero-supporter/web';
 await mkdir(out, { recursive: true });
@@ -15,6 +16,8 @@ const records = Array.from({ length: 26 }, (_, i) => ({
 let mode = 'ready', releaseLoading, notifyLoading, upstreamCalls = 0;
 const loadingStarted = new Promise(resolve => { notifyLoading = resolve; });
 const upstream = createServer(async (req, res) => {
+  res.setHeader('X-Omoba-Account-Region', marketName());
+
   upstreamCalls++;
   const url = new URL(req.url, 'http://fixture.invalid');
   res.setHeader('Content-Type', 'application/json');

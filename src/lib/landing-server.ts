@@ -5,7 +5,7 @@ import { join } from 'node:path';
 import { MAX_CATALOG_BYTES, parseAssetCatalog } from './asset-catalog.mjs';
 import { verifyCatalogRevision } from './asset-catalog-server.mjs';
 import { pageReleases, type Release } from './releases.mjs';
-import { accountUpstreamHeaders, portalConfig } from './security.mjs';
+import { accountUpstreamHeaders, matchesAccountRegion, portalConfig } from './security.mjs';
 
 /** What the guest home claims, counted from the game's own data, never written by hand. */
 export type LandingFacts = { classes: number };
@@ -38,12 +38,12 @@ export async function landingReleases(): Promise<LandingReleases> {
   try {
     const config = portalConfig();
     if (!config.accountEnabled) return { releases: [], unavailable: false };
-    const forwarded = accountUpstreamHeaders((await headers()).get('x-real-ip'));
+    const forwarded = accountUpstreamHeaders(await headers());
     if (!forwarded) return { releases: [], unavailable: true };
     const response = await fetch(config.api + '/v1/releases', {
       headers: forwarded, cache: 'no-store', redirect: 'error', signal: AbortSignal.timeout(5000),
     });
-    if (!response.ok) return { releases: [], unavailable: true };
+    if (!response.ok || !matchesAccountRegion(response.headers)) return { releases: [], unavailable: true };
     return { releases: pageReleases(await response.json()), unavailable: false };
   } catch { return { releases: [], unavailable: true }; }
 }

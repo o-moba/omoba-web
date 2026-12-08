@@ -5,7 +5,7 @@
 // an unlinked ticket. No VK token, code or verifier is ever rendered, logged or
 // put into a portal URL; the attempt lives in one short HttpOnly cookie.
 import { createHash, randomBytes } from 'node:crypto';
-import { OPAQUE_SECRET, cookieOptions, expireCookie, safeEqual } from './security.mjs';
+import { OPAQUE_SECRET, cookieOptions, expireCookie, matchesAccountRegion, safeEqual } from './security.mjs';
 import { portalReturnTo } from './navigation.mjs';
 
 export const VK_AUTHORIZE_URL = 'https://id.vk.ru/authorize';
@@ -220,6 +220,7 @@ export async function vkCallback({ api, origin, names, features, query, cookie, 
       redirect: 'error',
       signal: AbortSignal.timeout(timeoutMs),
     });
+    if (!matchesAccountRegion(upstream.headers, 'ru')) return failure('unavailable');
     const text = await upstream.text();
     let json = null;
     if (text.length <= MAX_REPLY) try { json = JSON.parse(text); } catch {}

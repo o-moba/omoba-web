@@ -45,6 +45,8 @@ const RELEASES = [
 ];
 let releasesUp = true, calls = 0;
 const api = createServer(async (req, res) => {
+  res.setHeader('X-Omoba-Account-Region', 'ru');
+
   calls++;
   for await (const _ of req);
   const path = new URL(req.url, "http://127.0.0.1").pathname;
@@ -219,7 +221,7 @@ if (market === "ru") {
   });
 
   await run("browser: the guest home hydrates and fits a phone", RU, async ({ origin }) => {
-    const browser = await chromium.launch({ channel: "chrome", headless: true });
+    const browser = await chromium.launch({ ...(process.env.OMOBA_E2E_CHROMIUM ? { executablePath: process.env.OMOBA_E2E_CHROMIUM } : { channel: "chrome" }), headless: true });
     try {
       const errors = [];
       for (const viewport of [{ width: 1440, height: 1000 }, { width: 360, height: 800 }]) {

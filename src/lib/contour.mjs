@@ -7,6 +7,9 @@
 export const CONTOUR_VARIABLE = "OMOBA_CONTOUR";
 export const DEFAULT_CONTOUR = "production";
 export const DEV_ACCOUNT_API_ORIGIN = "https://account.dev.omoba.io";
+export const DEV_RU_ACCOUNT_API_ORIGIN = "https://account.dev.omoba.ru";
+export const DEV_RU_PORTAL_ORIGIN = "https://dev.omoba.ru";
+export const RU_PORTAL_ORIGIN = "https://omoba.ru";
 
 /**
  * The only hosted origins each contour may talk to, serve from or link to.
@@ -30,8 +33,16 @@ export const CONTOURS = Object.freeze({
   }),
 });
 
+/** Fixed login page for the other account region within the same contour.
+ * @param {"production" | "dev"} contour @param {"global" | "ru" | "cn"} market */
+export function otherAccountLogin(contour, market) {
+  if (market === "global") return (contour === "dev" ? DEV_RU_PORTAL_ORIGIN : RU_PORTAL_ORIGIN) + "/login";
+  if (market === "ru") return CONTOURS[contour].portal + "/login";
+  return null;
+}
+
 /** DNS zones whose hosts belong to production unless they are dev-contour hosts. */
-const PRODUCTION_ZONES = ["omoba.io", "ekza.io"];
+const PRODUCTION_ZONES = ["omoba.io", "omoba.ru", "ekza.io"];
 const LOOPBACK = new Set(["127.0.0.1", "localhost", "[::1]"]);
 
 /** Lower-case, without a trailing dot; anything but a string is "". @param {unknown} hostname */
@@ -50,7 +61,7 @@ export function isLoopbackHost(hostname) {
  * @param {unknown} hostname
  */
 export function isDevContourHost(hostname) {
-  return /(^|\.)dev\.(omoba|ekza)\.io$/.test(normalHost(hostname));
+  return /(^|\.)dev\.(omoba\.(io|ru)|ekza\.io)$/.test(normalHost(hostname));
 }
 
 /**
