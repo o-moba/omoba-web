@@ -1,0 +1,356 @@
+{
+  "bounds": {
+    "max": [
+      86.83961486816406,
+      86.83961486816406
+    ],
+    "min": [
+      -86.83961486816406,
+      -86.83961486816406
+    ]
+  },
+  "geometryId": "verdant-confluence-compact-v2",
+  "lanes": [
+    [
+      [
+        -63.639610290527344,
+        -63.639610290527344
+      ],
+      [
+        -77.23960876464844,
+        -63.639610290527344
+      ],
+      [
+        -77.23960876464844,
+        77.23960876464844
+      ],
+      [
+        77.23960876464844,
+        77.23960876464844
+      ],
+      [
+        63.639610290527344,
+        77.23960876464844
+      ],
+      [
+        63.639610290527344,
+        63.639610290527344
+      ]
+    ],
+    [
+      [
+        -63.639610290527344,
+        -63.639610290527344
+      ],
+      [
+        63.639610290527344,
+        63.639610290527344
+      ]
+    ],
+    [
+      [
+        -63.639610290527344,
+        -63.639610290527344
+      ],
+      [
+        -63.639610290527344,
+        -77.23960876464844
+      ],
+      [
+        -77.23960876464844,
+        -77.23960876464844
+      ],
+      [
+        77.23960876464844,
+        -77.23960876464844
+      ],
+      [
+        77.23960876464844,
+        63.639610290527344
+      ],
+      [
+        63.639610290527344,
+        63.639610290527344
+      ]
+    ]
+  ],
+  "sculptureSlot": [
+    16.209430694580078,
+    -53.05093765258789
+  ],
+  "targets": [
+    {
+      "instanceKey": "environment.glb:lantern / 0001",
+      "kind": "decoration",
+      "lane": null,
+      "position": [
+        -78.83961486816406,
+        -48.439613342285156
+      ],
+      "referenceFile": "client/assets/map-props/calyx-lantern.glb",
+      "requirementId": "verdant.map.lantern-green",
+      "team": "green",
+      "tier": 0
+    },
+    {
+      "instanceKey": "top_green_outer",
+      "kind": "tower",
+      "lane": "top",
+      "position": [
+        -77.23960876464844,
+        30.331085205078125
+      ],
+      "referenceFile": "client/assets/verdant/watchtower_green.glb",
+      "requirementId": "verdant.map.top-green-outer",
+      "team": "green",
+      "tier": 0
+    },
+    {
+      "instanceKey": "top_blue_outer",
+      "kind": "tower",
+      "lane": "top",
+      "position": [
+        -3.1310577392578125,
+        77.23960876464844
+      ],
+      "referenceFile": "client/assets/verdant/watchtower_blue.glb",
+      "requirementId": "verdant.map.top-blue-outer",
+      "team": "blue",
+      "tier": 0
+    },
+    {
+      "instanceKey": "mid_green_outer",
+      "kind": "tower",
+      "lane": "mid",
+      "position": [
+        -22.910259246826172,
+        -22.910259246826172
+      ],
+      "referenceFile": "client/assets/verdant/watchtower_green.glb",
+      "requirementId": "verdant.map.mid-green-outer",
+      "team": "green",
+      "tier": 0
+    },
+    {
+      "instanceKey": "mid_blue_outer",
+      "kind": "tower",
+      "lane": "mid",
+      "position": [
+        22.910263061523438,
+        22.910263061523438
+      ],
+      "referenceFile": "client/assets/verdant/watchtower_blue.glb",
+      "requirementId": "verdant.map.mid-blue-outer",
+      "team": "blue",
+      "tier": 0
+    },
+    {
+      "instanceKey": "bot_green_outer",
+      "kind": "tower",
+      "lane": "bot",
+      "position": [
+        3.1310882568359375,
+        -77.23960876464844
+      ],
+      "referenceFile": "client/assets/verdant/watchtower_green.glb",
+      "requirementId": "verdant.map.bot-green-outer",
+      "team": "green",
+      "tier": 0
+    },
+    {
+      "instanceKey": "bot_blue_outer",
+      "kind": "tower",
+      "lane": "bot",
+      "position": [
+        77.23960876464844,
+        -30.331100463867188
+      ],
+      "referenceFile": "client/assets/verdant/watchtower_blue.glb",
+      "requirementId": "verdant.map.bot-blue-outer",
+      "team": "blue",
+      "tier": 0
+    },
+    {
+      "instanceKey": "base_green",
+      "kind": "nexus",
+      "lane": null,
+      "position": [
+        -63.639610290527344,
+        -63.639610290527344
+      ],
+      "referenceFile": "client/assets/verdant/sanctuary_green.glb",
+      "requirementId": "verdant.map.base-green",
+      "team": "green",
+      "tier": 0
+    },
+    {
+      "instanceKey": "base_blue",
+      "kind": "nexus",
+      "lane": null,
+      "position": [
+        63.639610290527344,
+        63.639610290527344
+      ],
+      "referenceFile": "client/assets/verdant/sanctuary_blue.glb",
+      "requirementId": "verdant.map.base-blue",
+      "team": "blue",
+      "tier": 0
+    },
+    {
+      "instanceKey": "top_green_inner",
+      "kind": "tower",
+      "lane": "top",
+      "position": [
+        -77.23960876464844,
+        -3.2847518920898438
+      ],
+      "referenceFile": "client/assets/verdant/watchtower_green.glb",
+      "requirementId": "verdant.map.top-green-inner",
+      "team": "green",
+      "tier": 1
+    },
+    {
+      "instanceKey": "top_blue_inner",
+      "kind": "tower",
+      "lane": "top",
+      "position": [
+        23.761611938476562,
+        77.23960876464844
+      ],
+      "referenceFile": "client/assets/verdant/watchtower_blue.glb",
+      "requirementId": "verdant.map.top-blue-inner",
+      "team": "blue",
+      "tier": 1
+    },
+    {
+      "instanceKey": "mid_green_inner",
+      "kind": "tower",
+      "lane": "mid",
+      "position": [
+        -35.63818359375,
+        -35.63818359375
+      ],
+      "referenceFile": "client/assets/verdant/watchtower_green.glb",
+      "requirementId": "verdant.map.mid-green-inner",
+      "team": "green",
+      "tier": 1
+    },
+    {
+      "instanceKey": "mid_blue_inner",
+      "kind": "tower",
+      "lane": "mid",
+      "position": [
+        35.63817596435547,
+        35.63817596435547
+      ],
+      "referenceFile": "client/assets/verdant/watchtower_blue.glb",
+      "requirementId": "verdant.map.mid-blue-inner",
+      "team": "blue",
+      "tier": 1
+    },
+    {
+      "instanceKey": "bot_green_inner",
+      "kind": "tower",
+      "lane": "bot",
+      "position": [
+        -23.76158905029297,
+        -77.23960876464844
+      ],
+      "referenceFile": "client/assets/verdant/watchtower_green.glb",
+      "requirementId": "verdant.map.bot-green-inner",
+      "team": "green",
+      "tier": 1
+    },
+    {
+      "instanceKey": "bot_blue_inner",
+      "kind": "tower",
+      "lane": "bot",
+      "position": [
+        77.23960876464844,
+        3.2847213745117188
+      ],
+      "referenceFile": "client/assets/verdant/watchtower_blue.glb",
+      "requirementId": "verdant.map.bot-blue-inner",
+      "team": "blue",
+      "tier": 1
+    },
+    {
+      "instanceKey": "top_green_nexus",
+      "kind": "tower",
+      "lane": "top",
+      "position": [
+        -77.23960876464844,
+        -50.34693145751953
+      ],
+      "referenceFile": "client/assets/verdant/watchtower_green.glb",
+      "requirementId": "verdant.map.top-green-nexus",
+      "team": "green",
+      "tier": 2
+    },
+    {
+      "instanceKey": "top_blue_nexus",
+      "kind": "tower",
+      "lane": "top",
+      "position": [
+        64.10060119628906,
+        77.23960876464844
+      ],
+      "referenceFile": "client/assets/verdant/watchtower_blue.glb",
+      "requirementId": "verdant.map.top-blue-nexus",
+      "team": "blue",
+      "tier": 2
+    },
+    {
+      "instanceKey": "mid_green_nexus",
+      "kind": "tower",
+      "lane": "mid",
+      "position": [
+        -53.457271575927734,
+        -53.457271575927734
+      ],
+      "referenceFile": "client/assets/verdant/watchtower_green.glb",
+      "requirementId": "verdant.map.mid-green-nexus",
+      "team": "green",
+      "tier": 2
+    },
+    {
+      "instanceKey": "mid_blue_nexus",
+      "kind": "tower",
+      "lane": "mid",
+      "position": [
+        53.457275390625,
+        53.457275390625
+      ],
+      "referenceFile": "client/assets/verdant/watchtower_blue.glb",
+      "requirementId": "verdant.map.mid-blue-nexus",
+      "team": "blue",
+      "tier": 2
+    },
+    {
+      "instanceKey": "bot_green_nexus",
+      "kind": "tower",
+      "lane": "bot",
+      "position": [
+        -64.10060119628906,
+        -77.23960876464844
+      ],
+      "referenceFile": "client/assets/verdant/watchtower_green.glb",
+      "requirementId": "verdant.map.bot-green-nexus",
+      "team": "green",
+      "tier": 2
+    },
+    {
+      "instanceKey": "bot_blue_nexus",
+      "kind": "tower",
+      "lane": "bot",
+      "position": [
+        77.23960876464844,
+        50.346900939941406
+      ],
+      "referenceFile": "client/assets/verdant/watchtower_blue.glb",
+      "requirementId": "verdant.map.bot-blue-nexus",
+      "team": "blue",
+      "tier": 2
+    }
+  ]
+}
