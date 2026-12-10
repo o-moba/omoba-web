@@ -325,6 +325,7 @@ export default function CreatorCatalog({ catalog, siteUrl=DEFAULT_SITE_URL, stud
           <Brand section={t("Creators")} />
         </a>
         <nav aria-label={t("Creator navigation")}>
+          <Link href="/creators/map" prefetch={false}>{locale === "ru" ? "Карта для авторов" : "Creator map"}</Link>
           <Link href="/workshop" prefetch={false}>{t("Build a class")}</Link>
           <Link href="/market">{t("Market")}</Link>
           <a href={siteUrl}>{t("About the game ↗")}</a>
