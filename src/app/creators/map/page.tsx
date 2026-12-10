@@ -7,6 +7,7 @@ import { registryRequest } from "@/lib/market-server.mjs";
 import map from "@/lib/verdant-creator-map.json";
 import CreatorMap, { type PublishedVisual } from "@/components/creator-map";
 import "../creators.css";
+import "../../market/market.css";
 import "./map.css";
 
 export const metadata: Metadata = {

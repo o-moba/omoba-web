@@ -5,6 +5,8 @@ import { useRouter } from "next/navigation";
 import { type MouseEvent, useEffect, useRef, useState, useTransition } from "react";
 import { Brand } from "@/components/brand";
 import { LanguageSelector, useLocale } from "@/components/locale-provider";
+import MapModelLibrary from "@/components/map-model-library";
+import { MAP_DRAFT_KEY, draftDocument, parseMapDraft, type MapDraft } from "@/lib/creator-map-models";
 import map from "@/lib/verdant-creator-map.json";
 
 export type PublishedVisual = { requirementId: string; name: string; credit: string; license: string };
@@ -25,8 +27,8 @@ function mapPoint([x, z]: number[]) {
   ];
 }
 
-function ArenaPaths({ groups, selectedId, placement }: {
-  groups: Group[]; selectedId: string; placement: Placement | null;
+function ArenaPaths({ groups, selectedId, placement, draft }: {
+  groups: Group[]; selectedId: string; placement: Placement | null; draft: MapDraft;
 }) {
   const canvas = useRef<HTMLCanvasElement>(null);
   useEffect(() => {
@@ -58,12 +60,13 @@ function ArenaPaths({ groups, selectedId, placement }: {
     }
     for (const group of groups) {
       const selected = group.requirementId === selectedId;
-      context.fillStyle = groupColors[group.kind];
-      context.globalAlpha = selected ? 0.95 : 0.34;
+      const customized = Boolean(draft[group.requirementId]);
+      context.fillStyle = customized ? "#ffd78a" : groupColors[group.kind];
+      context.globalAlpha = selected || customized ? 0.95 : 0.34;
       for (const point of group.placements) {
         const [x, y] = mapPoint(point.position);
         context.beginPath();
-        context.arc(x, y, selected ? 0.65 : 0.32, 0, Math.PI * 2);
+        context.arc(x, y, selected || customized ? 0.65 : 0.32, 0, Math.PI * 2);
         context.fill();
       }
     }
@@ -77,7 +80,7 @@ function ArenaPaths({ groups, selectedId, placement }: {
       context.stroke();
     }
     context.globalAlpha = 1;
-  }, [groups, placement, selectedId]);
+  }, [groups, placement, selectedId, draft]);
   return <canvas aria-hidden="true" ref={canvas} width="600" height="600" />;
 }
 
@@ -90,6 +93,9 @@ export default function CreatorMap({ visuals, studio }: {
   const [selectedId, setSelectedId] = useState(map.targets[0].requirementId);
   const [pickedPlacement, setPickedPlacement] = useState<Placement | null>(null);
   const [pending, startTransition] = useTransition();
+  const [libraryVersion, refreshLibrary] = useState(0);
+  const [draft, setDraft] = useState<MapDraft>({});
+  const [stored, setStored] = useState(true);
   const router = useRouter();
   const targets = map.targets.filter(target => kind === "all" || target.kind === kind);
   const groups = map.groups.filter(group => kind === "all" || group.kind === kind);
@@ -97,6 +103,45 @@ export default function CreatorMap({ visuals, studio }: {
   const selected = options.find(target => target.requirementId === selectedId) ?? options[0];
   const selectedGroup = "placements" in selected ? selected : null;
   const published = visuals?.find(visual => visual.requirementId === selected.requirementId);
+  const draftSize = Object.keys(draft).length;
+  useEffect(() => {
+    try { setDraft(parseMapDraft(localStorage.getItem(MAP_DRAFT_KEY))); }
+    catch { setStored(false); }
+    function sync(event: StorageEvent) {
+      if (event.key === MAP_DRAFT_KEY) setDraft(parseMapDraft(event.newValue));
+    }
+    window.addEventListener("storage", sync);
+    return () => window.removeEventListener("storage", sync);
+  }, []);
+
+  function saveModel(sha: string | null) {
+    let updated = { ...draft };
+    // Merge the most recent other-tab choices before changing one target.
+    if (stored) {
+      try { updated = parseMapDraft(localStorage.getItem(MAP_DRAFT_KEY)); }
+      catch { /* Continue with the in-memory draft. */ }
+    }
+    if (sha) updated[selected.requirementId] = sha;
+    else delete updated[selected.requirementId];
+    try {
+      localStorage.setItem(MAP_DRAFT_KEY, JSON.stringify(draftDocument(updated)));
+      setStored(true);
+    } catch {
+      setStored(false);
+    }
+    setDraft(updated);
+  }
+
+  function downloadDraft() {
+    const url = URL.createObjectURL(new Blob([JSON.stringify(draftDocument(draft), null, 2) + "\n"], {
+      type: "application/json",
+    }));
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = "verdant-map-draft.json";
+    link.click();
+    window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+  }
   const names: Record<Kind, string> = {
     all: ru ? "Все объекты" : "All objects",
     tree: ru ? "Деревья" : "Trees",
@@ -179,7 +224,7 @@ export default function CreatorMap({ visuals, studio }: {
               ))}
             </div>
             <div className="creator-map-arena" onClick={choosePlacement}>
-              <ArenaPaths groups={groups} selectedId={selected.requirementId} placement={pickedPlacement} />
+              <ArenaPaths groups={groups} selectedId={selected.requirementId} placement={pickedPlacement} draft={draft} />
               {targets.map(target => {
                 const [x, y] = mapPoint(target.position);
                 const isSelected = target.requirementId === selected.requirementId;
@@ -187,7 +232,7 @@ export default function CreatorMap({ visuals, studio }: {
                 return (
                   <button
                     key={target.requirementId} type="button" className="creator-map-marker"
-                    data-kind={target.kind} data-team={target.team} aria-label={name}
+                    data-kind={target.kind} data-team={target.team} data-draft={Boolean(draft[target.requirementId])} aria-label={name}
                     title={name} aria-pressed={isSelected} onClick={() => choose(target.requirementId)}
                     style={{ left: `${x}%`, top: `${y}%` }}
                   ><span aria-hidden="true" /></button>
@@ -202,6 +247,18 @@ export default function CreatorMap({ visuals, studio }: {
                 ><span aria-hidden="true" /></Link>
               )}
             </div>
+            {draftSize > 0 && <div className="creator-map-draft">
+              <div aria-live="polite">
+                <strong>{ru ? "Мой черновик карты" : "My map draft"}</strong>
+                <p>{ru ? `Выбрано замен — ${draftSize}. Они отмечены золотым.` :
+                  `Replacements selected: ${draftSize}. Marked in gold.`}</p>
+                {!stored && <p>{ru ? "Черновик доступен до закрытия страницы." :
+                  "The draft is available until you close this page."}</p>}
+              </div>
+              <button type="button" className="creator-map-refresh" onClick={downloadDraft}>
+                {ru ? "Скачать черновик" : "Download draft"}
+              </button>
+            </div>}
           </section>
           <aside className="creator-map-detail">
             <label htmlFor="creator-map-object">{ru ? "Объект или группа" : "Object or group"}</label>
@@ -251,9 +308,14 @@ export default function CreatorMap({ visuals, studio }: {
               {ru ? "Предложить модель в Ekza Hub" : "Propose a model in Ekza Hub"}
             </a> : <p>{ru ? "Ekza Hub сейчас недоступен." : "Ekza Hub is currently unavailable."}</p>}
             <button type="button" className="creator-map-refresh" disabled={pending}
-              onClick={() => startTransition(() => router.refresh())}>
+              onClick={() => {
+                refreshLibrary(version => version + 1);
+                startTransition(() => router.refresh());
+              }}>
               {pending ? (ru ? "Обновляем…" : "Refreshing…") : (ru ? "Обновить статус" : "Refresh status")}
             </button>
+            <MapModelLibrary key={selected.requirementId + ":" + libraryVersion}
+              requirement={selected.requirementId} ru={ru} saved={draft[selected.requirementId]} onSave={saveModel} />
           </aside>
         </div>
       </main>
