@@ -2,15 +2,20 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useEffect, useRef, useState, useTransition } from "react";
+import { type MouseEvent, useEffect, useRef, useState, useTransition } from "react";
 import { Brand } from "@/components/brand";
 import { LanguageSelector, useLocale } from "@/components/locale-provider";
 import map from "@/lib/verdant-creator-map.json";
 
 export type PublishedVisual = { requirementId: string; name: string; credit: string; license: string };
 type Target = (typeof map.targets)[number];
-type Kind = "all" | "decoration" | "tower" | "nexus";
+type Group = (typeof map.groups)[number];
+type Placement = Group["placements"][number];
+type Kind = "all" | "tree" | "vegetation" | "rock" | "decoration" | "tower" | "nexus";
 const REFERENCE_REVISION = "c42f5df647020d4b8e5b984082a5be9a942f1d6f";
+const groupColors: Record<string, string> = {
+  tree: "#a9e07e", vegetation: "#73c7a6", rock: "#c5c6e0", decoration: "#eac595",
+};
 
 function mapPoint([x, z]: number[]) {
   const { min, max } = map.bounds;
@@ -20,7 +25,9 @@ function mapPoint([x, z]: number[]) {
   ];
 }
 
-function ArenaPaths() {
+function ArenaPaths({ groups, selectedId, placement }: {
+  groups: Group[]; selectedId: string; placement: Placement | null;
+}) {
   const canvas = useRef<HTMLCanvasElement>(null);
   useEffect(() => {
     const context = canvas.current?.getContext("2d");
@@ -49,7 +56,28 @@ function ArenaPaths() {
       context.strokeStyle = color;
       paths.forEach(path => context.stroke(path));
     }
-  }, []);
+    for (const group of groups) {
+      const selected = group.requirementId === selectedId;
+      context.fillStyle = groupColors[group.kind];
+      context.globalAlpha = selected ? 0.95 : 0.34;
+      for (const point of group.placements) {
+        const [x, y] = mapPoint(point.position);
+        context.beginPath();
+        context.arc(x, y, selected ? 0.65 : 0.32, 0, Math.PI * 2);
+        context.fill();
+      }
+    }
+    if (placement) {
+      const [x, y] = mapPoint(placement.position);
+      context.globalAlpha = 1;
+      context.strokeStyle = "#fff2cc";
+      context.lineWidth = 0.35;
+      context.beginPath();
+      context.arc(x, y, 1.25, 0, Math.PI * 2);
+      context.stroke();
+    }
+    context.globalAlpha = 1;
+  }, [groups, placement, selectedId]);
   return <canvas aria-hidden="true" ref={canvas} width="600" height="600" />;
 }
 
@@ -60,18 +88,26 @@ export default function CreatorMap({ visuals, studio }: {
   const ru = locale === "ru";
   const [kind, setKind] = useState<Kind>("all");
   const [selectedId, setSelectedId] = useState(map.targets[0].requirementId);
+  const [pickedPlacement, setPickedPlacement] = useState<Placement | null>(null);
   const [pending, startTransition] = useTransition();
   const router = useRouter();
   const targets = map.targets.filter(target => kind === "all" || target.kind === kind);
-  const selected = targets.find(target => target.requirementId === selectedId) ?? targets[0];
+  const groups = map.groups.filter(group => kind === "all" || group.kind === kind);
+  const options = [...targets, ...groups];
+  const selected = options.find(target => target.requirementId === selectedId) ?? options[0];
+  const selectedGroup = "placements" in selected ? selected : null;
   const published = visuals?.find(visual => visual.requirementId === selected.requirementId);
   const names: Record<Kind, string> = {
     all: ru ? "Все объекты" : "All objects",
+    tree: ru ? "Деревья" : "Trees",
+    vegetation: ru ? "Растения" : "Plants",
+    rock: ru ? "Камни" : "Rocks",
     decoration: ru ? "Декор" : "Decoration",
     tower: ru ? "Башни" : "Towers",
     nexus: ru ? "Нексусы" : "Nexuses",
   };
-  function label(target: Target) {
+  function label(target: Target | Group) {
+    if ("placements" in target) return ru ? target.nameRu : target.name;
     if (target.kind === "decoration") return ru ? "Фонарь Calyx" : "Calyx Lantern";
     const team = target.team === "green" ? (ru ? "Зелёные" : "Green") : (ru ? "Синие" : "Blue");
     if (target.kind === "nexus") return `${ru ? "Нексус" : "Nexus"} · ${team}`;
@@ -80,6 +116,31 @@ export default function CreatorMap({ visuals, studio }: {
     }[target.lane ?? "mid"];
     const tier = (ru ? ["Внешняя", "Внутренняя", "У базы"] : ["Outer", "Inner", "Base"])[target.tier];
     return `${team} · ${lane} · ${tier}`;
+  }
+  function choose(id: string) {
+    setSelectedId(id);
+    setPickedPlacement(null);
+  }
+  function choosePlacement(event: MouseEvent<HTMLDivElement>) {
+    if ((event.target as Element).closest("a, button")) return;
+    const area = event.currentTarget.getBoundingClientRect();
+    let distance = 15;
+    let closest: { group: Group; point: Placement } | undefined;
+    for (const group of groups) {
+      for (const point of group.placements) {
+        const [x, y] = mapPoint(point.position);
+        const next = Math.hypot(event.clientX - area.left - x * area.width / 100,
+          event.clientY - area.top - y * area.height / 100);
+        if (next < distance) {
+          distance = next;
+          closest = { group, point };
+        }
+      }
+    }
+    if (closest) {
+      setSelectedId(closest.group.requirementId);
+      setPickedPlacement(closest.point);
+    }
   }
   const submission = studio ? new URL("/studio", studio) : null;
   if (submission) {
@@ -103,19 +164,22 @@ export default function CreatorMap({ visuals, studio }: {
       </header>
       <main id="creator-map-content" className="creator-map-content">
         <h1>Verdant Confluence</h1>
-        <p>{ru ? "Выберите объект на карте и предложите свою 3D-модель." :
-          "Choose an object on the map and propose your own 3D model."}</p>
+        <p>{ru ? "Выберите объект или группу ассетов и предложите свою 3D-модель." :
+          "Choose an object or asset group and propose your own 3D model."}</p>
         <div className="creator-map-layout">
           <section aria-label={ru ? "Карта объектов" : "Map objects"}>
             <div className="creator-map-filters" role="group" aria-label={ru ? "Тип объекта" : "Object type"}>
               {(Object.keys(names) as Kind[]).map(filter => (
-                <button key={filter} type="button" aria-pressed={kind === filter} onClick={() => setKind(filter)}>
+                <button key={filter} type="button" aria-pressed={kind === filter} onClick={() => {
+                  setKind(filter);
+                  setPickedPlacement(null);
+                }}>
                   {names[filter]}
                 </button>
               ))}
             </div>
-            <div className="creator-map-arena">
-              <ArenaPaths />
+            <div className="creator-map-arena" onClick={choosePlacement}>
+              <ArenaPaths groups={groups} selectedId={selected.requirementId} placement={pickedPlacement} />
               {targets.map(target => {
                 const [x, y] = mapPoint(target.position);
                 const isSelected = target.requirementId === selected.requirementId;
@@ -124,7 +188,7 @@ export default function CreatorMap({ visuals, studio }: {
                   <button
                     key={target.requirementId} type="button" className="creator-map-marker"
                     data-kind={target.kind} data-team={target.team} aria-label={name}
-                    title={name} aria-pressed={isSelected} onClick={() => setSelectedId(target.requirementId)}
+                    title={name} aria-pressed={isSelected} onClick={() => choose(target.requirementId)}
                     style={{ left: `${x}%`, top: `${y}%` }}
                   ><span aria-hidden="true" /></button>
                 );
@@ -140,13 +204,28 @@ export default function CreatorMap({ visuals, studio }: {
             </div>
           </section>
           <aside className="creator-map-detail">
-            <label htmlFor="creator-map-object">{ru ? "Объект" : "Object"}</label>
+            <label htmlFor="creator-map-object">{ru ? "Объект или группа" : "Object or group"}</label>
             <select id="creator-map-object" value={selected.requirementId}
-              onChange={event => setSelectedId(event.target.value)}>
-              {targets.map(target => <option key={target.requirementId} value={target.requirementId}>{label(target)}</option>)}
+              onChange={event => choose(event.target.value)}>
+              {targets.length > 0 && <optgroup label={ru ? "Отдельные точки" : "Individual objects"}>
+                {targets.map(target => <option key={target.requirementId} value={target.requirementId}>{label(target)}</option>)}
+              </optgroup>}
+              {groups.length > 0 && <optgroup label={ru ? "Группы ассетов" : "Asset groups"}>
+                {groups.map(group => <option key={group.requirementId} value={group.requirementId}>
+                  {label(group)} ({group.placements.length})
+                </option>)}
+              </optgroup>}
             </select>
             <div aria-live="polite">
               <h2>{label(selected)}</h2>
+              {selectedGroup && (
+                <p>{ru ? `Точек на карте — ${selectedGroup.placements.length}` :
+                  `${selectedGroup.placements.length} placements on the map`}</p>
+              )}
+              {pickedPlacement && <p className="creator-map-point">
+                {ru ? "Точка" : "Placement"} {pickedPlacement.instanceKey.split(" / ").at(-1)}
+                {pickedPlacement.solid && (ru ? " · с коллизией" : " · with collision")}
+              </p>}
               {visuals === null ? (
                 <p>{ru ? "Реестр моделей сейчас недоступен." : "The model registry is currently unavailable."}</p>
               ) : published ? (
@@ -155,7 +234,10 @@ export default function CreatorMap({ visuals, studio }: {
                 <p>{ru ? "Сейчас используется модель из игры." : "Currently using the built-in game model."}</p>
               )}
             </div>
-            <p>{selected.kind === "decoration"
+            <p>{selectedGroup ? (ru
+              ? `Один GLB заменит внешний вид всей группы. Сохраните опору у земли. Бюджет модели — ${selectedGroup.maxTriangles} треугольников, до 12 примитивов и 24 узлов.`
+              : `One GLB updates every placement in the group. Keep the pivot at ground level. Use up to ${selectedGroup.maxTriangles} triangles, 12 primitives and 24 nodes.`)
+              : selected.kind === "decoration"
               ? (ru ? "Сохраните точку опоры и пропорции фонаря." : "Match the lantern’s ground pivot and proportions.")
               : (ru ? "Сохраните точку опоры и размеры оригинала. Подача меняет внешний вид." :
                 "Match the original ground pivot and dimensions. Submissions change appearance.")}</p>

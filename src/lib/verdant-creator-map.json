@@ -10,6 +10,7764 @@
     ]
   },
   "geometryId": "verdant-confluence-compact-v2",
+  "groups": [
+    {
+      "archetype": "tree_cypress_spire",
+      "kind": "tree",
+      "maxTriangles": 4500,
+      "name": "Spire cypress",
+      "nameRu": "Кипарис",
+      "placements": [
+        {
+          "instanceKey": "foliage.glb:tree_cypress_spire / 0078",
+          "position": [
+            57.313,
+            9.334
+          ],
+          "solid": true
+        },
+        {
+          "instanceKey": "foliage.glb:tree_cypress_spire / 0087",
+          "position": [
+            5.037,
+            44.368
+          ],
+          "solid": true
+        },
+        {
+          "instanceKey": "foliage.glb:tree_cypress_spire / 0098",
+          "position": [
+            -58.155,
+            24.689
+          ],
+          "solid": true
+        },
+        {
+          "instanceKey": "foliage.glb:tree_cypress_spire / 0107",
+          "position": [
+            -19.147,
+            -44.928
+          ],
+          "solid": true
+        },
+        {
+          "instanceKey": "foliage.glb:tree_cypress_spire / 0118",
+          "position": [
+            62.933,
+            19.678
+          ],
+          "solid": true
+        },
+        {
+          "instanceKey": "foliage.glb:tree_cypress_spire / 0127",
+          "position": [
+            -67.45,
+            -17.979
+          ],
+          "solid": true
+        },
+        {
+          "instanceKey": "foliage.glb:tree_cypress_spire / 0138",
+          "position": [
+            -23.624,
+            -67.688
+          ],
+          "solid": true
+        },
+        {
+          "instanceKey": "foliage.glb:tree_cypress_spire / 0147",
+          "position": [
+            59.578,
+            -0.782
+          ],
+          "solid": true
+        },
+        {
+          "instanceKey": "foliage.glb:tree_cypress_spire / 0158",
+          "position": [
+            -47.865,
+            16.528
+          ],
+          "solid": true
+        },
+        {
+          "instanceKey": "foliage.glb:tree_cypress_spire / 0167",
+          "position": [
+            11.398,
+            -65.653
+          ],
+          "solid": true
+        },
+        {
+          "instanceKey": "foliage.glb:tree_cypress_spire / 0178",
+          "position": [
+            3.881,
+            -64.89
+          ],
+          "solid": true
+        },
+        {
+          "instanceKey": "foliage.glb:tree_cypress_spire / 0187",
+          "position": [
+            -6.152,
+            46.226
+          ],
+          "solid": true
+        },
+        {
+          "instanceKey": "foliage.glb:tree_cypress_spire / 0198",
+          "position": [
+            31.424,
+            64.179
+          ],
+          "solid": true
+        },
+        {
+          "instanceKey": "foliage.glb:tree_cypress_spire / 0207",
+          "position": [
+            -55.661,
+            0.73
+          ],
+          "solid": true
+        },
+        {
+          "instanceKey": "foliage.glb:tree_cypress_spire / 0218",
+          "position": [
+            66.023,
+            4.968
+          ],
+          "solid": true
+        },
+        {
+          "instanceKey": "foliage.glb:tree_cypress_spire / 0227",
+          "position": [
+            -39.357,
+            21.88
+          ],
+          "solid": true
+        },
+        {
+          "instanceKey": "foliage.glb:tree_cypress_spire / 0237",
+          "position": [
+            -2.458,
+            -42.897
+          ],
+          "solid": true
+        },
+        {
+          "instanceKey": "foliage.glb:tree_cypress_spire / 0246",
+          "position": [
+            -47.973,
+            6.505
+          ],
+          "solid": true
+        },
+        {
+          "instanceKey": "foliage.glb:tree_cypress_spire / 0257",
+          "position": [
+            -29.439,
+            47.747
+          ],
+          "solid": true
+        },
+        {
+          "instanceKey": "foliage.glb:tree_cypress_spire / 0266",
+          "position": [
+            3.002,
+            55.799
+          ],
+          "solid": true
+        },
+        {
+          "instanceKey": "foliage.glb:tree_cypress_spire / 0277",
+          "position": [
+            -6.026,
+            62.657
+          ],
+          "solid": true
+        },
+        {
+          "instanceKey": "foliage.glb:tree_cypress_spire / 0286",
+          "position": [
+            67.228,
+            -3.777
+          ],
+          "solid": true
+        }
+      ],
+      "referenceFile": "art/verdant-confluence/library/tree_cypress_spire.glb",
+      "requirementId": "verdant.map.group.tree-cypress-spire",
+      "source": "foliage.glb"
+    },
+    {
+      "archetype": "tree_jade_canopy",
+      "kind": "tree",
+      "maxTriangles": 4500,
+      "name": "Jade canopy tree",
+      "nameRu": "Нефритовое дерево",
+      "placements": [
+        {
+          "instanceKey": "foliage.glb:tree_jade_canopy / 0071",
+          "position": [
+            21.143,
+            -51.478
+          ],
+          "solid": true
+        },
+        {
+          "instanceKey": "foliage.glb:tree_jade_canopy / 0082",
+          "position": [
+            31.616,
+            -10.862
+          ],
+          "solid": true
+        },
+        {
+          "instanceKey": "foliage.glb:tree_jade_canopy / 0091",
+          "position": [
+            -6.577,
+            -21.358
+          ],
+          "solid": true
+        },
+        {
+          "instanceKey": "foliage.glb:tree_jade_canopy / 0102",
+          "position": [
+            33.845,
+            47.091
+          ],
+          "solid": true
+        },
+        {
+          "instanceKey": "foliage.glb:tree_jade_canopy / 0111",
+          "position": [
+            4.124,
+            -51.987
+          ],
+          "solid": true
+        },
+        {
+          "instanceKey": "foliage.glb:tree_jade_canopy / 0122",
+          "position": [
+            -59.634,
+            -34.281
+          ],
+          "solid": true
+        },
+        {
+          "instanceKey": "foliage.glb:tree_jade_canopy / 0131",
+          "position": [
+            34.12,
+            56.213
+          ],
+          "solid": true
+        },
+        {
+          "instanceKey": "foliage.glb:tree_jade_canopy / 0142",
+          "position": [
+            -30.229,
+            -7.786
+          ],
+          "solid": true
+        },
+        {
+          "instanceKey": "foliage.glb:tree_jade_canopy / 0151",
+          "position": [
+            -18.487,
+            55.42
+          ],
+          "solid": true
+        },
+        {
+          "instanceKey": "foliage.glb:tree_jade_canopy / 0162",
+          "position": [
+            19.476,
+            2.031
+          ],
+          "solid": true
+        },
+        {
+          "instanceKey": "foliage.glb:tree_jade_canopy / 0171",
+          "position": [
+            -10.721,
+            55.652
+          ],
+          "solid": true
+        },
+        {
+          "instanceKey": "foliage.glb:tree_jade_canopy / 0182",
+          "position": [
+            2.729,
+            30.523
+          ],
+          "solid": true
+        },
+        {
+          "instanceKey": "foliage.glb:tree_jade_canopy / 0191",
+          "position": [
+            -17.731,
+            -57.57
+          ],
+          "solid": true
+        },
+        {
+          "instanceKey": "foliage.glb:tree_jade_canopy / 0202",
+          "position": [
+            38.438,
+            7.692
+          ],
+          "solid": true
+        },
+        {
+          "instanceKey": "foliage.glb:tree_jade_canopy / 0211",
+          "position": [
+            -4.179,
+            38.714
+          ],
+          "solid": true
+        },
+        {
+          "instanceKey": "foliage.glb:tree_jade_canopy / 0222",
+          "position": [
+            8.746,
+            -37.151
+          ],
+          "solid": true
+        },
+        {
+          "instanceKey": "foliage.glb:tree_jade_canopy / 0230",
+          "position": [
+            55.637,
+            31.53
+          ],
+          "solid": true
+        },
+        {
+          "instanceKey": "foliage.glb:tree_jade_canopy / 0241",
+          "position": [
+            57.614,
+            24.022
+          ],
+          "solid": true
+        },
+        {
+          "instanceKey": "foliage.glb:tree_jade_canopy / 0250",
+          "position": [
+            19.117,
+            -37.868
+          ],
+          "solid": true
+        },
+        {
+          "instanceKey": "foliage.glb:tree_jade_canopy / 0261",
+          "position": [
+            5.076,
+            -26.776
+          ],
+          "solid": true
+        },
+        {
+          "instanceKey": "foliage.glb:tree_jade_canopy / 0270",
+          "position": [
+            -24.528,
+            -40.764
+          ],
+          "solid": true
+        },
+        {
+          "instanceKey": "foliage.glb:tree_jade_canopy / 0281",
+          "position": [
+            28.637,
+            42.101
+          ],
+          "solid": true
+        },
+        {
+          "instanceKey": "foliage.glb:tree_jade_canopy / 0290",
+          "position": [
+            57.902,
+            -20.96
+          ],
+          "solid": true
+        }
+      ],
+      "referenceFile": "art/verdant-confluence/library/tree_jade_canopy.glb",
+      "requirementId": "verdant.map.group.tree-jade-canopy",
+      "source": "foliage.glb"
+    },
+    {
+      "archetype": "tree_river_pine",
+      "kind": "tree",
+      "maxTriangles": 4500,
+      "name": "River pine",
+      "nameRu": "Речная сосна",
+      "placements": [
+        {
+          "instanceKey": "foliage.glb:tree_river_pine / 0079",
+          "position": [
+            -47.558,
+            -27.547
+          ],
+          "solid": true
+        },
+        {
+          "instanceKey": "foliage.glb:tree_river_pine / 0090",
+          "position": [
+            -7.189,
+            -34.38
+          ],
+          "solid": true
+        },
+        {
+          "instanceKey": "foliage.glb:tree_river_pine / 0099",
+          "position": [
+            -56.388,
+            17.176
+          ],
+          "solid": true
+        },
+        {
+          "instanceKey": "foliage.glb:tree_river_pine / 0110",
+          "position": [
+            47.567,
+            9.174
+          ],
+          "solid": true
+        },
+        {
+          "instanceKey": "foliage.glb:tree_river_pine / 0119",
+          "position": [
+            65.226,
+            32.722
+          ],
+          "solid": true
+        },
+        {
+          "instanceKey": "foliage.glb:tree_river_pine / 0130",
+          "position": [
+            -62.02,
+            12.863
+          ],
+          "solid": true
+        },
+        {
+          "instanceKey": "foliage.glb:tree_river_pine / 0139",
+          "position": [
+            49.768,
+            23.702
+          ],
+          "solid": true
+        },
+        {
+          "instanceKey": "foliage.glb:tree_river_pine / 0150",
+          "position": [
+            -67.826,
+            19.57
+          ],
+          "solid": true
+        },
+        {
+          "instanceKey": "foliage.glb:tree_river_pine / 0159",
+          "position": [
+            22.101,
+            35.666
+          ],
+          "solid": true
+        },
+        {
+          "instanceKey": "foliage.glb:tree_river_pine / 0170",
+          "position": [
+            -22.725,
+            -5.978
+          ],
+          "solid": true
+        },
+        {
+          "instanceKey": "foliage.glb:tree_river_pine / 0179",
+          "position": [
+            24.381,
+            -66.667
+          ],
+          "solid": true
+        },
+        {
+          "instanceKey": "foliage.glb:tree_river_pine / 0190",
+          "position": [
+            12.937,
+            46.897
+          ],
+          "solid": true
+        },
+        {
+          "instanceKey": "foliage.glb:tree_river_pine / 0199",
+          "position": [
+            -20.225,
+            0.957
+          ],
+          "solid": true
+        },
+        {
+          "instanceKey": "foliage.glb:tree_river_pine / 0210",
+          "position": [
+            -50.874,
+            -6.796
+          ],
+          "solid": true
+        },
+        {
+          "instanceKey": "foliage.glb:tree_river_pine / 0219",
+          "position": [
+            -55.459,
+            -19.747
+          ],
+          "solid": true
+        },
+        {
+          "instanceKey": "foliage.glb:tree_river_pine / 0229",
+          "position": [
+            17.625,
+            65.49
+          ],
+          "solid": true
+        },
+        {
+          "instanceKey": "foliage.glb:tree_river_pine / 0238",
+          "position": [
+            36.033,
+            -4.832
+          ],
+          "solid": true
+        },
+        {
+          "instanceKey": "foliage.glb:tree_river_pine / 0249",
+          "position": [
+            10.117,
+            55.173
+          ],
+          "solid": true
+        },
+        {
+          "instanceKey": "foliage.glb:tree_river_pine / 0258",
+          "position": [
+            -3.205,
+            20.738
+          ],
+          "solid": true
+        },
+        {
+          "instanceKey": "foliage.glb:tree_river_pine / 0269",
+          "position": [
+            67.64,
+            -15.639
+          ],
+          "solid": true
+        },
+        {
+          "instanceKey": "foliage.glb:tree_river_pine / 0278",
+          "position": [
+            18.327,
+            -57.809
+          ],
+          "solid": true
+        },
+        {
+          "instanceKey": "foliage.glb:tree_river_pine / 0289",
+          "position": [
+            -60.22,
+            -24.923
+          ],
+          "solid": true
+        }
+      ],
+      "referenceFile": "art/verdant-confluence/library/tree_river_pine.glb",
+      "requirementId": "verdant.map.group.tree-river-pine",
+      "source": "foliage.glb"
+    },
+    {
+      "archetype": "tree_sage_elder",
+      "kind": "tree",
+      "maxTriangles": 4500,
+      "name": "Sage elder tree",
+      "nameRu": "Старое шалфейное дерево",
+      "placements": [
+        {
+          "instanceKey": "foliage.glb:tree_sage_elder / 0074",
+          "position": [
+            40.274,
+            -21.587
+          ],
+          "solid": true
+        },
+        {
+          "instanceKey": "foliage.glb:tree_sage_elder / 0083",
+          "position": [
+            -23.361,
+            62.841
+          ],
+          "solid": true
+        },
+        {
+          "instanceKey": "foliage.glb:tree_sage_elder / 0094",
+          "position": [
+            -59.856,
+            -10.781
+          ],
+          "solid": true
+        },
+        {
+          "instanceKey": "foliage.glb:tree_sage_elder / 0103",
+          "position": [
+            -66.825,
+            2.902
+          ],
+          "solid": true
+        },
+        {
+          "instanceKey": "foliage.glb:tree_sage_elder / 0114",
+          "position": [
+            -44.286,
+            -3.906
+          ],
+          "solid": true
+        },
+        {
+          "instanceKey": "foliage.glb:tree_sage_elder / 0123",
+          "position": [
+            -43.848,
+            -19.516
+          ],
+          "solid": true
+        },
+        {
+          "instanceKey": "foliage.glb:tree_sage_elder / 0134",
+          "position": [
+            9.259,
+            65.078
+          ],
+          "solid": true
+        },
+        {
+          "instanceKey": "foliage.glb:tree_sage_elder / 0143",
+          "position": [
+            27.464,
+            12.874
+          ],
+          "solid": true
+        },
+        {
+          "instanceKey": "foliage.glb:tree_sage_elder / 0154",
+          "position": [
+            46.786,
+            -15.169
+          ],
+          "solid": true
+        },
+        {
+          "instanceKey": "foliage.glb:tree_sage_elder / 0163",
+          "position": [
+            29.504,
+            -47.673
+          ],
+          "solid": true
+        },
+        {
+          "instanceKey": "foliage.glb:tree_sage_elder / 0174",
+          "position": [
+            -28.581,
+            6.563
+          ],
+          "solid": true
+        },
+        {
+          "instanceKey": "foliage.glb:tree_sage_elder / 0183",
+          "position": [
+            60.415,
+            -14.603
+          ],
+          "solid": true
+        },
+        {
+          "instanceKey": "foliage.glb:tree_sage_elder / 0194",
+          "position": [
+            22.537,
+            59.928
+          ],
+          "solid": true
+        },
+        {
+          "instanceKey": "foliage.glb:tree_sage_elder / 0203",
+          "position": [
+            -12.408,
+            -64.731
+          ],
+          "solid": true
+        },
+        {
+          "instanceKey": "foliage.glb:tree_sage_elder / 0214",
+          "position": [
+            -36.056,
+            7.338
+          ],
+          "solid": true
+        },
+        {
+          "instanceKey": "foliage.glb:tree_sage_elder / 0223",
+          "position": [
+            -9.591,
+            -57.252
+          ],
+          "solid": true
+        },
+        {
+          "instanceKey": "foliage.glb:tree_sage_elder / 0233",
+          "position": [
+            27.149,
+            51.101
+          ],
+          "solid": true
+        },
+        {
+          "instanceKey": "foliage.glb:tree_sage_elder / 0242",
+          "position": [
+            47.133,
+            -26.565
+          ],
+          "solid": true
+        },
+        {
+          "instanceKey": "foliage.glb:tree_sage_elder / 0253",
+          "position": [
+            15.627,
+            -44.938
+          ],
+          "solid": true
+        },
+        {
+          "instanceKey": "foliage.glb:tree_sage_elder / 0262",
+          "position": [
+            -47.306,
+            23.897
+          ],
+          "solid": true
+        },
+        {
+          "instanceKey": "foliage.glb:tree_sage_elder / 0273",
+          "position": [
+            -0.959,
+            -17.413
+          ],
+          "solid": true
+        },
+        {
+          "instanceKey": "foliage.glb:tree_sage_elder / 0282",
+          "position": [
+            41.587,
+            0.094
+          ],
+          "solid": true
+        },
+        {
+          "instanceKey": "foliage.glb:tree_sage_elder / 0293",
+          "position": [
+            9.48,
+            32.205
+          ],
+          "solid": true
+        }
+      ],
+      "referenceFile": "art/verdant-confluence/library/tree_sage_elder.glb",
+      "requirementId": "verdant.map.group.tree-sage-elder",
+      "source": "foliage.glb"
+    },
+    {
+      "archetype": "tree_windswept_oak",
+      "kind": "tree",
+      "maxTriangles": 4500,
+      "name": "Windswept oak",
+      "nameRu": "Ветреный дуб",
+      "placements": [
+        {
+          "instanceKey": "foliage.glb:tree_windswept_oak / 0075",
+          "position": [
+            -5.996,
+            31.835
+          ],
+          "solid": true
+        },
+        {
+          "instanceKey": "foliage.glb:tree_windswept_oak / 0086",
+          "position": [
+            -34.347,
+            -15.55
+          ],
+          "solid": true
+        },
+        {
+          "instanceKey": "foliage.glb:tree_windswept_oak / 0095",
+          "position": [
+            -1.862,
+            -28.243
+          ],
+          "solid": true
+        },
+        {
+          "instanceKey": "foliage.glb:tree_windswept_oak / 0106",
+          "position": [
+            49.442,
+            -3.717
+          ],
+          "solid": true
+        },
+        {
+          "instanceKey": "foliage.glb:tree_windswept_oak / 0115",
+          "position": [
+            -16.545,
+            41.382
+          ],
+          "solid": true
+        },
+        {
+          "instanceKey": "foliage.glb:tree_windswept_oak / 0126",
+          "position": [
+            52.763,
+            -10.817
+          ],
+          "solid": true
+        },
+        {
+          "instanceKey": "foliage.glb:tree_windswept_oak / 0135",
+          "position": [
+            -3.409,
+            -60.474
+          ],
+          "solid": true
+        },
+        {
+          "instanceKey": "foliage.glb:tree_windswept_oak / 0146",
+          "position": [
+            1.637,
+            67.84
+          ],
+          "solid": true
+        },
+        {
+          "instanceKey": "foliage.glb:tree_windswept_oak / 0155",
+          "position": [
+            38.391,
+            21.696
+          ],
+          "solid": true
+        },
+        {
+          "instanceKey": "foliage.glb:tree_windswept_oak / 0166",
+          "position": [
+            -67.773,
+            -26.38
+          ],
+          "solid": true
+        },
+        {
+          "instanceKey": "foliage.glb:tree_windswept_oak / 0175",
+          "position": [
+            31.803,
+            0.573
+          ],
+          "solid": true
+        },
+        {
+          "instanceKey": "foliage.glb:tree_windswept_oak / 0186",
+          "position": [
+            -18.406,
+            48.493
+          ],
+          "solid": true
+        },
+        {
+          "instanceKey": "foliage.glb:tree_windswept_oak / 0195",
+          "position": [
+            36.404,
+            14.543
+          ],
+          "solid": true
+        },
+        {
+          "instanceKey": "foliage.glb:tree_windswept_oak / 0206",
+          "position": [
+            -10.992,
+            -47.732
+          ],
+          "solid": true
+        },
+        {
+          "instanceKey": "foliage.glb:tree_windswept_oak / 0215",
+          "position": [
+            -26.778,
+            -50.133
+          ],
+          "solid": true
+        },
+        {
+          "instanceKey": "foliage.glb:tree_windswept_oak / 0226",
+          "position": [
+            -36.46,
+            -0.273
+          ],
+          "solid": true
+        },
+        {
+          "instanceKey": "foliage.glb:tree_windswept_oak / 0234",
+          "position": [
+            10.574,
+            39.292
+          ],
+          "solid": true
+        },
+        {
+          "instanceKey": "foliage.glb:tree_windswept_oak / 0245",
+          "position": [
+            -65.034,
+            26.157
+          ],
+          "solid": true
+        },
+        {
+          "instanceKey": "foliage.glb:tree_windswept_oak / 0254",
+          "position": [
+            -12.207,
+            -29.446
+          ],
+          "solid": true
+        },
+        {
+          "instanceKey": "foliage.glb:tree_windswept_oak / 0265",
+          "position": [
+            6.783,
+            23.101
+          ],
+          "solid": true
+        },
+        {
+          "instanceKey": "foliage.glb:tree_windswept_oak / 0274",
+          "position": [
+            47.723,
+            31.731
+          ],
+          "solid": true
+        },
+        {
+          "instanceKey": "foliage.glb:tree_windswept_oak / 0285",
+          "position": [
+            1.161,
+            -35.777
+          ],
+          "solid": true
+        },
+        {
+          "instanceKey": "foliage.glb:tree_windswept_oak / 0294",
+          "position": [
+            -31.168,
+            -44.766
+          ],
+          "solid": true
+        }
+      ],
+      "referenceFile": "art/verdant-confluence/library/tree_windswept_oak.glb",
+      "requirementId": "verdant.map.group.tree-windswept-oak",
+      "source": "foliage.glb"
+    },
+    {
+      "archetype": "fern_cluster",
+      "kind": "vegetation",
+      "maxTriangles": 1600,
+      "name": "Fern cluster",
+      "nameRu": "Папоротники",
+      "placements": [
+        {
+          "instanceKey": "foliage.glb:fern_cluster / 0006",
+          "position": [
+            -76.04,
+            -49.4
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:fern_cluster / 0008",
+          "position": [
+            -48.84,
+            -49.4
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:fern_cluster / 0010",
+          "position": [
+            -76.04,
+            -76.6
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:fern_cluster / 0012",
+          "position": [
+            -48.84,
+            -76.6
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:fern_cluster / 0021",
+          "position": [
+            51.24,
+            77.88
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:fern_cluster / 0023",
+          "position": [
+            78.44,
+            77.88
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:fern_cluster / 0025",
+          "position": [
+            51.24,
+            50.68
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:fern_cluster / 0027",
+          "position": [
+            78.44,
+            50.68
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:fern_cluster / 0368",
+          "position": [
+            31.788,
+            -69.54
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:fern_cluster / 0371",
+          "position": [
+            -64.176,
+            5.569
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:fern_cluster / 0373",
+          "position": [
+            65.628,
+            -46.133
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:fern_cluster / 0374",
+          "position": [
+            16.182,
+            -48.455
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:fern_cluster / 0375",
+          "position": [
+            -66.526,
+            47.056
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:fern_cluster / 0376",
+          "position": [
+            22.486,
+            -45.175
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:fern_cluster / 0378",
+          "position": [
+            -17.125,
+            31.226
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:fern_cluster / 0379",
+          "position": [
+            -22.633,
+            8.325
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:fern_cluster / 0382",
+          "position": [
+            -56.398,
+            -16.858
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:fern_cluster / 0383",
+          "position": [
+            -13.34,
+            53.344
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:fern_cluster / 0387",
+          "position": [
+            -68.328,
+            -9.456
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:fern_cluster / 0389",
+          "position": [
+            9.217,
+            -51.971
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:fern_cluster / 0390",
+          "position": [
+            -56.887,
+            15.381
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:fern_cluster / 0394",
+          "position": [
+            -49.648,
+            70.577
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:fern_cluster / 0395",
+          "position": [
+            18.019,
+            50.235
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:fern_cluster / 0397",
+          "position": [
+            -69.286,
+            24.33
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:fern_cluster / 0398",
+          "position": [
+            -56.486,
+            17.508
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:fern_cluster / 0400",
+          "position": [
+            -32.664,
+            4.006
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:fern_cluster / 0403",
+          "position": [
+            35.961,
+            15.347
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:fern_cluster / 0404",
+          "position": [
+            51.602,
+            2.929
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:fern_cluster / 0406",
+          "position": [
+            15.545,
+            -64.366
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:fern_cluster / 0408",
+          "position": [
+            6.538,
+            56.848
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:fern_cluster / 0409",
+          "position": [
+            69.225,
+            -29.487
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:fern_cluster / 0412",
+          "position": [
+            -9.514,
+            56.672
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:fern_cluster / 0414",
+          "position": [
+            -68.483,
+            -15.053
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:fern_cluster / 0419",
+          "position": [
+            23.563,
+            40.5
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:fern_cluster / 0420",
+          "position": [
+            -0.402,
+            -34.035
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:fern_cluster / 0422",
+          "position": [
+            -56.26,
+            14.875
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:fern_cluster / 0423",
+          "position": [
+            23.757,
+            63.06
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:fern_cluster / 0424",
+          "position": [
+            -8.976,
+            41.647
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:fern_cluster / 0426",
+          "position": [
+            -6.417,
+            52.195
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:fern_cluster / 0427",
+          "position": [
+            21.58,
+            33.042
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:fern_cluster / 0428",
+          "position": [
+            -4.715,
+            31.005
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:fern_cluster / 0430",
+          "position": [
+            24.002,
+            39.993
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:fern_cluster / 0432",
+          "position": [
+            -12.218,
+            -59.118
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:fern_cluster / 0433",
+          "position": [
+            -19.024,
+            -6.828
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:fern_cluster / 0434",
+          "position": [
+            16.875,
+            45.671
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:fern_cluster / 0436",
+          "position": [
+            20.934,
+            -69.922
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:fern_cluster / 0438",
+          "position": [
+            32.353,
+            0.547
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:fern_cluster / 0439",
+          "position": [
+            -9.537,
+            42.762
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:fern_cluster / 0444",
+          "position": [
+            -40.48,
+            -13.707
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:fern_cluster / 0447",
+          "position": [
+            -30.609,
+            -41.785
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:fern_cluster / 0449",
+          "position": [
+            28.555,
+            1.993
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:fern_cluster / 0451",
+          "position": [
+            -25.161,
+            62.722
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:fern_cluster / 0454",
+          "position": [
+            18.187,
+            -60.648
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:fern_cluster / 0456",
+          "position": [
+            12.454,
+            -32.64
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:fern_cluster / 0457",
+          "position": [
+            50.845,
+            18.053
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:fern_cluster / 0458",
+          "position": [
+            -38.779,
+            8.23
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:fern_cluster / 0459",
+          "position": [
+            7.536,
+            65.59
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:fern_cluster / 0461",
+          "position": [
+            67.955,
+            -3.743
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:fern_cluster / 0463",
+          "position": [
+            -42.688,
+            -24.176
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:fern_cluster / 0465",
+          "position": [
+            19.536,
+            59.535
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:fern_cluster / 0466",
+          "position": [
+            -11.901,
+            -48.474
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:fern_cluster / 0467",
+          "position": [
+            -67.325,
+            44.451
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:fern_cluster / 0468",
+          "position": [
+            5.8,
+            -69.515
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:fern_cluster / 0472",
+          "position": [
+            57.538,
+            -3.162
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:fern_cluster / 0473",
+          "position": [
+            36.782,
+            18.621
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:fern_cluster / 0476",
+          "position": [
+            -49.83,
+            -0.499
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:fern_cluster / 0479",
+          "position": [
+            37.694,
+            -22.563
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:fern_cluster / 0481",
+          "position": [
+            -39.3,
+            26.46
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:fern_cluster / 0482",
+          "position": [
+            -67.946,
+            11.105
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:fern_cluster / 0486",
+          "position": [
+            23.355,
+            -0.654
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:fern_cluster / 0487",
+          "position": [
+            34.644,
+            11.648
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:fern_cluster / 0489",
+          "position": [
+            23.818,
+            -40.761
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:fern_cluster / 0492",
+          "position": [
+            26.648,
+            16.713
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:fern_cluster / 0494",
+          "position": [
+            -47.4,
+            -27.499
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:fern_cluster / 0495",
+          "position": [
+            -45.918,
+            30.546
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:fern_cluster / 0497",
+          "position": [
+            -7.654,
+            40.571
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:fern_cluster / 0500",
+          "position": [
+            19.157,
+            -41.328
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:fern_cluster / 0502",
+          "position": [
+            -10.821,
+            -35.899
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:fern_cluster / 0506",
+          "position": [
+            16.141,
+            46.16
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:fern_cluster / 0508",
+          "position": [
+            -0.731,
+            -44.332
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:fern_cluster / 0509",
+          "position": [
+            64.495,
+            29.336
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:fern_cluster / 0511",
+          "position": [
+            -58.506,
+            0.564
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:fern_cluster / 0513",
+          "position": [
+            -28.112,
+            53.281
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:fern_cluster / 0514",
+          "position": [
+            -47.186,
+            64.264
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:fern_cluster / 0517",
+          "position": [
+            -60.306,
+            -7.114
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:fern_cluster / 0519",
+          "position": [
+            -30.965,
+            -21.458
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:fern_cluster / 0520",
+          "position": [
+            24.714,
+            -52.96
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:fern_cluster / 0522",
+          "position": [
+            -26.503,
+            50.398
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:fern_cluster / 0524",
+          "position": [
+            -0.884,
+            -22.312
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:fern_cluster / 0527",
+          "position": [
+            -46.7,
+            -25.833
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:fern_cluster / 0529",
+          "position": [
+            17.052,
+            47.596
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:fern_cluster / 0532",
+          "position": [
+            2.297,
+            -51.344
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:fern_cluster / 0535",
+          "position": [
+            47.403,
+            -65.449
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:fern_cluster / 0537",
+          "position": [
+            55.881,
+            34.109
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:fern_cluster / 0538",
+          "position": [
+            -8.388,
+            -61.658
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:fern_cluster / 0540",
+          "position": [
+            -11.349,
+            45.539
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:fern_cluster / 0543",
+          "position": [
+            -5.1,
+            25.042
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:fern_cluster / 0545",
+          "position": [
+            49.691,
+            20.507
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:fern_cluster / 0547",
+          "position": [
+            49.145,
+            34.348
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:fern_cluster / 0549",
+          "position": [
+            -5.774,
+            54.767
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:fern_cluster / 0550",
+          "position": [
+            49.802,
+            9.125
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:fern_cluster / 0551",
+          "position": [
+            -41.486,
+            3.464
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:fern_cluster / 0552",
+          "position": [
+            -47.651,
+            32.115
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:fern_cluster / 0554",
+          "position": [
+            -2.668,
+            34.239
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:fern_cluster / 0557",
+          "position": [
+            -41.04,
+            -17.964
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:fern_cluster / 0561",
+          "position": [
+            16.549,
+            57.581
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:fern_cluster / 0562",
+          "position": [
+            -3.002,
+            -66.247
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:fern_cluster / 0564",
+          "position": [
+            -20.163,
+            -39.604
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:fern_cluster / 0567",
+          "position": [
+            -67.655,
+            -34.365
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:fern_cluster / 0569",
+          "position": [
+            9.262,
+            69.034
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:fern_cluster / 0575",
+          "position": [
+            -45.32,
+            24.381
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:fern_cluster / 0577",
+          "position": [
+            -46.694,
+            0.309
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:fern_cluster / 0578",
+          "position": [
+            4.113,
+            67.284
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:fern_cluster / 0579",
+          "position": [
+            -2.922,
+            -41.262
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:fern_cluster / 0580",
+          "position": [
+            83.489,
+            -14.886
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:fern_cluster / 0582",
+          "position": [
+            6.928,
+            55.312
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:fern_cluster / 0584",
+          "position": [
+            -16.043,
+            -65.127
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:fern_cluster / 0586",
+          "position": [
+            40.58,
+            9.601
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:fern_cluster / 0590",
+          "position": [
+            -40.085,
+            2.224
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:fern_cluster / 0591",
+          "position": [
+            -17.487,
+            69.165
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:fern_cluster / 0593",
+          "position": [
+            18.069,
+            60.046
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:fern_cluster / 0594",
+          "position": [
+            -66.262,
+            -25.807
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:fern_cluster / 0597",
+          "position": [
+            38.07,
+            51.794
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:fern_cluster / 0599",
+          "position": [
+            -25.972,
+            -59.914
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:fern_cluster / 0600",
+          "position": [
+            26.364,
+            60.341
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:fern_cluster / 0601",
+          "position": [
+            -31.241,
+            -44.756
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:fern_cluster / 0602",
+          "position": [
+            -61.004,
+            -19.665
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:fern_cluster / 0605",
+          "position": [
+            64.339,
+            19.746
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:fern_cluster / 0607",
+          "position": [
+            31.387,
+            9.381
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:fern_cluster / 0610",
+          "position": [
+            -55.774,
+            -17.497
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:fern_cluster / 0611",
+          "position": [
+            24.05,
+            -70.09
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:fern_cluster / 0613",
+          "position": [
+            -63.144,
+            -39.453
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:fern_cluster / 0614",
+          "position": [
+            83.834,
+            10.885
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:fern_cluster / 0615",
+          "position": [
+            5.61,
+            29.528
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:fern_cluster / 0617",
+          "position": [
+            -6.752,
+            -32.648
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:fern_cluster / 0618",
+          "position": [
+            -64.209,
+            14.027
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:fern_cluster / 0620",
+          "position": [
+            -13.26,
+            51.87
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:fern_cluster / 0621",
+          "position": [
+            15.207,
+            68.35
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:fern_cluster / 0626",
+          "position": [
+            -59.251,
+            -12.31
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:fern_cluster / 0630",
+          "position": [
+            -43.469,
+            -3.729
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:fern_cluster / 0632",
+          "position": [
+            35.241,
+            13.099
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:fern_cluster / 0634",
+          "position": [
+            -83.662,
+            21.154
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:fern_cluster / 0637",
+          "position": [
+            -54.501,
+            28.406
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:fern_cluster / 0640",
+          "position": [
+            37.547,
+            -12.136
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:fern_cluster / 0642",
+          "position": [
+            -39.24,
+            -23.259
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:fern_cluster / 0644",
+          "position": [
+            65.588,
+            3.578
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:fern_cluster / 0646",
+          "position": [
+            4.693,
+            57.545
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:fern_cluster / 0648",
+          "position": [
+            15.448,
+            35.772
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:fern_cluster / 0650",
+          "position": [
+            -26.049,
+            67.763
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:fern_cluster / 0651",
+          "position": [
+            13.739,
+            -69.064
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:fern_cluster / 0652",
+          "position": [
+            -71.015,
+            -11.567
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:fern_cluster / 0656",
+          "position": [
+            -0.13,
+            32.676
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:fern_cluster / 0659",
+          "position": [
+            9.29,
+            69.359
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:fern_cluster / 0660",
+          "position": [
+            45.08,
+            20.986
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:fern_cluster / 0662",
+          "position": [
+            -60.074,
+            8.748
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:fern_cluster / 0665",
+          "position": [
+            -63.451,
+            -8.803
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:fern_cluster / 0666",
+          "position": [
+            -49.897,
+            9.114
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:fern_cluster / 0667",
+          "position": [
+            -59.143,
+            2.232
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:fern_cluster / 0669",
+          "position": [
+            -64.99,
+            12.649
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:fern_cluster / 0670",
+          "position": [
+            -9.704,
+            -26.672
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:fern_cluster / 0671",
+          "position": [
+            -41.336,
+            -25.511
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:fern_cluster / 0673",
+          "position": [
+            -21.801,
+            -31.702
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:fern_cluster / 0676",
+          "position": [
+            16.387,
+            57.015
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:fern_cluster / 0677",
+          "position": [
+            -13.413,
+            -65.298
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:fern_cluster / 0680",
+          "position": [
+            27.714,
+            70.853
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:fern_cluster / 0681",
+          "position": [
+            23.584,
+            67.801
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:fern_cluster / 0683",
+          "position": [
+            -62.828,
+            -10.742
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:fern_cluster / 0684",
+          "position": [
+            55.645,
+            10.926
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:fern_cluster / 0688",
+          "position": [
+            -30.639,
+            -49.149
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:fern_cluster / 0690",
+          "position": [
+            27.77,
+            6.245
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:fern_cluster / 0691",
+          "position": [
+            23.28,
+            50.022
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:fern_cluster / 0692",
+          "position": [
+            -21.104,
+            34.73
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:fern_cluster / 0693",
+          "position": [
+            52.771,
+            -70.258
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:fern_cluster / 0696",
+          "position": [
+            -14.887,
+            -23.675
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:fern_cluster / 0700",
+          "position": [
+            -49.327,
+            -22.574
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:fern_cluster / 0704",
+          "position": [
+            3.074,
+            69.537
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:fern_cluster / 0707",
+          "position": [
+            -18.56,
+            2.334
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:fern_cluster / 0708",
+          "position": [
+            -43.072,
+            -10.007
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:fern_cluster / 0709",
+          "position": [
+            -49.009,
+            -7.441
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:fern_cluster / 0711",
+          "position": [
+            -9.925,
+            -40.329
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:fern_cluster / 0715",
+          "position": [
+            -13.569,
+            64.297
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:fern_cluster / 0718",
+          "position": [
+            -33.595,
+            -21.552
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:fern_cluster / 0723",
+          "position": [
+            -8.284,
+            66.013
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:fern_cluster / 0725",
+          "position": [
+            -70.562,
+            37.223
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:fern_cluster / 0726",
+          "position": [
+            23.003,
+            -63.582
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:fern_cluster / 0727",
+          "position": [
+            7.716,
+            -30.785
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:fern_cluster / 0730",
+          "position": [
+            -25.879,
+            7.686
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:fern_cluster / 0732",
+          "position": [
+            -26.374,
+            -11.285
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:fern_cluster / 0735",
+          "position": [
+            -31.2,
+            45.71
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:fern_cluster / 0737",
+          "position": [
+            47.635,
+            21.738
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:fern_cluster / 0739",
+          "position": [
+            -2.173,
+            45.024
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:fern_cluster / 0743",
+          "position": [
+            -40.119,
+            69.185
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:fern_cluster / 0745",
+          "position": [
+            28.127,
+            14.146
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:fern_cluster / 0747",
+          "position": [
+            -13.248,
+            37.911
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:fern_cluster / 0748",
+          "position": [
+            -2.759,
+            -62.105
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:fern_cluster / 0750",
+          "position": [
+            -44.401,
+            5.11
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:fern_cluster / 0752",
+          "position": [
+            31.0,
+            58.76
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:fern_cluster / 0754",
+          "position": [
+            -18.315,
+            66.05
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:fern_cluster / 0756",
+          "position": [
+            -18.811,
+            65.992
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:fern_cluster / 0760",
+          "position": [
+            22.82,
+            68.024
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:fern_cluster / 0762",
+          "position": [
+            64.215,
+            -5.652
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:fern_cluster / 0765",
+          "position": [
+            -48.596,
+            -34.946
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:fern_cluster / 0770",
+          "position": [
+            37.239,
+            -12.649
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:fern_cluster / 0777",
+          "position": [
+            69.626,
+            -37.97
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:fern_cluster / 0779",
+          "position": [
+            -8.296,
+            -21.186
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:fern_cluster / 0781",
+          "position": [
+            -11.388,
+            28.247
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:fern_cluster / 0783",
+          "position": [
+            -43.798,
+            -6.637
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:fern_cluster / 0784",
+          "position": [
+            57.774,
+            29.164
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:fern_cluster / 0785",
+          "position": [
+            -8.442,
+            -42.237
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:fern_cluster / 0787",
+          "position": [
+            61.843,
+            -27.736
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:fern_cluster / 0789",
+          "position": [
+            20.422,
+            69.455
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:fern_cluster / 0790",
+          "position": [
+            -27.55,
+            -1.374
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:fern_cluster / 0792",
+          "position": [
+            63.431,
+            13.791
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:fern_cluster / 0794",
+          "position": [
+            48.942,
+            15.102
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:fern_cluster / 0795",
+          "position": [
+            -54.544,
+            70.389
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:fern_cluster / 0797",
+          "position": [
+            0.583,
+            40.978
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:fern_cluster / 0798",
+          "position": [
+            19.284,
+            -34.848
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:fern_cluster / 0799",
+          "position": [
+            -0.863,
+            -52.525
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:fern_cluster / 0801",
+          "position": [
+            -9.845,
+            -43.677
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:fern_cluster / 0803",
+          "position": [
+            -27.935,
+            -67.82
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:fern_cluster / 0805",
+          "position": [
+            -9.608,
+            56.114
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:fern_cluster / 0807",
+          "position": [
+            -60.918,
+            -5.902
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:fern_cluster / 0809",
+          "position": [
+            -0.649,
+            -48.119
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:fern_cluster / 0810",
+          "position": [
+            -9.025,
+            -31.672
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:fern_cluster / 0812",
+          "position": [
+            22.719,
+            -68.23
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:fern_cluster / 0814",
+          "position": [
+            -63.615,
+            27.508
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:fern_cluster / 0816",
+          "position": [
+            49.762,
+            -17.82
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:fern_cluster / 0817",
+          "position": [
+            17.645,
+            41.252
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:fern_cluster / 0818",
+          "position": [
+            -70.819,
+            -3.837
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:fern_cluster / 0825",
+          "position": [
+            40.312,
+            -69.721
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:fern_cluster / 0828",
+          "position": [
+            49.494,
+            32.171
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:fern_cluster / 0860",
+          "position": [
+            -32.954,
+            48.808
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:fern_cluster / 0862",
+          "position": [
+            -29.786,
+            46.319
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:fern_cluster / 0866",
+          "position": [
+            -16.94,
+            32.013
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:fern_cluster / 0868",
+          "position": [
+            -13.772,
+            29.524
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:fern_cluster / 0872",
+          "position": [
+            23.663,
+            -7.711
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:fern_cluster / 0874",
+          "position": [
+            26.831,
+            -10.2
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:fern_cluster / 0878",
+          "position": [
+            37.048,
+            -21.479
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:fern_cluster / 0880",
+          "position": [
+            40.216,
+            -23.968
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:fern_cluster / 0884",
+          "position": [
+            68.546,
+            -53.338
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:fern_cluster / 0886",
+          "position": [
+            71.714,
+            -55.827
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:fern_cluster / 0920",
+          "position": [
+            -44.283,
+            28.429
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:fern_cluster / 0922",
+          "position": [
+            -41.794,
+            25.261
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:fern_cluster / 0926",
+          "position": [
+            -27.487,
+            12.415
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:fern_cluster / 0928",
+          "position": [
+            -24.998,
+            9.247
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:fern_cluster / 0932",
+          "position": [
+            12.237,
+            -28.189
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:fern_cluster / 0934",
+          "position": [
+            14.726,
+            -31.357
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:fern_cluster / 0938",
+          "position": [
+            26.004,
+            -41.574
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:fern_cluster / 0940",
+          "position": [
+            28.493,
+            -44.742
+          ],
+          "solid": false
+        }
+      ],
+      "referenceFile": "art/verdant-confluence/library/fern_cluster.glb",
+      "requirementId": "verdant.map.group.fern-cluster",
+      "source": "foliage.glb"
+    },
+    {
+      "archetype": "flowering_shrub",
+      "kind": "vegetation",
+      "maxTriangles": 1600,
+      "name": "Flowering shrub",
+      "nameRu": "Цветущий куст",
+      "placements": [
+        {
+          "instanceKey": "foliage.glb:flowering_shrub / 0005",
+          "position": [
+            -77.24,
+            -50.04
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:flowering_shrub / 0007",
+          "position": [
+            -50.04,
+            -50.04
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:flowering_shrub / 0009",
+          "position": [
+            -77.24,
+            -77.24
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:flowering_shrub / 0011",
+          "position": [
+            -50.04,
+            -77.24
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:flowering_shrub / 0020",
+          "position": [
+            50.04,
+            77.24
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:flowering_shrub / 0022",
+          "position": [
+            77.24,
+            77.24
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:flowering_shrub / 0024",
+          "position": [
+            50.04,
+            50.04
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:flowering_shrub / 0026",
+          "position": [
+            77.24,
+            50.04
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:flowering_shrub / 0072",
+          "position": [
+            21.601,
+            -54.24
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:flowering_shrub / 0073",
+          "position": [
+            23.596,
+            -50.129
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:flowering_shrub / 0076",
+          "position": [
+            -6.404,
+            29.065
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:flowering_shrub / 0077",
+          "position": [
+            -8.788,
+            32.051
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:flowering_shrub / 0080",
+          "position": [
+            -45.487,
+            -25.663
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:flowering_shrub / 0081",
+          "position": [
+            -45.242,
+            -25.972
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:flowering_shrub / 0084",
+          "position": [
+            -26.145,
+            63.138
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:flowering_shrub / 0085",
+          "position": [
+            -22.215,
+            60.287
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:flowering_shrub / 0088",
+          "position": [
+            6.5,
+            41.98
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:flowering_shrub / 0089",
+          "position": [
+            5.294,
+            41.579
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:flowering_shrub / 0092",
+          "position": [
+            -4.749,
+            -19.237
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:flowering_shrub / 0093",
+          "position": [
+            -8.254,
+            -19.116
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:flowering_shrub / 0096",
+          "position": [
+            0.147,
+            -30.193
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:flowering_shrub / 0097",
+          "position": [
+            -4.062,
+            -29.976
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:flowering_shrub / 0100",
+          "position": [
+            -54.762,
+            19.455
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:flowering_shrub / 0101",
+          "position": [
+            -54.286,
+            19.025
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:flowering_shrub / 0104",
+          "position": [
+            -64.069,
+            3.4
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:flowering_shrub / 0105",
+          "position": [
+            -68.881,
+            4.803
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:flowering_shrub / 0108",
+          "position": [
+            -18.2,
+            -42.293
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:flowering_shrub / 0109",
+          "position": [
+            -21.317,
+            -43.158
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:flowering_shrub / 0112",
+          "position": [
+            1.389,
+            -51.385
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:flowering_shrub / 0113",
+          "position": [
+            5.989,
+            -54.075
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:flowering_shrub / 0116",
+          "position": [
+            -17.361,
+            38.703
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:flowering_shrub / 0117",
+          "position": [
+            -15.609,
+            44.021
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:flowering_shrub / 0120",
+          "position": [
+            67.895,
+            31.875
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:flowering_shrub / 0121",
+          "position": [
+            68.008,
+            33.035
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:flowering_shrub / 0124",
+          "position": [
+            -44.285,
+            -22.282
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:flowering_shrub / 0125",
+          "position": [
+            -42.037,
+            -21.652
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:flowering_shrub / 0128",
+          "position": [
+            -68.524,
+            -20.565
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:flowering_shrub / 0129",
+          "position": [
+            -66.005,
+            -20.377
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:flowering_shrub / 0132",
+          "position": [
+            34.944,
+            53.536
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:flowering_shrub / 0133",
+          "position": [
+            31.717,
+            57.649
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:flowering_shrub / 0136",
+          "position": [
+            -0.745,
+            -59.613
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:flowering_shrub / 0137",
+          "position": [
+            -5.559,
+            -58.68
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:flowering_shrub / 0140",
+          "position": [
+            51.895,
+            25.523
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:flowering_shrub / 0141",
+          "position": [
+            50.688,
+            26.346
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:flowering_shrub / 0144",
+          "position": [
+            24.826,
+            11.933
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:flowering_shrub / 0145",
+          "position": [
+            30.16,
+            12.12
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:flowering_shrub / 0148",
+          "position": [
+            62.33,
+            -0.264
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:flowering_shrub / 0149",
+          "position": [
+            60.901,
+            1.685
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:flowering_shrub / 0152",
+          "position": [
+            -16.699,
+            57.575
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:flowering_shrub / 0153",
+          "position": [
+            -21.052,
+            56.544
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:flowering_shrub / 0156",
+          "position": [
+            39.526,
+            19.136
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:flowering_shrub / 0157",
+          "position": [
+            39.017,
+            24.425
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:flowering_shrub / 0160",
+          "position": [
+            23.247,
+            38.221
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:flowering_shrub / 0161",
+          "position": [
+            19.33,
+            36.064
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:flowering_shrub / 0164",
+          "position": [
+            28.615,
+            -45.018
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:flowering_shrub / 0165",
+          "position": [
+            26.89,
+            -46.67
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:flowering_shrub / 0168",
+          "position": [
+            14.093,
+            -66.412
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:flowering_shrub / 0169",
+          "position": [
+            11.829,
+            -62.886
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:flowering_shrub / 0172",
+          "position": [
+            -8.007,
+            54.964
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:flowering_shrub / 0173",
+          "position": [
+            -13.328,
+            56.676
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:flowering_shrub / 0176",
+          "position": [
+            30.016,
+            2.729
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:flowering_shrub / 0177",
+          "position": [
+            34.34,
+            1.757
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:flowering_shrub / 0180",
+          "position": [
+            27.107,
+            -67.305
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:flowering_shrub / 0181",
+          "position": [
+            26.65,
+            -68.307
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:flowering_shrub / 0184",
+          "position": [
+            59.765,
+            -11.88
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:flowering_shrub / 0185",
+          "position": [
+            61.891,
+            -16.983
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:flowering_shrub / 0188",
+          "position": [
+            -3.406,
+            46.772
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:flowering_shrub / 0189",
+          "position": [
+            -6.727,
+            43.486
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:flowering_shrub / 0192",
+          "position": [
+            -15.993,
+            -55.375
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:flowering_shrub / 0193",
+          "position": [
+            -15.185,
+            -58.734
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:flowering_shrub / 0196",
+          "position": [
+            39.168,
+            14.994
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:flowering_shrub / 0197",
+          "position": [
+            36.606,
+            11.75
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:flowering_shrub / 0200",
+          "position": [
+            -19.028,
+            -1.574
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:flowering_shrub / 0201",
+          "position": [
+            -20.636,
+            3.727
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:flowering_shrub / 0204",
+          "position": [
+            -12.519,
+            -67.529
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:flowering_shrub / 0205",
+          "position": [
+            -14.241,
+            -66.847
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:flowering_shrub / 0208",
+          "position": [
+            -54.942,
+            3.436
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:flowering_shrub / 0209",
+          "position": [
+            -56.369,
+            3.439
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:flowering_shrub / 0212",
+          "position": [
+            -6.833,
+            39.606
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:flowering_shrub / 0213",
+          "position": [
+            -1.574,
+            37.688
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:flowering_shrub / 0216",
+          "position": [
+            -26.951,
+            -52.928
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:flowering_shrub / 0217",
+          "position": [
+            -24.564,
+            -48.42
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:flowering_shrub / 0220",
+          "position": [
+            -56.969,
+            -22.105
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:flowering_shrub / 0221",
+          "position": [
+            -54.386,
+            -17.161
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:flowering_shrub / 0224",
+          "position": [
+            -11.801,
+            -55.533
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:flowering_shrub / 0225",
+          "position": [
+            -8.979,
+            -59.984
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:flowering_shrub / 0228",
+          "position": [
+            -39.416,
+            24.68
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:flowering_shrub / 0231",
+          "position": [
+            58.409,
+            31.923
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:flowering_shrub / 0232",
+          "position": [
+            58.172,
+            32.718
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:flowering_shrub / 0235",
+          "position": [
+            13.208,
+            40.243
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:flowering_shrub / 0236",
+          "position": [
+            7.887,
+            38.506
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:flowering_shrub / 0239",
+          "position": [
+            38.188,
+            -6.619
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:flowering_shrub / 0240",
+          "position": [
+            37.602,
+            -7.151
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:flowering_shrub / 0243",
+          "position": [
+            44.536,
+            -25.52
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:flowering_shrub / 0244",
+          "position": [
+            46.888,
+            -29.355
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:flowering_shrub / 0247",
+          "position": [
+            -45.563,
+            7.93
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:flowering_shrub / 0248",
+          "position": [
+            -50.136,
+            8.283
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:flowering_shrub / 0251",
+          "position": [
+            18.398,
+            -35.162
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:flowering_shrub / 0252",
+          "position": [
+            17.214,
+            -35.814
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:flowering_shrub / 0255",
+          "position": [
+            -13.923,
+            -31.658
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:flowering_shrub / 0256",
+          "position": [
+            -13.463,
+            -31.948
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:flowering_shrub / 0259",
+          "position": [
+            -5.625,
+            22.146
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:flowering_shrub / 0260",
+          "position": [
+            -1.071,
+            22.551
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:flowering_shrub / 0263",
+          "position": [
+            -45.644,
+            26.15
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:flowering_shrub / 0264",
+          "position": [
+            -47.534,
+            26.687
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:flowering_shrub / 0267",
+          "position": [
+            3.148,
+            53.003
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:flowering_shrub / 0268",
+          "position": [
+            3.193,
+            58.593
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:flowering_shrub / 0271",
+          "position": [
+            -21.764,
+            -40.32
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:flowering_shrub / 0272",
+          "position": [
+            -27.304,
+            -40.395
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:flowering_shrub / 0275",
+          "position": [
+            46.071,
+            33.992
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:flowering_shrub / 0276",
+          "position": [
+            50.022,
+            33.329
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:flowering_shrub / 0279",
+          "position": [
+            15.761,
+            -56.687
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:flowering_shrub / 0280",
+          "position": [
+            15.984,
+            -59.343
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:flowering_shrub / 0283",
+          "position": [
+            40.713,
+            2.754
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:flowering_shrub / 0284",
+          "position": [
+            41.563,
+            -2.706
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:flowering_shrub / 0287",
+          "position": [
+            69.256,
+            -1.846
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:flowering_shrub / 0288",
+          "position": [
+            67.883,
+            -1.055
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:flowering_shrub / 0291",
+          "position": [
+            56.78,
+            -23.526
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:flowering_shrub / 0292",
+          "position": [
+            59.33,
+            -23.369
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:flowering_shrub / 0295",
+          "position": [
+            -28.5,
+            -43.917
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:flowering_shrub / 0296",
+          "position": [
+            -31.158,
+            -47.566
+          ],
+          "solid": false
+        }
+      ],
+      "referenceFile": "art/verdant-confluence/library/flowering_shrub.glb",
+      "requirementId": "verdant.map.group.flowering-shrub",
+      "source": "foliage.glb"
+    },
+    {
+      "archetype": "grass_fan",
+      "kind": "vegetation",
+      "maxTriangles": 1600,
+      "name": "Grass tuft",
+      "nameRu": "Пучок травы",
+      "placements": [
+        {
+          "instanceKey": "foliage.glb:grass_fan / 0366",
+          "position": [
+            -23.136,
+            0.156
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:grass_fan / 0367",
+          "position": [
+            -63.547,
+            -31.245
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:grass_fan / 0369",
+          "position": [
+            -22.489,
+            59.456
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:grass_fan / 0370",
+          "position": [
+            -11.362,
+            32.875
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:grass_fan / 0372",
+          "position": [
+            -49.065,
+            15.126
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:grass_fan / 0377",
+          "position": [
+            32.568,
+            12.191
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:grass_fan / 0380",
+          "position": [
+            48.309,
+            29.567
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:grass_fan / 0381",
+          "position": [
+            -64.944,
+            19.581
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:grass_fan / 0384",
+          "position": [
+            -28.35,
+            -65.516
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:grass_fan / 0385",
+          "position": [
+            13.5,
+            49.038
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:grass_fan / 0386",
+          "position": [
+            -25.192,
+            1.914
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:grass_fan / 0388",
+          "position": [
+            -47.448,
+            83.574
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:grass_fan / 0391",
+          "position": [
+            -60.465,
+            -31.479
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:grass_fan / 0392",
+          "position": [
+            -15.324,
+            -52.413
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:grass_fan / 0393",
+          "position": [
+            -33.069,
+            -11.17
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:grass_fan / 0396",
+          "position": [
+            -43.298,
+            5.084
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:grass_fan / 0399",
+          "position": [
+            -71.027,
+            52.969
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:grass_fan / 0401",
+          "position": [
+            1.172,
+            -39.573
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:grass_fan / 0402",
+          "position": [
+            22.202,
+            0.038
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:grass_fan / 0405",
+          "position": [
+            67.509,
+            21.365
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:grass_fan / 0407",
+          "position": [
+            43.73,
+            -69.716
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:grass_fan / 0410",
+          "position": [
+            -56.356,
+            24.688
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:grass_fan / 0411",
+          "position": [
+            -44.253,
+            31.062
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:grass_fan / 0413",
+          "position": [
+            -50.346,
+            -25.892
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:grass_fan / 0415",
+          "position": [
+            7.211,
+            -67.444
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:grass_fan / 0416",
+          "position": [
+            40.828,
+            -27.836
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:grass_fan / 0417",
+          "position": [
+            27.111,
+            -64.089
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:grass_fan / 0418",
+          "position": [
+            1.293,
+            -64.982
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:grass_fan / 0421",
+          "position": [
+            -60.461,
+            -33.034
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:grass_fan / 0425",
+          "position": [
+            63.082,
+            -28.403
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:grass_fan / 0429",
+          "position": [
+            -52.417,
+            68.723
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:grass_fan / 0431",
+          "position": [
+            -16.031,
+            -27.631
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:grass_fan / 0435",
+          "position": [
+            -16.528,
+            -4.833
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:grass_fan / 0437",
+          "position": [
+            31.137,
+            10.037
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:grass_fan / 0440",
+          "position": [
+            -33.308,
+            -16.202
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:grass_fan / 0441",
+          "position": [
+            1.373,
+            45.884
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:grass_fan / 0442",
+          "position": [
+            -54.521,
+            24.152
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:grass_fan / 0443",
+          "position": [
+            -69.564,
+            18.099
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:grass_fan / 0445",
+          "position": [
+            -4.42,
+            46.228
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:grass_fan / 0446",
+          "position": [
+            45.667,
+            31.399
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:grass_fan / 0448",
+          "position": [
+            60.561,
+            17.079
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:grass_fan / 0450",
+          "position": [
+            -18.24,
+            -44.065
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:grass_fan / 0452",
+          "position": [
+            25.661,
+            67.599
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:grass_fan / 0453",
+          "position": [
+            31.684,
+            13.074
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:grass_fan / 0455",
+          "position": [
+            -40.076,
+            10.449
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:grass_fan / 0460",
+          "position": [
+            16.496,
+            -49.611
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:grass_fan / 0462",
+          "position": [
+            11.297,
+            -42.52
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:grass_fan / 0464",
+          "position": [
+            -10.659,
+            -46.667
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:grass_fan / 0469",
+          "position": [
+            -6.016,
+            41.378
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:grass_fan / 0470",
+          "position": [
+            53.549,
+            39.035
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:grass_fan / 0471",
+          "position": [
+            -10.266,
+            -50.18
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:grass_fan / 0474",
+          "position": [
+            64.911,
+            -14.603
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:grass_fan / 0475",
+          "position": [
+            -40.225,
+            -30.462
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:grass_fan / 0477",
+          "position": [
+            -70.884,
+            -15.251
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:grass_fan / 0478",
+          "position": [
+            37.04,
+            62.488
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:grass_fan / 0480",
+          "position": [
+            -83.566,
+            9.035
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:grass_fan / 0483",
+          "position": [
+            12.068,
+            -48.323
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:grass_fan / 0484",
+          "position": [
+            51.138,
+            26.502
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:grass_fan / 0485",
+          "position": [
+            -67.455,
+            -34.457
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:grass_fan / 0488",
+          "position": [
+            30.197,
+            64.394
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:grass_fan / 0490",
+          "position": [
+            -63.927,
+            -24.201
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:grass_fan / 0491",
+          "position": [
+            0.7,
+            -20.24
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:grass_fan / 0493",
+          "position": [
+            66.509,
+            -25.861
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:grass_fan / 0496",
+          "position": [
+            -41.964,
+            -33.062
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:grass_fan / 0498",
+          "position": [
+            -70.165,
+            -31.16
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:grass_fan / 0499",
+          "position": [
+            -57.105,
+            -34.546
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:grass_fan / 0501",
+          "position": [
+            -10.074,
+            61.814
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:grass_fan / 0503",
+          "position": [
+            -57.245,
+            -8.898
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:grass_fan / 0504",
+          "position": [
+            -62.681,
+            26.307
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:grass_fan / 0505",
+          "position": [
+            63.109,
+            27.18
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:grass_fan / 0507",
+          "position": [
+            53.803,
+            24.414
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:grass_fan / 0510",
+          "position": [
+            55.604,
+            13.551
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:grass_fan / 0512",
+          "position": [
+            41.578,
+            22.895
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:grass_fan / 0515",
+          "position": [
+            17.858,
+            49.458
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:grass_fan / 0516",
+          "position": [
+            -83.679,
+            -16.759
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:grass_fan / 0518",
+          "position": [
+            68.841,
+            -14.137
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:grass_fan / 0521",
+          "position": [
+            56.043,
+            23.847
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:grass_fan / 0523",
+          "position": [
+            20.105,
+            -1.044
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:grass_fan / 0525",
+          "position": [
+            12.981,
+            -29.846
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:grass_fan / 0526",
+          "position": [
+            -11.126,
+            -59.099
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:grass_fan / 0528",
+          "position": [
+            12.937,
+            2.013
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:grass_fan / 0530",
+          "position": [
+            -11.272,
+            -21.567
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:grass_fan / 0531",
+          "position": [
+            -16.908,
+            49.938
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:grass_fan / 0533",
+          "position": [
+            31.599,
+            62.908
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:grass_fan / 0534",
+          "position": [
+            17.17,
+            66.381
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:grass_fan / 0536",
+          "position": [
+            -54.507,
+            -6.098
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:grass_fan / 0539",
+          "position": [
+            1.129,
+            55.68
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:grass_fan / 0541",
+          "position": [
+            -58.439,
+            5.854
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:grass_fan / 0542",
+          "position": [
+            39.349,
+            69.763
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:grass_fan / 0544",
+          "position": [
+            -33.883,
+            -1.614
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:grass_fan / 0546",
+          "position": [
+            -53.022,
+            -36.318
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:grass_fan / 0548",
+          "position": [
+            -21.337,
+            7.176
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:grass_fan / 0553",
+          "position": [
+            45.137,
+            -16.838
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:grass_fan / 0555",
+          "position": [
+            38.573,
+            26.647
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:grass_fan / 0556",
+          "position": [
+            9.491,
+            37.245
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:grass_fan / 0558",
+          "position": [
+            -31.675,
+            -10.763
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:grass_fan / 0559",
+          "position": [
+            37.235,
+            58.781
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:grass_fan / 0560",
+          "position": [
+            49.987,
+            -27.971
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:grass_fan / 0563",
+          "position": [
+            -60.284,
+            8.671
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:grass_fan / 0565",
+          "position": [
+            4.358,
+            19.098
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:grass_fan / 0566",
+          "position": [
+            46.634,
+            12.35
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:grass_fan / 0568",
+          "position": [
+            25.445,
+            -46.624
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:grass_fan / 0570",
+          "position": [
+            61.637,
+            13.271
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:grass_fan / 0571",
+          "position": [
+            -30.146,
+            -0.719
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:grass_fan / 0572",
+          "position": [
+            -57.691,
+            13.14
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:grass_fan / 0573",
+          "position": [
+            58.031,
+            -10.69
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:grass_fan / 0574",
+          "position": [
+            39.006,
+            11.944
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:grass_fan / 0576",
+          "position": [
+            49.407,
+            30.488
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:grass_fan / 0581",
+          "position": [
+            18.805,
+            -53.63
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:grass_fan / 0583",
+          "position": [
+            -60.271,
+            -29.244
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:grass_fan / 0585",
+          "position": [
+            40.103,
+            -9.131
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:grass_fan / 0587",
+          "position": [
+            5.326,
+            49.058
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:grass_fan / 0588",
+          "position": [
+            -4.243,
+            -30.154
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:grass_fan / 0589",
+          "position": [
+            -26.281,
+            50.437
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:grass_fan / 0592",
+          "position": [
+            -60.622,
+            -2.389
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:grass_fan / 0595",
+          "position": [
+            -13.299,
+            49.991
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:grass_fan / 0596",
+          "position": [
+            15.193,
+            -67.576
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:grass_fan / 0598",
+          "position": [
+            42.442,
+            -69.104
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:grass_fan / 0603",
+          "position": [
+            6.137,
+            20.28
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:grass_fan / 0604",
+          "position": [
+            -8.854,
+            -59.66
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:grass_fan / 0606",
+          "position": [
+            -69.045,
+            32.253
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:grass_fan / 0608",
+          "position": [
+            -54.299,
+            -38.547
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:grass_fan / 0609",
+          "position": [
+            63.023,
+            -23.203
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:grass_fan / 0612",
+          "position": [
+            -59.338,
+            19.123
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:grass_fan / 0616",
+          "position": [
+            47.804,
+            -8.461
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:grass_fan / 0619",
+          "position": [
+            3.405,
+            -70.797
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:grass_fan / 0622",
+          "position": [
+            -48.439,
+            12.404
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:grass_fan / 0623",
+          "position": [
+            -42.374,
+            -17.944
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:grass_fan / 0624",
+          "position": [
+            34.375,
+            -19.811
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:grass_fan / 0625",
+          "position": [
+            -53.531,
+            -30.256
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:grass_fan / 0627",
+          "position": [
+            -54.726,
+            -14.544
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:grass_fan / 0628",
+          "position": [
+            8.258,
+            30.157
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:grass_fan / 0629",
+          "position": [
+            -52.071,
+            -29.834
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:grass_fan / 0631",
+          "position": [
+            -4.609,
+            65.106
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:grass_fan / 0633",
+          "position": [
+            1.507,
+            -62.532
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:grass_fan / 0635",
+          "position": [
+            -4.972,
+            23.485
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:grass_fan / 0636",
+          "position": [
+            -24.716,
+            63.327
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:grass_fan / 0638",
+          "position": [
+            63.733,
+            4.122
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:grass_fan / 0639",
+          "position": [
+            -18.708,
+            -54.117
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:grass_fan / 0641",
+          "position": [
+            -22.704,
+            -4.955
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:grass_fan / 0643",
+          "position": [
+            -46.913,
+            -9.896
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:grass_fan / 0645",
+          "position": [
+            -53.946,
+            -5.492
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:grass_fan / 0647",
+          "position": [
+            -36.128,
+            -7.668
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:grass_fan / 0649",
+          "position": [
+            36.369,
+            -11.799
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:grass_fan / 0653",
+          "position": [
+            21.938,
+            0.206
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:grass_fan / 0654",
+          "position": [
+            -9.217,
+            67.654
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:grass_fan / 0655",
+          "position": [
+            27.959,
+            57.201
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:grass_fan / 0657",
+          "position": [
+            10.305,
+            -64.075
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:grass_fan / 0658",
+          "position": [
+            -45.952,
+            -4.565
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:grass_fan / 0661",
+          "position": [
+            2.674,
+            16.604
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:grass_fan / 0663",
+          "position": [
+            14.001,
+            49.543
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:grass_fan / 0664",
+          "position": [
+            -3.935,
+            44.947
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:grass_fan / 0668",
+          "position": [
+            22.773,
+            -55.992
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:grass_fan / 0672",
+          "position": [
+            -14.291,
+            83.534
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:grass_fan / 0674",
+          "position": [
+            50.92,
+            20.896
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:grass_fan / 0675",
+          "position": [
+            -64.31,
+            11.746
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:grass_fan / 0678",
+          "position": [
+            3.473,
+            45.097
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:grass_fan / 0679",
+          "position": [
+            -15.331,
+            -60.451
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:grass_fan / 0682",
+          "position": [
+            65.179,
+            14.958
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:grass_fan / 0685",
+          "position": [
+            -25.741,
+            68.716
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:grass_fan / 0686",
+          "position": [
+            42.216,
+            -12.417
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:grass_fan / 0687",
+          "position": [
+            -49.004,
+            -2.916
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:grass_fan / 0689",
+          "position": [
+            30.517,
+            9.63
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:grass_fan / 0694",
+          "position": [
+            54.281,
+            -2.215
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:grass_fan / 0695",
+          "position": [
+            -34.325,
+            -25.553
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:grass_fan / 0697",
+          "position": [
+            -21.021,
+            -64.79
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:grass_fan / 0698",
+          "position": [
+            3.067,
+            26.658
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:grass_fan / 0699",
+          "position": [
+            -24.484,
+            38.146
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:grass_fan / 0701",
+          "position": [
+            -25.428,
+            51.869
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:grass_fan / 0702",
+          "position": [
+            -51.396,
+            -33.374
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:grass_fan / 0703",
+          "position": [
+            49.771,
+            7.193
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:grass_fan / 0705",
+          "position": [
+            10.105,
+            38.541
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:grass_fan / 0706",
+          "position": [
+            2.735,
+            15.526
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:grass_fan / 0710",
+          "position": [
+            -55.698,
+            -36.795
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:grass_fan / 0712",
+          "position": [
+            48.405,
+            14.026
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:grass_fan / 0713",
+          "position": [
+            47.599,
+            7.348
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:grass_fan / 0714",
+          "position": [
+            34.009,
+            11.908
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:grass_fan / 0716",
+          "position": [
+            -32.081,
+            17.668
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:grass_fan / 0717",
+          "position": [
+            56.216,
+            14.811
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:grass_fan / 0719",
+          "position": [
+            -6.518,
+            -24.478
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:grass_fan / 0720",
+          "position": [
+            2.001,
+            -27.916
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:grass_fan / 0721",
+          "position": [
+            -48.139,
+            22.439
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:grass_fan / 0722",
+          "position": [
+            -18.868,
+            -40.076
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:grass_fan / 0724",
+          "position": [
+            -35.975,
+            3.692
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:grass_fan / 0728",
+          "position": [
+            -13.912,
+            -48.657
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:grass_fan / 0729",
+          "position": [
+            31.536,
+            3.407
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:grass_fan / 0731",
+          "position": [
+            5.771,
+            40.182
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:grass_fan / 0733",
+          "position": [
+            -27.629,
+            68.76
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:grass_fan / 0734",
+          "position": [
+            -2.901,
+            -12.823
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:grass_fan / 0736",
+          "position": [
+            -69.537,
+            24.244
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:grass_fan / 0738",
+          "position": [
+            62.274,
+            -21.429
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:grass_fan / 0740",
+          "position": [
+            70.795,
+            29.256
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:grass_fan / 0741",
+          "position": [
+            -66.534,
+            9.518
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:grass_fan / 0742",
+          "position": [
+            16.183,
+            62.646
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:grass_fan / 0744",
+          "position": [
+            -37.721,
+            22.711
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:grass_fan / 0746",
+          "position": [
+            57.597,
+            28.089
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:grass_fan / 0749",
+          "position": [
+            -66.301,
+            -22.669
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:grass_fan / 0751",
+          "position": [
+            -59.163,
+            -20.695
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:grass_fan / 0753",
+          "position": [
+            -54.108,
+            19.667
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:grass_fan / 0755",
+          "position": [
+            -22.657,
+            1.705
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:grass_fan / 0757",
+          "position": [
+            19.96,
+            -0.915
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:grass_fan / 0758",
+          "position": [
+            25.263,
+            8.529
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:grass_fan / 0759",
+          "position": [
+            -57.997,
+            2.7
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:grass_fan / 0761",
+          "position": [
+            47.027,
+            -10.088
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:grass_fan / 0763",
+          "position": [
+            -26.243,
+            57.357
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:grass_fan / 0764",
+          "position": [
+            10.846,
+            57.782
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:grass_fan / 0766",
+          "position": [
+            -35.496,
+            83.606
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:grass_fan / 0767",
+          "position": [
+            42.282,
+            -28.19
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:grass_fan / 0768",
+          "position": [
+            4.892,
+            -42.673
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:grass_fan / 0769",
+          "position": [
+            6.474,
+            47.206
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:grass_fan / 0771",
+          "position": [
+            -14.798,
+            44.302
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:grass_fan / 0772",
+          "position": [
+            -16.642,
+            -69.958
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:grass_fan / 0773",
+          "position": [
+            -1.044,
+            63.001
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:grass_fan / 0774",
+          "position": [
+            23.749,
+            -51.023
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:grass_fan / 0775",
+          "position": [
+            35.118,
+            -3.817
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:grass_fan / 0776",
+          "position": [
+            -19.41,
+            52.59
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:grass_fan / 0778",
+          "position": [
+            -43.459,
+            -3.645
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:grass_fan / 0780",
+          "position": [
+            -23.062,
+            46.034
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:grass_fan / 0782",
+          "position": [
+            -36.983,
+            -69.686
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:grass_fan / 0786",
+          "position": [
+            57.777,
+            -22.376
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:grass_fan / 0788",
+          "position": [
+            49.766,
+            39.485
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:grass_fan / 0791",
+          "position": [
+            21.746,
+            -64.731
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:grass_fan / 0793",
+          "position": [
+            48.512,
+            24.563
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:grass_fan / 0796",
+          "position": [
+            54.476,
+            -20.178
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:grass_fan / 0800",
+          "position": [
+            27.648,
+            37.161
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:grass_fan / 0802",
+          "position": [
+            -15.084,
+            35.995
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:grass_fan / 0804",
+          "position": [
+            12.826,
+            42.48
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:grass_fan / 0806",
+          "position": [
+            9.126,
+            59.927
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:grass_fan / 0808",
+          "position": [
+            -30.449,
+            68.68
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:grass_fan / 0811",
+          "position": [
+            6.22,
+            -64.135
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:grass_fan / 0813",
+          "position": [
+            -48.09,
+            -38.823
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:grass_fan / 0815",
+          "position": [
+            -11.308,
+            59.839
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:grass_fan / 0819",
+          "position": [
+            -7.228,
+            52.838
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:grass_fan / 0820",
+          "position": [
+            7.053,
+            -35.21
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:grass_fan / 0821",
+          "position": [
+            -43.785,
+            -32.559
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:grass_fan / 0822",
+          "position": [
+            6.14,
+            -43.465
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:grass_fan / 0823",
+          "position": [
+            -36.499,
+            22.668
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:grass_fan / 0824",
+          "position": [
+            -35.433,
+            -46.098
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:grass_fan / 0826",
+          "position": [
+            -7.048,
+            -26.937
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:grass_fan / 0827",
+          "position": [
+            -20.0,
+            5.587
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:grass_fan / 0829",
+          "position": [
+            -22.335,
+            -12.207
+          ],
+          "solid": false
+        }
+      ],
+      "referenceFile": "art/verdant-confluence/library/grass_fan.glb",
+      "requirementId": "verdant.map.group.grass-fan",
+      "source": "foliage.glb"
+    },
+    {
+      "archetype": "river_reeds",
+      "kind": "vegetation",
+      "maxTriangles": 1600,
+      "name": "River reeds",
+      "nameRu": "Речной камыш",
+      "placements": [
+        {
+          "instanceKey": "foliage.glb:river_reeds / 0830",
+          "position": [
+            -56.676,
+            69.008
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:river_reeds / 0831",
+          "position": [
+            -52.348,
+            66.542
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:river_reeds / 0833",
+          "position": [
+            -49.208,
+            62.888
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:river_reeds / 0834",
+          "position": [
+            -36.263,
+            48.659
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:river_reeds / 0835",
+          "position": [
+            -31.93,
+            46.198
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:river_reeds / 0837",
+          "position": [
+            -29.558,
+            41.776
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:river_reeds / 0838",
+          "position": [
+            -25.131,
+            39.409
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:river_reeds / 0839",
+          "position": [
+            -22.891,
+            34.855
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:river_reeds / 0840",
+          "position": [
+            -18.666,
+            32.287
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:river_reeds / 0841",
+          "position": [
+            -16.005,
+            28.154
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:river_reeds / 0842",
+          "position": [
+            -12.455,
+            24.91
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:river_reeds / 0843",
+          "position": [
+            -8.86,
+            21.712
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:river_reeds / 0844",
+          "position": [
+            -4.655,
+            19.123
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:river_reeds / 0845",
+          "position": [
+            17.963,
+            -5.815
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:river_reeds / 0846",
+          "position": [
+            22.461,
+            -8.11
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:river_reeds / 0847",
+          "position": [
+            25.762,
+            -11.603
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:river_reeds / 0848",
+          "position": [
+            27.864,
+            -16.296
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:river_reeds / 0849",
+          "position": [
+            32.217,
+            -18.736
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:river_reeds / 0850",
+          "position": [
+            35.009,
+            -22.738
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:river_reeds / 0851",
+          "position": [
+            38.64,
+            -25.9
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:river_reeds / 0852",
+          "position": [
+            42.34,
+            -28.995
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:river_reeds / 0853",
+          "position": [
+            45.816,
+            -32.312
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:river_reeds / 0854",
+          "position": [
+            48.576,
+            -36.345
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:river_reeds / 0855",
+          "position": [
+            62.985,
+            -49.112
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:river_reeds / 0856",
+          "position": [
+            66.554,
+            -52.336
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:river_reeds / 0857",
+          "position": [
+            68.938,
+            -56.746
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:river_reeds / 0863",
+          "position": [
+            -30.483,
+            47.582
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:river_reeds / 0869",
+          "position": [
+            -14.469,
+            30.786
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:river_reeds / 0875",
+          "position": [
+            26.135,
+            -8.938
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:river_reeds / 0881",
+          "position": [
+            39.52,
+            -22.706
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:river_reeds / 0887",
+          "position": [
+            71.017,
+            -54.565
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:river_reeds / 0888",
+          "position": [
+            -69.697,
+            55.987
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:river_reeds / 0889",
+          "position": [
+            -66.469,
+            52.422
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:river_reeds / 0891",
+          "position": [
+            -62.587,
+            49.51
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:river_reeds / 0892",
+          "position": [
+            -46.16,
+            31.968
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:river_reeds / 0894",
+          "position": [
+            -42.096,
+            29.238
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:river_reeds / 0895",
+          "position": [
+            -39.147,
+            25.394
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:river_reeds / 0896",
+          "position": [
+            -34.659,
+            23.088
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:river_reeds / 0897",
+          "position": [
+            -32.552,
+            18.401
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:river_reeds / 0898",
+          "position": [
+            -27.85,
+            16.309
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:river_reeds / 0899",
+          "position": [
+            -25.839,
+            11.526
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:river_reeds / 0901",
+          "position": [
+            -21.856,
+            8.715
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:river_reeds / 0902",
+          "position": [
+            -19.049,
+            4.729
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:river_reeds / 0903",
+          "position": [
+            5.756,
+            -18.022
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:river_reeds / 0904",
+          "position": [
+            8.546,
+            -22.026
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:river_reeds / 0905",
+          "position": [
+            12.024,
+            -25.342
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:river_reeds / 0906",
+          "position": [
+            15.092,
+            -29.067
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:river_reeds / 0908",
+          "position": [
+            19.436,
+            -31.517
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:river_reeds / 0909",
+          "position": [
+            22.516,
+            -35.23
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:river_reeds / 0910",
+          "position": [
+            26.133,
+            -38.408
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:river_reeds / 0911",
+          "position": [
+            29.239,
+            -42.095
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:river_reeds / 0912",
+          "position": [
+            33.255,
+            -44.873
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:river_reeds / 0913",
+          "position": [
+            36.17,
+            -48.752
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:river_reeds / 0914",
+          "position": [
+            49.61,
+            -62.487
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:river_reeds / 0915",
+          "position": [
+            53.495,
+            -65.396
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:river_reeds / 0916",
+          "position": [
+            55.706,
+            -69.978
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:river_reeds / 0923",
+          "position": [
+            -43.056,
+            25.957
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:river_reeds / 0929",
+          "position": [
+            -26.26,
+            9.944
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:river_reeds / 0935",
+          "position": [
+            13.463,
+            -30.66
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:river_reeds / 0941",
+          "position": [
+            27.231,
+            -44.045
+          ],
+          "solid": false
+        }
+      ],
+      "referenceFile": "art/verdant-confluence/library/river_reeds.glb",
+      "requirementId": "verdant.map.group.river-reeds",
+      "source": "foliage.glb"
+    },
+    {
+      "archetype": "boulder_moss_flat",
+      "kind": "rock",
+      "maxTriangles": 3500,
+      "name": "Flat mossy boulder",
+      "nameRu": "Плоский валун",
+      "placements": [
+        {
+          "instanceKey": "foliage.glb:boulder_moss_flat / 0297",
+          "position": [
+            -58.085,
+            -9.429
+          ],
+          "solid": true
+        },
+        {
+          "instanceKey": "foliage.glb:boulder_moss_flat / 0299",
+          "position": [
+            -47.679,
+            -29.946
+          ],
+          "solid": true
+        },
+        {
+          "instanceKey": "foliage.glb:boulder_moss_flat / 0302",
+          "position": [
+            -15.47,
+            -49.117
+          ],
+          "solid": true
+        },
+        {
+          "instanceKey": "foliage.glb:boulder_moss_flat / 0306",
+          "position": [
+            9.919,
+            -49.425
+          ],
+          "solid": true
+        },
+        {
+          "instanceKey": "foliage.glb:boulder_moss_flat / 0309",
+          "position": [
+            44.355,
+            10.542
+          ],
+          "solid": true
+        },
+        {
+          "instanceKey": "foliage.glb:boulder_moss_flat / 0311",
+          "position": [
+            12.915,
+            -40.349
+          ],
+          "solid": true
+        },
+        {
+          "instanceKey": "foliage.glb:boulder_moss_flat / 0317",
+          "position": [
+            27.629,
+            68.786
+          ],
+          "solid": true
+        },
+        {
+          "instanceKey": "foliage.glb:boulder_moss_flat / 0318",
+          "position": [
+            2.414,
+            52.173
+          ],
+          "solid": true
+        },
+        {
+          "instanceKey": "foliage.glb:boulder_moss_flat / 0322",
+          "position": [
+            -57.45,
+            3.226
+          ],
+          "solid": true
+        },
+        {
+          "instanceKey": "foliage.glb:boulder_moss_flat / 0323",
+          "position": [
+            49.997,
+            -19.798
+          ],
+          "solid": true
+        },
+        {
+          "instanceKey": "foliage.glb:boulder_moss_flat / 0325",
+          "position": [
+            30.821,
+            60.902
+          ],
+          "solid": true
+        },
+        {
+          "instanceKey": "foliage.glb:boulder_moss_flat / 0327",
+          "position": [
+            -6.723,
+            -27.942
+          ],
+          "solid": true
+        },
+        {
+          "instanceKey": "foliage.glb:boulder_moss_flat / 0329",
+          "position": [
+            50.282,
+            14.487
+          ],
+          "solid": true
+        },
+        {
+          "instanceKey": "foliage.glb:boulder_moss_flat / 0330",
+          "position": [
+            8.436,
+            -37.274
+          ],
+          "solid": true
+        },
+        {
+          "instanceKey": "foliage.glb:boulder_moss_flat / 0331",
+          "position": [
+            17.025,
+            2.264
+          ],
+          "solid": true
+        },
+        {
+          "instanceKey": "foliage.glb:boulder_moss_flat / 0332",
+          "position": [
+            57.717,
+            31.735
+          ],
+          "solid": true
+        },
+        {
+          "instanceKey": "foliage.glb:boulder_moss_flat / 0333",
+          "position": [
+            2.675,
+            28.298
+          ],
+          "solid": true
+        },
+        {
+          "instanceKey": "foliage.glb:boulder_moss_flat / 0335",
+          "position": [
+            -26.758,
+            1.452
+          ],
+          "solid": true
+        },
+        {
+          "instanceKey": "foliage.glb:boulder_moss_flat / 0337",
+          "position": [
+            -58.418,
+            -19.659
+          ],
+          "solid": true
+        },
+        {
+          "instanceKey": "foliage.glb:boulder_moss_flat / 0338",
+          "position": [
+            -5.924,
+            -63.196
+          ],
+          "solid": true
+        },
+        {
+          "instanceKey": "foliage.glb:boulder_moss_flat / 0340",
+          "position": [
+            6.997,
+            -57.349
+          ],
+          "solid": true
+        },
+        {
+          "instanceKey": "foliage.glb:boulder_moss_flat / 0344",
+          "position": [
+            -25.097,
+            5.145
+          ],
+          "solid": true
+        },
+        {
+          "instanceKey": "foliage.glb:boulder_moss_flat / 0345",
+          "position": [
+            28.085,
+            59.293
+          ],
+          "solid": true
+        },
+        {
+          "instanceKey": "foliage.glb:boulder_moss_flat / 0346",
+          "position": [
+            53.792,
+            -22.926
+          ],
+          "solid": true
+        },
+        {
+          "instanceKey": "foliage.glb:boulder_moss_flat / 0349",
+          "position": [
+            37.133,
+            24.328
+          ],
+          "solid": true
+        },
+        {
+          "instanceKey": "foliage.glb:boulder_moss_flat / 0352",
+          "position": [
+            54.508,
+            -27.047
+          ],
+          "solid": true
+        },
+        {
+          "instanceKey": "foliage.glb:boulder_moss_flat / 0355",
+          "position": [
+            16.489,
+            -49.19
+          ],
+          "solid": true
+        },
+        {
+          "instanceKey": "foliage.glb:boulder_moss_flat / 0357",
+          "position": [
+            22.497,
+            56.868
+          ],
+          "solid": true
+        },
+        {
+          "instanceKey": "foliage.glb:boulder_moss_flat / 0362",
+          "position": [
+            -66.67,
+            -22.481
+          ],
+          "solid": true
+        },
+        {
+          "instanceKey": "foliage.glb:boulder_moss_flat / 0365",
+          "position": [
+            -30.154,
+            -6.521
+          ],
+          "solid": true
+        },
+        {
+          "instanceKey": "foliage.glb:boulder_moss_flat / 0858",
+          "position": [
+            -33.198,
+            47.129
+          ],
+          "solid": true
+        },
+        {
+          "instanceKey": "foliage.glb:boulder_moss_flat / 0864",
+          "position": [
+            -17.184,
+            30.333
+          ],
+          "solid": true
+        },
+        {
+          "instanceKey": "foliage.glb:boulder_moss_flat / 0870",
+          "position": [
+            23.419,
+            -9.39
+          ],
+          "solid": true
+        },
+        {
+          "instanceKey": "foliage.glb:boulder_moss_flat / 0876",
+          "position": [
+            36.804,
+            -23.158
+          ],
+          "solid": true
+        },
+        {
+          "instanceKey": "foliage.glb:boulder_moss_flat / 0882",
+          "position": [
+            68.302,
+            -55.018
+          ],
+          "solid": true
+        },
+        {
+          "instanceKey": "foliage.glb:boulder_moss_flat / 0918",
+          "position": [
+            -42.604,
+            28.673
+          ],
+          "solid": true
+        },
+        {
+          "instanceKey": "foliage.glb:boulder_moss_flat / 0924",
+          "position": [
+            -25.808,
+            12.659
+          ],
+          "solid": true
+        },
+        {
+          "instanceKey": "foliage.glb:boulder_moss_flat / 0930",
+          "position": [
+            13.916,
+            -27.945
+          ],
+          "solid": true
+        },
+        {
+          "instanceKey": "foliage.glb:boulder_moss_flat / 0936",
+          "position": [
+            27.684,
+            -41.33
+          ],
+          "solid": true
+        }
+      ],
+      "referenceFile": "art/verdant-confluence/library/boulder_moss_flat.glb",
+      "requirementId": "verdant.map.group.boulder-moss-flat",
+      "source": "foliage.glb"
+    },
+    {
+      "archetype": "boulder_moss_tall",
+      "kind": "rock",
+      "maxTriangles": 3500,
+      "name": "Tall mossy boulder",
+      "nameRu": "Высокий валун",
+      "placements": [
+        {
+          "instanceKey": "foliage.glb:boulder_moss_tall / 0298",
+          "position": [
+            -24.588,
+            41.054
+          ],
+          "solid": true
+        },
+        {
+          "instanceKey": "foliage.glb:boulder_moss_tall / 0300",
+          "position": [
+            40.958,
+            -18.766
+          ],
+          "solid": true
+        },
+        {
+          "instanceKey": "foliage.glb:boulder_moss_tall / 0301",
+          "position": [
+            14.932,
+            -64.342
+          ],
+          "solid": true
+        },
+        {
+          "instanceKey": "foliage.glb:boulder_moss_tall / 0303",
+          "position": [
+            -24.652,
+            -62.345
+          ],
+          "solid": true
+        },
+        {
+          "instanceKey": "foliage.glb:boulder_moss_tall / 0304",
+          "position": [
+            -20.918,
+            -68.456
+          ],
+          "solid": true
+        },
+        {
+          "instanceKey": "foliage.glb:boulder_moss_tall / 0305",
+          "position": [
+            -2.013,
+            19.43
+          ],
+          "solid": true
+        },
+        {
+          "instanceKey": "foliage.glb:boulder_moss_tall / 0307",
+          "position": [
+            4.425,
+            -61.583
+          ],
+          "solid": true
+        },
+        {
+          "instanceKey": "foliage.glb:boulder_moss_tall / 0308",
+          "position": [
+            -52.662,
+            13.496
+          ],
+          "solid": true
+        },
+        {
+          "instanceKey": "foliage.glb:boulder_moss_tall / 0310",
+          "position": [
+            5.069,
+            -24.471
+          ],
+          "solid": true
+        },
+        {
+          "instanceKey": "foliage.glb:boulder_moss_tall / 0312",
+          "position": [
+            45.693,
+            -13.664
+          ],
+          "solid": true
+        },
+        {
+          "instanceKey": "foliage.glb:boulder_moss_tall / 0313",
+          "position": [
+            -12.367,
+            -44.039
+          ],
+          "solid": true
+        },
+        {
+          "instanceKey": "foliage.glb:boulder_moss_tall / 0314",
+          "position": [
+            -16.777,
+            34.152
+          ],
+          "solid": true
+        },
+        {
+          "instanceKey": "foliage.glb:boulder_moss_tall / 0315",
+          "position": [
+            -45.036,
+            -9.827
+          ],
+          "solid": true
+        },
+        {
+          "instanceKey": "foliage.glb:boulder_moss_tall / 0316",
+          "position": [
+            11.382,
+            42.381
+          ],
+          "solid": true
+        },
+        {
+          "instanceKey": "foliage.glb:boulder_moss_tall / 0319",
+          "position": [
+            44.005,
+            30.344
+          ],
+          "solid": true
+        },
+        {
+          "instanceKey": "foliage.glb:boulder_moss_tall / 0320",
+          "position": [
+            65.006,
+            -11.566
+          ],
+          "solid": true
+        },
+        {
+          "instanceKey": "foliage.glb:boulder_moss_tall / 0321",
+          "position": [
+            1.243,
+            45.33
+          ],
+          "solid": true
+        },
+        {
+          "instanceKey": "foliage.glb:boulder_moss_tall / 0324",
+          "position": [
+            40.381,
+            18.222
+          ],
+          "solid": true
+        },
+        {
+          "instanceKey": "foliage.glb:boulder_moss_tall / 0326",
+          "position": [
+            -28.639,
+            -15.107
+          ],
+          "solid": true
+        },
+        {
+          "instanceKey": "foliage.glb:boulder_moss_tall / 0328",
+          "position": [
+            -54.684,
+            -23.205
+          ],
+          "solid": true
+        },
+        {
+          "instanceKey": "foliage.glb:boulder_moss_tall / 0334",
+          "position": [
+            -48.437,
+            68.331
+          ],
+          "solid": true
+        },
+        {
+          "instanceKey": "foliage.glb:boulder_moss_tall / 0336",
+          "position": [
+            -16.764,
+            -36.296
+          ],
+          "solid": true
+        },
+        {
+          "instanceKey": "foliage.glb:boulder_moss_tall / 0339",
+          "position": [
+            65.822,
+            -1.993
+          ],
+          "solid": true
+        },
+        {
+          "instanceKey": "foliage.glb:boulder_moss_tall / 0341",
+          "position": [
+            50.676,
+            16.188
+          ],
+          "solid": true
+        },
+        {
+          "instanceKey": "foliage.glb:boulder_moss_tall / 0342",
+          "position": [
+            3.15,
+            -43.692
+          ],
+          "solid": true
+        },
+        {
+          "instanceKey": "foliage.glb:boulder_moss_tall / 0343",
+          "position": [
+            -63.597,
+            -1.614
+          ],
+          "solid": true
+        },
+        {
+          "instanceKey": "foliage.glb:boulder_moss_tall / 0347",
+          "position": [
+            -68.541,
+            -19.491
+          ],
+          "solid": true
+        },
+        {
+          "instanceKey": "foliage.glb:boulder_moss_tall / 0348",
+          "position": [
+            3.324,
+            -40.923
+          ],
+          "solid": true
+        },
+        {
+          "instanceKey": "foliage.glb:boulder_moss_tall / 0350",
+          "position": [
+            -62.445,
+            -9.076
+          ],
+          "solid": true
+        },
+        {
+          "instanceKey": "foliage.glb:boulder_moss_tall / 0351",
+          "position": [
+            -68.962,
+            14.408
+          ],
+          "solid": true
+        },
+        {
+          "instanceKey": "foliage.glb:boulder_moss_tall / 0353",
+          "position": [
+            -25.248,
+            -61.28
+          ],
+          "solid": true
+        },
+        {
+          "instanceKey": "foliage.glb:boulder_moss_tall / 0354",
+          "position": [
+            -59.336,
+            -29.276
+          ],
+          "solid": true
+        },
+        {
+          "instanceKey": "foliage.glb:boulder_moss_tall / 0356",
+          "position": [
+            -53.47,
+            -28.886
+          ],
+          "solid": true
+        },
+        {
+          "instanceKey": "foliage.glb:boulder_moss_tall / 0358",
+          "position": [
+            21.506,
+            35.703
+          ],
+          "solid": true
+        },
+        {
+          "instanceKey": "foliage.glb:boulder_moss_tall / 0359",
+          "position": [
+            -7.065,
+            -32.82
+          ],
+          "solid": true
+        },
+        {
+          "instanceKey": "foliage.glb:boulder_moss_tall / 0360",
+          "position": [
+            62.041,
+            33.512
+          ],
+          "solid": true
+        },
+        {
+          "instanceKey": "foliage.glb:boulder_moss_tall / 0361",
+          "position": [
+            40.885,
+            20.961
+          ],
+          "solid": true
+        },
+        {
+          "instanceKey": "foliage.glb:boulder_moss_tall / 0363",
+          "position": [
+            13.842,
+            -57.57
+          ],
+          "solid": true
+        },
+        {
+          "instanceKey": "foliage.glb:boulder_moss_tall / 0364",
+          "position": [
+            -22.2,
+            61.1
+          ],
+          "solid": true
+        },
+        {
+          "instanceKey": "foliage.glb:boulder_moss_tall / 0832",
+          "position": [
+            -52.348,
+            66.542
+          ],
+          "solid": true
+        },
+        {
+          "instanceKey": "foliage.glb:boulder_moss_tall / 0836",
+          "position": [
+            -31.93,
+            46.198
+          ],
+          "solid": true
+        },
+        {
+          "instanceKey": "foliage.glb:boulder_moss_tall / 0859",
+          "position": [
+            -33.594,
+            49.448
+          ],
+          "solid": true
+        },
+        {
+          "instanceKey": "foliage.glb:boulder_moss_tall / 0861",
+          "position": [
+            -30.426,
+            46.959
+          ],
+          "solid": true
+        },
+        {
+          "instanceKey": "foliage.glb:boulder_moss_tall / 0865",
+          "position": [
+            -17.58,
+            32.653
+          ],
+          "solid": true
+        },
+        {
+          "instanceKey": "foliage.glb:boulder_moss_tall / 0867",
+          "position": [
+            -14.412,
+            30.164
+          ],
+          "solid": true
+        },
+        {
+          "instanceKey": "foliage.glb:boulder_moss_tall / 0871",
+          "position": [
+            23.023,
+            -7.071
+          ],
+          "solid": true
+        },
+        {
+          "instanceKey": "foliage.glb:boulder_moss_tall / 0873",
+          "position": [
+            26.191,
+            -9.56
+          ],
+          "solid": true
+        },
+        {
+          "instanceKey": "foliage.glb:boulder_moss_tall / 0877",
+          "position": [
+            36.408,
+            -20.839
+          ],
+          "solid": true
+        },
+        {
+          "instanceKey": "foliage.glb:boulder_moss_tall / 0879",
+          "position": [
+            39.576,
+            -23.328
+          ],
+          "solid": true
+        },
+        {
+          "instanceKey": "foliage.glb:boulder_moss_tall / 0883",
+          "position": [
+            67.906,
+            -52.698
+          ],
+          "solid": true
+        },
+        {
+          "instanceKey": "foliage.glb:boulder_moss_tall / 0885",
+          "position": [
+            71.074,
+            -55.187
+          ],
+          "solid": true
+        },
+        {
+          "instanceKey": "foliage.glb:boulder_moss_tall / 0890",
+          "position": [
+            -66.469,
+            52.422
+          ],
+          "solid": true
+        },
+        {
+          "instanceKey": "foliage.glb:boulder_moss_tall / 0893",
+          "position": [
+            -46.16,
+            31.968
+          ],
+          "solid": true
+        },
+        {
+          "instanceKey": "foliage.glb:boulder_moss_tall / 0900",
+          "position": [
+            -25.839,
+            11.526
+          ],
+          "solid": true
+        },
+        {
+          "instanceKey": "foliage.glb:boulder_moss_tall / 0907",
+          "position": [
+            15.092,
+            -29.067
+          ],
+          "solid": true
+        },
+        {
+          "instanceKey": "foliage.glb:boulder_moss_tall / 0917",
+          "position": [
+            55.706,
+            -69.978
+          ],
+          "solid": true
+        },
+        {
+          "instanceKey": "foliage.glb:boulder_moss_tall / 0919",
+          "position": [
+            -44.923,
+            29.069
+          ],
+          "solid": true
+        },
+        {
+          "instanceKey": "foliage.glb:boulder_moss_tall / 0921",
+          "position": [
+            -42.434,
+            25.901
+          ],
+          "solid": true
+        },
+        {
+          "instanceKey": "foliage.glb:boulder_moss_tall / 0925",
+          "position": [
+            -28.127,
+            13.055
+          ],
+          "solid": true
+        },
+        {
+          "instanceKey": "foliage.glb:boulder_moss_tall / 0927",
+          "position": [
+            -25.638,
+            9.887
+          ],
+          "solid": true
+        },
+        {
+          "instanceKey": "foliage.glb:boulder_moss_tall / 0931",
+          "position": [
+            11.597,
+            -27.549
+          ],
+          "solid": true
+        },
+        {
+          "instanceKey": "foliage.glb:boulder_moss_tall / 0933",
+          "position": [
+            14.086,
+            -30.717
+          ],
+          "solid": true
+        },
+        {
+          "instanceKey": "foliage.glb:boulder_moss_tall / 0937",
+          "position": [
+            25.364,
+            -40.934
+          ],
+          "solid": true
+        },
+        {
+          "instanceKey": "foliage.glb:boulder_moss_tall / 0939",
+          "position": [
+            27.853,
+            -44.102
+          ],
+          "solid": true
+        }
+      ],
+      "referenceFile": "art/verdant-confluence/library/boulder_moss_tall.glb",
+      "requirementId": "verdant.map.group.boulder-moss-tall",
+      "source": "foliage.glb"
+    },
+    {
+      "archetype": "rock_stratified_outcrop",
+      "kind": "rock",
+      "maxTriangles": 3500,
+      "name": "Layered outcrop",
+      "nameRu": "Слоистая скала",
+      "placements": [
+        {
+          "instanceKey": "environment.glb:rock_stratified_outcrop / 0066",
+          "position": [
+            -28.801,
+            57.144
+          ],
+          "solid": true
+        },
+        {
+          "instanceKey": "environment.glb:rock_stratified_outcrop / 0067",
+          "position": [
+            -31.802,
+            51.902
+          ],
+          "solid": true
+        },
+        {
+          "instanceKey": "environment.glb:rock_stratified_outcrop / 0068",
+          "position": [
+            -37.339,
+            49.49
+          ],
+          "solid": true
+        },
+        {
+          "instanceKey": "environment.glb:rock_stratified_outcrop / 0069",
+          "position": [
+            -43.221,
+            50.863
+          ],
+          "solid": true
+        },
+        {
+          "instanceKey": "environment.glb:rock_stratified_outcrop / 0070",
+          "position": [
+            -47.119,
+            55.476
+          ],
+          "solid": true
+        }
+      ],
+      "referenceFile": "art/verdant-confluence/library/rock_stratified_outcrop.glb",
+      "requirementId": "verdant.map.group.rock-stratified-outcrop",
+      "source": "environment.glb"
+    },
+    {
+      "archetype": "fallen_log",
+      "kind": "decoration",
+      "maxTriangles": 3500,
+      "name": "Fallen log",
+      "nameRu": "Упавшее бревно",
+      "placements": [
+        {
+          "instanceKey": "foliage.glb:fallen_log / 0942",
+          "position": [
+            24.343,
+            -53.878
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:fallen_log / 0944",
+          "position": [
+            68.426,
+            30.322
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:fallen_log / 0946",
+          "position": [
+            14.598,
+            -68.053
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:fallen_log / 0948",
+          "position": [
+            -23.578,
+            -52.533
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:fallen_log / 0950",
+          "position": [
+            -44.106,
+            21.497
+          ],
+          "solid": false
+        }
+      ],
+      "referenceFile": "art/verdant-confluence/library/fallen_log.glb",
+      "requirementId": "verdant.map.group.fallen-log",
+      "source": "foliage.glb"
+    },
+    {
+      "archetype": "rooted_stump",
+      "kind": "decoration",
+      "maxTriangles": 3500,
+      "name": "Rooted stump",
+      "nameRu": "Пень с корнями",
+      "placements": [
+        {
+          "instanceKey": "foliage.glb:rooted_stump / 0943",
+          "position": [
+            1.338,
+            -30.643
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:rooted_stump / 0945",
+          "position": [
+            30.664,
+            10.474
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:rooted_stump / 0947",
+          "position": [
+            -14.531,
+            -59.97
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "foliage.glb:rooted_stump / 0949",
+          "position": [
+            39.233,
+            -7.232
+          ],
+          "solid": false
+        }
+      ],
+      "referenceFile": "art/verdant-confluence/library/rooted_stump.glb",
+      "requirementId": "verdant.map.group.rooted-stump",
+      "source": "foliage.glb"
+    },
+    {
+      "archetype": "banner_green",
+      "kind": "decoration",
+      "maxTriangles": 3500,
+      "name": "Green banner",
+      "nameRu": "Зелёное знамя",
+      "placements": [
+        {
+          "instanceKey": "environment.glb:banner_green / 0013",
+          "position": [
+            -75.64,
+            -51.64
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "environment.glb:banner_green / 0014",
+          "position": [
+            -51.64,
+            -75.64
+          ],
+          "solid": false
+        }
+      ],
+      "referenceFile": "art/verdant-confluence/library/banner_green.glb",
+      "requirementId": "verdant.map.group.banner-green",
+      "source": "environment.glb"
+    },
+    {
+      "archetype": "banner_blue",
+      "kind": "decoration",
+      "maxTriangles": 3500,
+      "name": "Blue banner",
+      "nameRu": "Синее знамя",
+      "placements": [
+        {
+          "instanceKey": "environment.glb:banner_blue / 0028",
+          "position": [
+            51.64,
+            75.64
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "environment.glb:banner_blue / 0029",
+          "position": [
+            75.64,
+            51.64
+          ],
+          "solid": false
+        }
+      ],
+      "referenceFile": "art/verdant-confluence/library/banner_blue.glb",
+      "requirementId": "verdant.map.group.banner-blue",
+      "source": "environment.glb"
+    },
+    {
+      "archetype": "lantern",
+      "kind": "decoration",
+      "maxTriangles": 3500,
+      "name": "Lanterns",
+      "nameRu": "Фонари",
+      "placements": [
+        {
+          "instanceKey": "environment.glb:lantern / 0002",
+          "position": [
+            -48.44,
+            -48.44
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "environment.glb:lantern / 0003",
+          "position": [
+            -78.84,
+            -78.84
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "environment.glb:lantern / 0004",
+          "position": [
+            -48.44,
+            -78.84
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "environment.glb:lantern / 0016",
+          "position": [
+            48.44,
+            78.84
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "environment.glb:lantern / 0017",
+          "position": [
+            78.84,
+            78.84
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "environment.glb:lantern / 0018",
+          "position": [
+            48.44,
+            48.44
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "environment.glb:lantern / 0019",
+          "position": [
+            78.84,
+            48.44
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "environment.glb:lantern / 0037",
+          "position": [
+            -85.24,
+            85.24
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "environment.glb:lantern / 0038",
+          "position": [
+            -69.24,
+            85.24
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "environment.glb:lantern / 0039",
+          "position": [
+            -85.24,
+            69.24
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "environment.glb:lantern / 0040",
+          "position": [
+            -69.24,
+            69.24
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "environment.glb:lantern / 0041",
+          "position": [
+            69.24,
+            -69.24
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "environment.glb:lantern / 0042",
+          "position": [
+            85.24,
+            -69.24
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "environment.glb:lantern / 0043",
+          "position": [
+            69.24,
+            -85.24
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "environment.glb:lantern / 0044",
+          "position": [
+            85.24,
+            -85.24
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "environment.glb:lantern / 0050",
+          "position": [
+            -64.651,
+            34.209
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "environment.glb:lantern / 0056",
+          "position": [
+            53.451,
+            -42.209
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "environment.glb:lantern / 0062",
+          "position": [
+            -43.809,
+            -63.051
+          ],
+          "solid": false
+        }
+      ],
+      "referenceFile": "art/verdant-confluence/library/lantern.glb",
+      "requirementId": "verdant.map.group.lantern",
+      "source": "environment.glb"
+    },
+    {
+      "archetype": "ruin_wall",
+      "kind": "decoration",
+      "maxTriangles": 3500,
+      "name": "Ruined wall",
+      "nameRu": "Разрушенная стена",
+      "placements": [
+        {
+          "instanceKey": "environment.glb:ruin_wall / 0045",
+          "position": [
+            -54.296,
+            30.804
+          ],
+          "solid": true
+        },
+        {
+          "instanceKey": "environment.glb:ruin_wall / 0046",
+          "position": [
+            -58.692,
+            29.417
+          ],
+          "solid": true
+        },
+        {
+          "instanceKey": "environment.glb:ruin_wall / 0047",
+          "position": [
+            -63.186,
+            30.442
+          ],
+          "solid": true
+        },
+        {
+          "instanceKey": "environment.glb:ruin_wall / 0048",
+          "position": [
+            -66.546,
+            33.598
+          ],
+          "solid": true
+        },
+        {
+          "instanceKey": "environment.glb:ruin_wall / 0049",
+          "position": [
+            -67.849,
+            38.019
+          ],
+          "solid": true
+        },
+        {
+          "instanceKey": "environment.glb:ruin_wall / 0051",
+          "position": [
+            63.806,
+            -45.614
+          ],
+          "solid": true
+        },
+        {
+          "instanceKey": "environment.glb:ruin_wall / 0052",
+          "position": [
+            59.41,
+            -47.002
+          ],
+          "solid": true
+        },
+        {
+          "instanceKey": "environment.glb:ruin_wall / 0053",
+          "position": [
+            54.916,
+            -45.977
+          ],
+          "solid": true
+        },
+        {
+          "instanceKey": "environment.glb:ruin_wall / 0054",
+          "position": [
+            51.556,
+            -42.821
+          ],
+          "solid": true
+        },
+        {
+          "instanceKey": "environment.glb:ruin_wall / 0055",
+          "position": [
+            50.253,
+            -38.399
+          ],
+          "solid": true
+        },
+        {
+          "instanceKey": "environment.glb:ruin_wall / 0057",
+          "position": [
+            -33.455,
+            -66.456
+          ],
+          "solid": true
+        },
+        {
+          "instanceKey": "environment.glb:ruin_wall / 0058",
+          "position": [
+            -37.851,
+            -67.844
+          ],
+          "solid": true
+        },
+        {
+          "instanceKey": "environment.glb:ruin_wall / 0059",
+          "position": [
+            -42.345,
+            -66.819
+          ],
+          "solid": true
+        },
+        {
+          "instanceKey": "environment.glb:ruin_wall / 0060",
+          "position": [
+            -45.704,
+            -63.663
+          ],
+          "solid": true
+        },
+        {
+          "instanceKey": "environment.glb:ruin_wall / 0061",
+          "position": [
+            -47.007,
+            -59.241
+          ],
+          "solid": true
+        }
+      ],
+      "referenceFile": "art/verdant-confluence/library/ruin_wall.glb",
+      "requirementId": "verdant.map.group.ruin-wall",
+      "source": "environment.glb"
+    },
+    {
+      "archetype": "ruined_arch",
+      "kind": "decoration",
+      "maxTriangles": 3500,
+      "name": "Ruined arch",
+      "nameRu": "Разрушенная арка",
+      "placements": [
+        {
+          "instanceKey": "environment.glb:ruined_arch / 0063",
+          "position": [
+            46.133,
+            -64.472
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "environment.glb:ruined_arch / 0064",
+          "position": [
+            37.45,
+            -68.621
+          ],
+          "solid": false
+        },
+        {
+          "instanceKey": "environment.glb:ruined_arch / 0065",
+          "position": [
+            29.53,
+            -63.154
+          ],
+          "solid": false
+        }
+      ],
+      "referenceFile": "art/verdant-confluence/library/ruined_arch.glb",
+      "requirementId": "verdant.map.group.ruined-arch",
+      "source": "environment.glb"
+    }
+  ],
   "lanes": [
     [
       [

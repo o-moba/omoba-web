@@ -23,7 +23,7 @@ async function loadVisuals(): Promise<PublishedVisual[] | null> {
     if (status !== 200 || !json || typeof json !== "object" || !("schemaVersion" in json) ||
         json.schemaVersion !== 1 || !("bindings" in json) || !Array.isArray(json.bindings) ||
         json.bindings.length > 64) return null;
-    const known = new Set(map.targets.map(target => target.requirementId));
+    const known = new Set([...map.targets, ...map.groups].map(target => target.requirementId));
     const visuals = new Map<string, PublishedVisual>();
     for (const binding of json.bindings) {
       if (!known.has(binding?.requirementId)) continue;
