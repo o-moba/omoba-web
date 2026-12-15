@@ -181,3 +181,18 @@ After every deploy, confirm production is unchanged: `omoba-app` keeps the same 
 Updates repeat `deploy`; it is idempotent. Optional auto-deploy: the owner installs the Vercel GitHub app on `o-moba` (this repository only) and connects it to `omoba-app-dev` only, with Production Branch `dev` and an ignored build step for every other branch (`[ "$VERCEL_GIT_COMMIT_REF" != "dev" ]`). Never connect it to `omoba-app`.
 
 Rollback: `$VC rollback` inside `omoba-app-dev`, or `$VC project remove omoba-app-dev --scope $S` and then delete the `app.dev` DNS row. Both affect the dev project only.
+
+## Stage the Global portal
+
+Use the approved international project ID and team slug as
+`OMOBA_VERCEL_PROJECT_ID` and `OMOBA_VERCEL_SCOPE` in the operator shell.
+The script checks them against the existing omoba-app project. Keep the
+deployment environment settings described above on that project. In particular,
+confirm the account mode and the approved edition of both English documents.
+
+Run `node scripts/deploy-global.mjs check` to check the project and Account API.
+Once the account service is ready, `node scripts/deploy-global.mjs stage <full-git-sha>`
+builds a clean export in Frankfurt without assigning the domain. Test the staged
+deployment, including sign-in and the selected legal pages. The separate command
+`node scripts/deploy-global.mjs promote <deployment-id> <full-git-sha>` changes
+production after checking the project, deployment metadata and Account API.
