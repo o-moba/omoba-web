@@ -64,7 +64,7 @@ export function DeletionPage() {
 
 /**
  * `/contacts`: the offer's requisites section (`## … {#seller}` up to the next `##`)
- * and the support address; 404 where the market has no offer (global, cn).
+ * and the personal data contact; 404 where the market has no offer (global, cn).
  */
 export async function ContactsPage() {
   const document = await loadLegalDocument('offer');
@@ -74,5 +74,5 @@ export async function ContactsPage() {
   const next = document.blocks.findIndex((block, index) => index > start && block.type === 'h2');
   const blocks = document.blocks.slice(start + 1, next < 0 ? undefined : next);
   const { market } = assertMarket();
-  return <ContactsView blocks={blocks} email={marketLegal(market).supportEmail} siteUrl={contourSiteUrl()} />;
+  return <ContactsView blocks={blocks} email={marketLegal(market).privacyEmail} siteUrl={contourSiteUrl()} />;
 }

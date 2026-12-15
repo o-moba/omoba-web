@@ -362,7 +362,8 @@ if (market === "ru") {
       await page.locator("footer [data-legal-link=contacts]").click();
       await page.waitForURL("**/contacts");
       assert.equal(await page.locator("h1").innerText(), "Контакты и реквизиты");
-      assert.match(await page.locator("[data-contacts]").innerText(), /ИНН: 501502113878[\s\S]*ОГРНИП: 326508100266477[\s\S]*prostosobolev@gmail\.com/);
+      assert.equal(await page.locator("[data-contacts-email] a").getAttribute("href"), "mailto:wotori@list.ru");
+      assert.match(await page.locator("[data-contacts]").innerText(), /ИНН: 501502113878[\s\S]*ОГРНИП: 326508100266477[\s\S]*wotori@list\.ru/);
       await page.locator("footer [data-legal-link=terms]").click();
       await page.waitForURL("**/terms");
       assert.equal(await page.locator("h1").innerText(), "Пользовательское соглашение");
