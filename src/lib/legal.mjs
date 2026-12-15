@@ -102,14 +102,14 @@ export function signInNotice(legal) {
  * (global, cn: 404). Until account deletion ships in the game and the portal (LR-42,
  * LR-69), deletion is the operator's manual e-mail procedure (O-15, the privacy policy's
  * requests section): `email` is where the request goes, null while the owner has not
- * provided the support e-mail (LR-21; the page shows a placeholder), and `privacy` is
+ * provided the privacy contact (the page shows a placeholder), and `privacy` is
  * the policy section that describes the procedure, when the market has the policy.
  * @param {MarketLegal} legal
  * @returns {{email: string | null, privacy: string | null} | null}
  */
 export function deletionPage(legal) {
   if (!legal.delete) return null;
-  return { email: legal.supportEmail || null, privacy: legal.privacy ? LEGAL_PAGES.privacy + "#requests" : null };
+  return { email: legal.privacyEmail || null, privacy: legal.privacy ? LEGAL_PAGES.privacy + "#requests" : null };
 }
 
 // --- Document format -------------------------------------------------------------

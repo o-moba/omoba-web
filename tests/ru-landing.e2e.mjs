@@ -190,9 +190,9 @@ if (market === "ru") {
     const { text } = surface(html);
     for (const claim of ["с темой «Персональные данные»", "ник с тегом", "ключи устройств аккаунта больше не принимаются", "не более 30 дней", "«Удалённый игрок»", "вручную по запросу"])
       assert.ok(text.includes(claim), claim);
-    // The operator's support e-mail (LR-21), and the policy section that sets the procedure.
-    assert.match(html, /data-deletion-contact="email"[^>]*>prostosobolev@gmail\.com</);
-    assert.ok(html.includes('href="mailto:prostosobolev@gmail.com"'), "the deletion contact is a mailto link");
+    // The policy's dedicated privacy contact, and the policy section that sets the procedure.
+    assert.match(html, /data-deletion-contact="email"[^>]*>wotori@list\.ru</);
+    assert.ok(html.includes('href="mailto:wotori@list.ru"'), "the deletion contact is a mailto link");
     assert.match(html, /href="\/privacy#requests"/);
     const footer = /<footer class="legal-page-footer">[\s\S]*?<\/footer>/.exec(html)?.[0] ?? "";
     // RU sells Hero tiers (LR-67): the footer links the offer too.

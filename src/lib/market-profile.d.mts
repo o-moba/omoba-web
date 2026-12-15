@@ -13,6 +13,7 @@ export type MarketLegal = Readonly<{
   delete: string | null;
   source: string | null;
   supportEmail: string | null;
+  privacyEmail: string | null;
   communityVk: string | null;
   communityTelegram: string | null;
   ageRating: string | null;

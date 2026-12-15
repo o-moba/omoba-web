@@ -56,7 +56,7 @@ export const MARKET_LOCALES = Object.freeze({ global: null, ru: "ru", cn: "zh" }
 /** A market without legal documents, links or age sign configured. */
 const NO_LEGAL = Object.freeze({
   version: null, offerVersion: null, privacy: null, terms: null, offer: null, delete: null, source: null,
-  supportEmail: null, communityVk: null, communityTelegram: null, ageRating: null,
+  supportEmail: null, privacyEmail: null, communityVk: null, communityTelegram: null, ageRating: null,
 });
 export const LEGAL_VERSION = /^[0-9a-z][0-9a-z.-]{0,31}$/;
 
@@ -73,8 +73,8 @@ export const LEGAL_VERSION = /^[0-9a-z][0-9a-z.-]{0,31}$/;
  * the game links `/supporter`, which links the offer; the game table gains it with
  * LR-67/LR-68. `delete` (the public account-deletion page, O-15; the URL for Play's
  * Data safety form) is portal-only too; the game table gains it with the in-app
- * deletion request (LR-69). RU support e-mail is the operator's address (LR-21);
- * the community links stay null until the owner provides them.
+ * deletion request (LR-69). The portal uses privacyEmail for personal data requests and supportEmail for general help.
+ * The community links stay null until the owner provides them.
  */
 export const MARKET_LEGAL = Object.freeze({
   global: NO_LEGAL,
@@ -87,6 +87,7 @@ export const MARKET_LEGAL = Object.freeze({
     delete: "https://omoba.ru/delete",
     source: "https://github.com/o-moba/omoba-bevy/tree/v{version}-ru",
     supportEmail: "prostosobolev@gmail.com",
+    privacyEmail: "wotori@list.ru",
     communityVk: null,
     communityTelegram: null,
     ageRating: "12+",
