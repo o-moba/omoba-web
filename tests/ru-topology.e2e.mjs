@@ -77,8 +77,8 @@ const vk = createServer(async (req, res) => {
   const send = (status, value) => { res.writeHead(status, { "Content-Type": "application/json" }); res.end(JSON.stringify(value)); };
   if (req.url === "/oauth2/auth") {
     const id = form.code?.startsWith("user-") ? form.code.slice(5) : null;
-    const ok = form.client_id === CLIENT_ID && form.redirect_uri === PORTAL + "/api/auth/vk/callback" && !("client_secret" in form);
-    return ok && id ? send(200, { access_token: "token-" + id, expires_in: 3600 }) : send(400, { error: "invalid_grant" });
+    const ok = form.state && form.client_id === CLIENT_ID && form.redirect_uri === PORTAL + "/api/auth/vk/callback" && !("client_secret" in form);
+    return ok && id ? send(200, { access_token: "token-" + id, expires_in: 3600, state: form.state }) : send(400, { error: "invalid_grant" });
   }
   if (req.url === "/oauth2/user_info") {
     const id = form.access_token?.startsWith("token-") ? form.access_token.slice(6) : null;
@@ -254,7 +254,7 @@ try {
     const query = new URLSearchParams({ code: "user-" + (700000 + n), state: authorize.searchParams.get("state"), device_id: "vk-device-" + n, type: "code_v2" });
     const back = await browser.call("/api/auth/vk/callback?" + query);
     assert.equal(back.status, 302);
-    return { location: new URL(back.location, PORTAL), jar: browser.jar };
+    return { location: new URL(back.location, PORTAL), browser };
   }
   const results = [];
   for (let n = 0; n < 31; n++) results.push(await vkCallback("a", n));
@@ -268,7 +268,13 @@ try {
   assert.notEqual(fromB.location.searchParams.get("signin"), "rate_limited", "B is not limited by A");
   if (vkEnabled) {
     assert.equal(fromB.location.pathname + fromB.location.search, "/me");
-    assert.ok(fromB.jar.has("__Host-omoba-social"), "B received its VK registration ticket");
+    // A website-first login registers the profile. Only an unlinked /connect
+    // request should leave a ticket pending for the game to approve.
+    assert.ok(fromB.browser.jar.has("__Host-omoba-session"), "B received a session");
+    assert.equal(fromB.browser.jar.has("__Host-omoba-social"), false);
+    const current = await fromB.browser.call("/api/me");
+    assert.equal(current.status, 200);
+    assert.match(current.json.profile.profile_id, /^[0-9a-f]{64}$/);
     assert.equal(vkCalls.filter((call) => call.path === "/oauth2/auth").length, 31, "30 callbacks from A and 1 from B reached VK through POST /v1/auth/social/vk");
   }
   // The API counted A and B separately, never the loopback peer or a client-supplied address.
