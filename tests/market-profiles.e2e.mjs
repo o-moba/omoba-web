@@ -120,7 +120,8 @@ async function run(name, env, body) {
   }
 }
 
-const cookieHeader = (cookies) => Object.entries(cookies).map(([k, v]) => k + "=" + v).join("; ");
+let acceptedTerms = {};
+const cookieHeader = (cookies) => Object.entries({ ...acceptedTerms, ...cookies }).map(([k, v]) => k + "=" + v).join("; ");
 async function get(origin, path, cookies = {}) {
   return fetch(origin + path, { redirect: "manual", headers: { Cookie: cookieHeader(cookies), "Accept-Language": "ru-RU" } });
 }
@@ -195,16 +196,21 @@ if (market === "ru") {
     for (const link of ['href="/market"', 'href="/creators"', 'href="/sponsor"', "studio.ekza.io", "hub.ekza.io", "Ekza"])
       assert.ok(!workshop.includes(link), "workshop contains " + link);
     const login = await (await get(origin, "/login")).text();
-    assert.equal([...login.matchAll(/data-vk-method="(\w+)"/g)].map((m) => m[1]).join(","), "vkid,ok_ru,mail_ru");
-    assert.match(login, /Войти через VK ID/);
+    assert.match(login, /data-registration-terms/);
+    assert.doesNotMatch(login, /data-vk-method/);
     assert.match(login, /data-pairing/);
     assert.match(login, /<html lang="ru"/);
-    assert.match(login, /href="https:\/\/app\.omoba\.io\/login"[^>]*>Войти в международный аккаунт/);
+
     for (const link of ['href="/market"', 'href="/creators"']) assert.ok(!login.includes(link), "nav contains " + link);
     for (const link of ['href="/supporter"', 'href="/supporters"', 'href="/offer"']) assert.ok(login.includes(link), "nav or footer lacks " + link);
   });
 
   await run("VK ID start, callback, ticket and /connect through the BFF", RU, async ({ origin }) => {
+    assert.equal((await get(origin, "/api/auth/vk/start?method=vkid")).status, 428);
+    assert.equal((await post(origin, "/api/auth/terms", { edition: "ru.0", accepted: true })).status, 428);
+    const agreement = await post(origin, "/api/auth/terms", { edition: "ru.1", accepted: true });
+    assert.equal(agreement.status, 200);
+    acceptedTerms = { "omoba-terms": setCookies(agreement)["omoba-terms"].value };
     const start = await get(origin, "/api/auth/vk/start?method=ok_ru&returnTo=" + encodeURIComponent("/connect?code=" + CODE));
     assert.equal(start.status, 302);
     const authorize = new URL(start.headers.get("location"));
@@ -277,6 +283,7 @@ if (market === "ru") {
     assert.match(await (await get(origin, "/login?signin=provider_unavailable")).text(), /VK ID сейчас не отвечает/);
 
     // Sign-out also clears the ticket.
+    acceptedTerms = {};
     const out = await post(origin, "/api/auth/logout", {}, { "omoba-social": TICKET });
     assert.ok(setCookies(out)["omoba-social"].attributes.includes("Max-Age=0"));
   });
@@ -292,6 +299,8 @@ if (market === "ru") {
       const errors = [];
       page.on("pageerror", (error) => errors.push(error.message));
       await page.goto(origin + "/login");
+      await page.locator("[data-registration-terms] input").check();
+      await page.locator("[data-registration-terms] button").click();
       await page.locator("[data-vk-method]").first().waitFor();
       assert.equal(await page.locator("[data-vk-method]").count(), 3);
       assert.equal(await page.locator('nav a[href="/market"], nav a[href="/creators"]').count(), 0);
@@ -336,7 +345,7 @@ if (market === "ru") {
     const login = await (await get(origin, "/login")).text();
     const notice = /<p class="legal-notice"[\s\S]*?<\/p>/.exec(login)?.[0] ?? "";
     assert.match(notice, /data-legal-version="1"/);
-    assert.match(notice, /Входя, вы принимаете/);
+    assert.match(notice, /Ознакомьтесь с документами/);
     assert.deepEqual([...notice.matchAll(/href="([^"]+)"/g)].map((m) => m[1]), ["/terms", "/privacy"]);
     const footer = /<nav class="legal-links"[\s\S]*?<\/nav>/.exec(login)?.[0] ?? "";
     // RU sells Hero tiers (LR-67): the offer is linked; support and community wait for the owner (LR-21).
@@ -416,8 +425,8 @@ if (market === "ru") {
     const before = calls.length;
     assert.equal((await post(origin, "/api/auth/social/attach", { code: CODE })).status, 404);
     assert.equal(calls.length, before);
-    assert.equal((await post(origin, "/api/auth/social/attach", { code: CODE }, { "omoba-social": TICKET })).status, 404);
-    assert.equal(calls.at(-1)?.path, '/v1/auth/social/attach', 'the regional Account API rejects a foreign ticket');
+    assert.equal((await post(origin, "/api/auth/social/attach", { code: CODE }, { "omoba-social": TICKET })).status, 428);
+    assert.equal(calls.length, before, 'a ticket without an accepted edition never reaches the API');
     const login = await (await get(origin, "/login")).text();
     assert.ok(!/data-vk-method/.test(login));
     for (const link of ['href="/market"', 'href="/creators"', 'href="/supporter"', 'href="/supporters"']) assert.ok(login.includes(link), "nav lacks " + link);
@@ -458,7 +467,7 @@ if (market === "ru") {
 
         await ru.addCookies([{ name: 'omoba-session', value: SESSION, url: origin }]);
         await page.goto(origin + '/me');
-        await page.locator('[data-game-next-step]').getByText(/регион «Международный»/).waitFor();
+        await page.locator('[data-game-next-step]').getByText(/сайте omoba.io/).waitFor();
         assert.equal(new URL(page.url()).origin, origin, 'geolocation does not move a signed-in account');
         assert.ok(discoveries.length >= 2);
         assert.ok(discoveries.every(request => request.ip === RU_IP && !request.cookie && !request.authorization), 'GeoIP receives no browser credentials');
@@ -466,8 +475,8 @@ if (market === "ru") {
         const world = await browser.newContext({ locale: 'en-US', extraHTTPHeaders: { 'X-Real-IP': INTERNATIONAL_IP } });
         const unlocked = await world.newPage();
         await unlocked.goto(origin + '/login');
-        await unlocked.getByRole('link', { name: 'Continue with Google' }).waitFor();
-        await unlocked.getByRole('button', { name: 'Continue with email' }).waitFor();
+        await unlocked.getByText('Registration is temporarily unavailable.').waitFor();
+        assert.equal(await unlocked.locator('[data-regional-sign-in]').count(), 0, 'missing international terms must block registration');
         assert.equal(await unlocked.getByText('Your network is in Russia.').count(), 0);
       } finally {
         await browser.close();

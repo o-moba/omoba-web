@@ -9,9 +9,9 @@ export const runtime = 'nodejs';
 const method = 'email-password';
 
 export async function POST(request: NextRequest) {
+  if (marketName() !== 'ru') return fail('not_found', 404);
   const context = signInContext(request);
   if (!('config' in context)) return context;
-  if (marketName() !== 'ru') return fail('not_found', 404);
   const body = await vkJsonBody(request, context, ['action', 'email', 'code', 'password', 'returnTo']);
   if (body instanceof Response) return body;
   const { secure } = context.config;

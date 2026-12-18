@@ -213,6 +213,7 @@ let vkUser = "", behavior = "success", callbackUrl = "";
   const progressNote = /^Прогресс следует за аккаунтом, привязанным к VK\. .*тем же VK ID.*Коды восстановления/;
   for (const path of ["/me", "/login"]) {
     await page.goto(origin + path);
+    await acceptTerms(page);
     assert.match(await page.locator("[data-progress-follows-vk]").innerText(), progressNote, path);
   }
   checks.push("guest home and sign-in explain progress recovery through the linked VK account");
@@ -220,6 +221,7 @@ let vkUser = "", behavior = "success", callbackUrl = "";
   const widgetProfiles = [];
   // Actual POST endpoints reject CSRF, foreign claims and oversized bodies.
   await page.goto(origin + '/login');
+  await acceptTerms(page);
   await page.locator('[data-vk-one-tap="ready"]').waitFor();
   const widgetCsrf = (await (await page.request.get(origin + '/api/csrf')).json()).token;
   const widgetHeaders = { Origin: origin, 'X-CSRF-Token': widgetCsrf };
@@ -237,6 +239,7 @@ let vkUser = "", behavior = "success", callbackUrl = "";
   for (const method of ['vkid', 'ok_ru', 'mail_ru']) {
     vkUser = String(100000000 + Math.floor(Math.random() * 700000000));
     await page.goto(origin + '/login');
+    await acceptTerms(page);
     await page.locator('[data-vk-one-tap="ready"]').waitFor();
     const button = method === 'vkid' ? page.locator('[data-vk-one-tap] button[class*="VkIdWebSdk__button_"]').first()
       : page.locator('[data-vk-one-tap] [data-oauth="' + method + '"]');
@@ -269,6 +272,7 @@ let vkUser = "", behavior = "success", callbackUrl = "";
   widgetFrameError = true;
   vkUser = String(100000000 + Math.floor(Math.random() * 700000000));
   await page.goto(origin + '/login');
+  await acceptTerms(page);
   await page.locator('[data-vk-one-tap="failed"]').waitFor();
   const sdkFallbackButton = page.locator('[data-vk-one-tap] button[class*="VkIdWebSdk__button_"]').first();
   await sdkFallbackButton.waitFor();
@@ -282,6 +286,7 @@ let vkUser = "", behavior = "success", callbackUrl = "";
   for (const method of ["vkid", "ok_ru", "mail_ru"]) {
     vkUser = String(100000000 + Math.floor(Math.random() * 700000000));
     await page.goto(origin + "/login");
+    await acceptTerms(page);
     await signIn(method);
     const first = await me();
     assert.equal(first.status, 200, JSON.stringify(first.body));
@@ -302,6 +307,7 @@ let vkUser = "", behavior = "success", callbackUrl = "";
     assert.ok((await context.cookies()).find(c => c.name === "omoba-session")?.httpOnly);
     assert.equal((await context.cookies()).some(c => c.name === "omoba-social"), false);
     await page.goto(origin + "/login");
+    await acceptTerms(page);
     await signIn(method);
     assert.equal((await me()).body.profile.profile_id, profile.profile_id, "repeat login keeps the profile");
     browserAccounts.push({ account: first.body, cookie: (await context.cookies()).find(c => c.name === "omoba-session") });
@@ -380,6 +386,7 @@ let vkUser = "", behavior = "success", callbackUrl = "";
   vkUser = String(800000000 + Math.floor(Math.random() * 100000000));
   const before = Number(sql("SELECT count(*) FROM career_profiles"));
   await page.goto(origin + "/login?returnTo=" + encodeURIComponent(target));
+  await acceptTerms(page);
   await signIn("vkid", target);
   assert.equal((await context.cookies()).some(c => c.name === "omoba-session"), false, "unknown B clears existing A session");
   assert.equal((await me()).status, 401);
@@ -404,6 +411,7 @@ let vkUser = "", behavior = "success", callbackUrl = "";
   assert.equal(linked.body.profile_id, home.profile);
   assert.equal(sql("SELECT rating||':'||progression_xp FROM career_profiles WHERE profile_id='" + home.profile + "'"), "1234:7000");
   await page.goto(origin + "/login");
+  await acceptTerms(page);
   await signIn("vkid");
   assert.equal((await me()).body.profile.profile_id, home.profile);
   nativeFixtures.push({ method: "game-first", profile_id: home.profile, seed: home.seed.toString("hex") });
@@ -418,6 +426,7 @@ let vkUser = "", behavior = "success", callbackUrl = "";
   const firstTarget = "/connect?code=" + firstDevice.code;
   vkUser = String(900000000 + Math.floor(Math.random() * 90000000));
   await page.goto(origin + "/login?returnTo=" + encodeURIComponent(firstTarget));
+  await acceptTerms(page);
   await signIn("vkid", firstTarget);
   await page.getByRole("button", { name: "Создать новый аккаунт OMOBA", exact: true }).click();
   await page.getByRole("heading", { name: /Войти как .* на устройстве «Desktop»\?/ }).waitFor();
@@ -438,6 +447,7 @@ let vkUser = "", behavior = "success", callbackUrl = "";
     providerDown = reason === "provider_unavailable";
     const callsBefore = vkCalls.length;
     await page.goto(origin + "/login?returnTo=" + encodeURIComponent(target));
+    await acceptTerms(page);
     await signIn("mail_ru", "/login?signin=" + reason + "&returnTo=" + encodeURIComponent(target));
     await page.locator("[data-signin-failure]").waitFor();
     const afterFailure = await context.cookies();
@@ -460,6 +470,7 @@ let vkUser = "", behavior = "success", callbackUrl = "";
   checks.push("cancel, mismatched state, provider outage and replay reject identity changes and preserve retry destinations");
   await context.route(url => url.pathname === '/api/auth/vk/one-tap/prepare', route => route.fulfill({ status: 503, contentType: 'application/json', body: '{"code":"unavailable"}' }));
   await page.goto(origin + '/login');
+  await acceptTerms(page);
   await page.locator('[data-vk-one-tap="failed"]').waitFor();
   assert.equal(await page.locator('[data-vk-method]:visible').count(), 3);
   await page.screenshot({ path: out + '/one-tap-unavailable.png', fullPage: true });
@@ -496,4 +507,13 @@ let vkUser = "", behavior = "success", callbackUrl = "";
     vk.close(() => { clearTimeout(timer); resolve(); });
     vk.closeAllConnections();
   });
+}
+
+async function acceptTerms(page) {
+  const agreement = page.locator('[data-registration-terms]');
+  if (await agreement.count()) {
+    await agreement.locator('input').check();
+    await agreement.locator('button').click();
+    await agreement.waitFor({ state: 'detached' });
+  }
 }

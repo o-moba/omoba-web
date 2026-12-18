@@ -104,16 +104,16 @@ async function handle(request: NextRequest, context: { params: Promise<{path:str
       body=pairing;
     }
   }
-  if (path === 'auth/social/attach') {
-    const version = acceptedEdition(request, config.secure);
-    if (!version) return fail('terms_required', 428);
-    headers['X-Omoba-Terms'] = version;
-  }
   if (path === 'auth/social/attach' || path === 'auth/social/ticket' || path === 'auth/social/enrollment') {
     // The VK ID ticket is injected from its HttpOnly cookie, never taken from the browser body.
     const social=socialTicketBody(path, body, jar.get(names.social)?.value);
     if ('code' in social) return fail(social.code, social.status);
     body=social.body;
+  }
+  if (path === 'auth/social/attach') {
+    const version = acceptedEdition(request, config.secure);
+    if (!version) return fail('terms_required', 428);
+    headers['X-Omoba-Terms'] = version;
   }
   try {
     const upstream=await fetch(config.api+'/v1/'+target+request.nextUrl.search, {

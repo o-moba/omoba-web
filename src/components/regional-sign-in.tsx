@@ -66,7 +66,7 @@ export default function RegionalSignIn({ returnTo, emailFirst = false, device = 
   const { methods, suggestedRussia, emailPassword } = options;
   if (suggestedRussia && market === 'global') {
     return device
-      ? <p role="status" className="notice" data-russian-device-sign-in>{t('Select Russia in OMOBA and start a new sign-in from the game.')}</p>
+      ? <p role="status" className="notice" data-russian-device-sign-in>{t('Check your network and restart sign-in in OMOBA. If your account is registered elsewhere, contact support.')}</p>
       : <OtherAccountPortal suggestedRussia />;
   }
   if (emailFirst && !methods.includes('email')) return <p role="alert" className="notice">{t('Email sign-in is unavailable. Try again.')}</p>;

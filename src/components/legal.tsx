@@ -60,7 +60,7 @@ export function SignInLegalNotice() {
   const notice = signInNotice(legal);
   if (!notice) return null;
   return <p className="legal-notice" data-legal-notice data-legal-version={notice.version ?? undefined}>
-    {withLinks(t('By signing in, you accept {terms} and agree to the processing of your personal data under {privacy}.'), {
+    {withLinks(t('Review {terms} and read {privacy}.'), {
       terms: <Link href={notice.terms} data-legal-link="terms">{t('the Terms of Use')}</Link>,
       privacy: <Link href={notice.privacy} data-legal-link="privacy">{t('the Privacy Policy')}</Link>,
     })}

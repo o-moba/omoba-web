@@ -76,7 +76,7 @@ export default function ConnectView({ signedIn, currentProfileId, socialTicket, 
       } else setPhase(failed(error));
     } finally { setBusy(false); }
   }
-  const signIn = <RegistrationTerms>
+  const signIn = <RegistrationTerms device>
     {features.vkSignIn ? <VkSignInButtons returnTo={here} /> : null}
     <RegionalSignIn returnTo={here} device />
     <ProgressFollowsVk />
@@ -84,7 +84,7 @@ export default function ConnectView({ signedIn, currentProfileId, socialTicket, 
   </RegistrationTerms>;
   let body: React.ReactNode;
   if (!code) body = <p role="alert" className="notice error">{t('This link has no valid device code. Open it again from the game.')}</p>;
-  else if (emailFirst) body = <RegistrationTerms><RegionalSignIn returnTo={here} emailFirst device /></RegistrationTerms>;
+  else if (emailFirst) body = <RegistrationTerms device><RegionalSignIn returnTo={here} emailFirst device /></RegistrationTerms>;
   else if (phase.kind === 'approved' || phase.kind === 'attached') body = <p role="status" className="notice" data-connect-done>{phase.kind === 'approved' ? t('Done. Return to the game and confirm sign-in.') : t('Return to the game and confirm.')}</p>;
   else if (phase.kind === 'expired') body = <p role="alert" className="notice error">{t('The code expired. Start again in the game.')}</p>;
   else if (phase.kind === 'conflict') body = <p role="status" className="notice">{t('This code is already linked. Return to the game and confirm.')}</p>;

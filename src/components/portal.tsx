@@ -81,7 +81,7 @@ function Login({w,onConnected,returnTo}:{w:Words;onConnected:()=>void;returnTo:s
     {features.vkSignIn?<><h1>{t('Sign in to OMOBA')}</h1><p>{t('New players can create a profile here. If you already play, link your existing profile from the game first.')}</p><RegistrationTerms><VkSignInButtons returnTo={returnTo}/><SignInLegalNotice/><ProgressFollowsVk/><RegionalSignIn returnTo={returnTo}/></RegistrationTerms>
       <div className="login-secondary" data-pairing><h2>{t('Or connect your game')}</h2><p>{w.pairingIntro}</p><Status error={error} busy={busy} w={w} retry={start}/>{pairing}</div></>
     :<><h1>{w.login}</h1><RegistrationTerms><RegionalSignIn returnTo={returnTo}/></RegistrationTerms><p>{w.pairingIntro}</p><Status error={error} busy={busy} w={w} retry={start}/>{pairing}</>}
-    <p className="muted separated">{t('Use the same account region and sign-in method in the game as on the website.')}</p><Link href="/download">{w.download} ↗</Link></Card></div>;
+    <p className="muted separated">{t('Use the same sign-in method on a new device. If the region is wrong, stop and contact support before creating an account.')}</p><Link href="/download">{w.download} ↗</Link></Card></div>;
 }
 
 function FilterBar({w,stats=false}:{w:Words;stats?:boolean}){
@@ -296,10 +296,10 @@ function GameNextStep({ account }: { account: Account }) {
   if (!linked || market === 'cn') return null;
   const vkOnly = market === 'ru' && account.social?.every(method => method.provider === 'vk');
   const message = vkOnly
-    ? 'Install OMOBA, select Russia, then open Profile → “Sign in with VK ID”. Use the same VK, OK or Mail.ru account you used here.'
+    ? 'Open Profile → “Sign in with VK ID”. Use the same VK, OK or Mail.ru account you used here.'
     : market === 'ru'
-      ? 'Install OMOBA, select Russia, and sign in the same way you did on the website.'
-      : 'Install OMOBA, select International, and sign in the same way you did on the website.';
+      ? 'Install OMOBA and use your Russian account’s sign-in method.'
+      : 'Install OMOBA and use your international account’s sign-in method.';
   return <section className="card" data-game-next-step>
     <h2>{t('Continue in the game')}</h2>
     <p>{t(message)}</p>
