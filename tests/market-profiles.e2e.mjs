@@ -517,6 +517,9 @@ if (market === "ru") {
         await page.goto(origin + target + "&method=google");
         const form = page.locator("[data-registration-terms]");
         await form.waitFor();
+        assert.match(await form.innerText(), /12\+/);
+        assert.match(await form.locator("[data-registration-beta]").innerText(), /voluntary/);
+        assert.equal(await form.locator('a[href^="mailto:"]').getAttribute("href"), "mailto:wotorimovako@gmail.com");
         assert.match(await form.locator("[data-registration-region-help]").innerText(), /country of residence/);
         assert.equal(await page.locator("[data-regional-sign-in]").count(), 0);
         await form.locator("input").check();

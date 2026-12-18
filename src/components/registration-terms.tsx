@@ -39,8 +39,11 @@ export default function RegistrationTerms({ children, device = false }: { childr
     } catch { setError(true); }
     finally { setBusy(false); }
   }}>
-    <p>{t(market === 'ru' ? 'Account service in Russia' : 'International account service')}</p>
+    <p><strong>{legal.ageRating}</strong> · {t(market === 'ru' ? 'Account service in Russia' : 'International account service')}</p>
+    {market === 'global' ? <p data-registration-beta>{t('Joining the international test is voluntary. The server may go offline and test progress may be reset.')}</p> : null}
+    <p>{t('If you are under 12, do not register. Minors need permission from a parent or guardian.')}</p>
     <p className="muted" data-registration-region-help>{t('Check that this service covers your country of residence. If you are travelling or using a VPN and the region looks wrong, stop and contact support before entering your email.')}</p>
+    {legal.supportEmail ? <a href={'mailto:' + legal.supportEmail}>{legal.supportEmail}</a> : null}
     <SignInLegalNotice />
     <label><input type="checkbox" required checked={checked} disabled={busy} onChange={event => setChecked(event.target.checked)} /> {t('I accept the terms of use for this service region.')}</label>
     <button className="primary" type="submit" disabled={!checked || busy}>{t('Continue')}</button>

@@ -12,7 +12,7 @@ const RU_GAME_LEGAL = {
   privacy: 'https://omoba.ru/privacy',
   terms: 'https://omoba.ru/terms',
   source: 'https://github.com/o-moba/omoba-bevy/tree/v{version}-ru',
-  supportEmail: 'prostosobolev@gmail.com',
+  supportEmail: 'wotori@list.ru',
   communityVk: null,
   communityTelegram: null,
   ageRating: '12+',
@@ -64,7 +64,7 @@ test('footer links: privacy, terms, offer, contacts, deletion, support and sourc
     { key: 'offer', href: '/offer', external: false },
     { key: 'contacts', href: '/contacts', external: false },
     { key: 'delete', href: '/delete', external: false },
-    { key: 'support', href: 'mailto:prostosobolev@gmail.com', external: true },
+    { key: 'support', href: 'mailto:wotori@list.ru', external: true },
     { key: 'source', href: 'https://github.com/o-moba/omoba-bevy', external: true },
   ]);
   // The offer follows the one Supporter switch (LR-67/LR-68: off without the feature or on
@@ -90,6 +90,9 @@ test('source links: a release tag with a version, the repository without', () =>
 test('the international portal selects its own legal edition when configured', () => {
   const env = { OMOBA_GLOBAL_LEGAL_VERSION: '2026.1' };
   const edition = marketLegal('global', env);
+  assert.equal(edition.ageRating, '12+');
+  assert.equal(edition.supportEmail, 'wotorimovako@gmail.com');
+  assert.equal(edition.privacyEmail, edition.supportEmail);
   assert.equal(legalDocumentFile('global', edition, 'privacy'), 'global/2026.1/privacy.md');
   assert.equal(legalDocumentFile('global', edition, 'terms'), 'global/2026.1/terms.md');
   assert.deepEqual(signInNotice(edition), { version: '2026.1', privacy: '/privacy', terms: '/terms' });

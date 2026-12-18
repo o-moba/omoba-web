@@ -86,7 +86,7 @@ export const MARKET_LEGAL = Object.freeze({
     offer: "https://omoba.ru/offer",
     delete: "https://omoba.ru/delete",
     source: "https://github.com/o-moba/omoba-bevy/tree/v{version}-ru",
-    supportEmail: "prostosobolev@gmail.com",
+    supportEmail: "wotori@list.ru",
     privacyEmail: "wotori@list.ru",
     communityVk: null,
     communityTelegram: null,
@@ -360,7 +360,8 @@ export function marketLocale(market) {
 export function marketLegal(market, env = process.env) {
   const version = env.OMOBA_GLOBAL_LEGAL_VERSION;
   if (market === 'global' && version && LEGAL_VERSION.test(version) && !version.includes('..'))
-    return { ...NO_LEGAL, version, privacy: '/privacy', terms: '/terms' };
+    return { ...NO_LEGAL, version, privacy: '/privacy', terms: '/terms', ageRating: '12+',
+      supportEmail: 'wotorimovako@gmail.com', privacyEmail: 'wotorimovako@gmail.com' };
   return Object.hasOwn(MARKET_LEGAL, market) ? MARKET_LEGAL[market] : NO_LEGAL;
 }
 

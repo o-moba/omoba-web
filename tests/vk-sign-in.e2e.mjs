@@ -517,6 +517,9 @@ let vkUser = "", behavior = "success", callbackUrl = "";
 async function acceptTerms(page) {
   const agreement = page.locator('[data-registration-terms]');
   if (await agreement.count()) {
+    assert.match(await agreement.innerText(), /12\+/);
+    assert.equal(await agreement.locator('[data-registration-beta]').count(), 0);
+    assert.equal(await agreement.locator('a[href^="mailto:"]').getAttribute('href'), 'mailto:wotori@list.ru');
     assert.match(await agreement.locator('[data-registration-region-help]').innerText(), /стране вашего проживания/);
     await agreement.locator('input').check();
     await agreement.locator('button').click();

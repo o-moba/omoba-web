@@ -1,6 +1,14 @@
 // Strings of the legal links, sign-in notice and document pages (LR-06). The
 // documents themselves are Russian (legal/<market>/<version>/*.md).
 export const legalTranslations: Record<string, { ru: string; zh: string }> = {
+  'Joining the international test is voluntary. The server may go offline and test progress may be reset.': {
+    ru: 'Участие в международном тесте добровольное. Возможны перерывы в работе сервера и сброс прогресса.',
+    zh: '参加国际测试完全自愿。服务器可能中断，测试进度可能重置。',
+  },
+  'If you are under 12, do not register. Minors need permission from a parent or guardian.': {
+    ru: 'Регистрироваться можно с 12 лет. Несовершеннолетним нужно разрешение родителя или опекуна.',
+    zh: '未满 12 岁请勿注册。未成年人需要父母或监护人许可。',
+  },
   'Registration is temporarily unavailable.': { ru: 'Регистрация временно недоступна.', zh: '暂时无法注册。' },
   'Account service in Russia': { ru: 'Обслуживание аккаунта в России', zh: '俄罗斯账号服务' },
   'International account service': { ru: 'Международный сервис аккаунтов', zh: '国际账号服务' },
