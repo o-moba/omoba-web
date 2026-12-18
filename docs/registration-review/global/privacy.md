@@ -1,0 +1,33 @@
+---
+title: OMOBA international privacy notice
+version: 0-draft
+status: draft
+effective:
+---
+## Who handles your information
+
+{{Controller identity, address, email, EU representative and data protection contact where applicable}}. This notice covers OMOBA’s international beta and portal. The Russian service has separate accounts. See the [service terms](/terms).
+
+## What happens before registration
+
+A network request discloses your IP address to the receiving infrastructure. For a new installation we look up its country using a local country database to determine the service region. This is an estimate. A network address does not establish nationality or residence. The discovery request carries no email or game key. {{Identify discovery ingress, DNS, hosting, access logs, retention and legal basis before acceptance.}} If routing looks wrong, stop and contact us.
+
+## What we use and why
+
+- To send a login code, we process your address through {{mail provider and locations}}. The identity database uses a keyed identifier derived from your address. Codes are valid for up to five minutes. We retain challenge and code verification data until expiry and cleanup. {{Confirm mail delivery logs, abuse limits and retention.}}
+- For access, recovery and fraud prevention we use public device keys, device labels, sessions, sign-in times, recovery verification data and rate-limit records. If you choose Google on the portal, we verify its account identifier and store a keyed identifier. {{Confirm provider data flows and retention.}}
+- We record the accepted terms edition, first successful verified sign-in time for that edition and channel, and a pseudonymous identity reference. This records the agreement only.
+- To run games we handle player identifiers, nicknames, friends, rankings, match history, sanctions and {{confirm chat, public visibility, reporting, diagnostics, optional services and retention}}.
+- Where community support or purchases are enabled we process {{providers, receipt and entitlement data, tax retention and refund purposes}}.
+
+{{Map each purpose to its lawful basis, contract necessity, legitimate interests and balancing, legal duties or separate optional consent. Identify required fields, consequences of declining, any automated decisions, age limits and guardian checks.}} You can decline to register. Without the required sign-in information we cannot link your email to a profile.
+
+## Recipients, locations and retention
+
+{{List operators, processors, support access, database and backup locations, transfers outside the EEA and relevant safeguards, how to obtain copies, and deletion or retention periods by purpose.}} The open-source repository is public. Do not post personal details, codes or keys in public issues. Send private requests through {{private support channel}}.
+
+## Your choices
+
+Depending on applicable law you can request access, correction, erasure, restriction or portability, object to processing and withdraw any consent you gave. Withdrawal does not affect the lawfulness of processing before withdrawal. Contact {{verified rights-request address and process}}. We may need to verify account ownership. You can also complain to a competent data protection authority. {{Identify relevant authority and contact details.}}
+
+We will publish changes here with the effective date and notify players of material changes where required.
