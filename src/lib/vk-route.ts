@@ -1,3 +1,4 @@
+import { acceptedEdition } from './registration-terms.mjs';
 import 'server-only';
 import { NextResponse, type NextRequest } from 'next/server';
 import { accountUpstreamHeaders, cookieNames, portalConfig, mutationAllowed } from './security.mjs';
@@ -26,12 +27,15 @@ export function vkContext(request: NextRequest): VkContext | NextResponse {
   try { config = portalConfig(); } catch { return fail('configuration_unavailable', 503); }
   if (contourHostProblem(contourName(), requestHostname(request.headers.get('host')))) return fail('configuration_unavailable', 503);
   if (!config.accountEnabled) return fail('account_service_disabled', 503);
+  if (!acceptedEdition(request, config.secure)) return fail('terms_required', 428);
   return { config, clientId, features, names: cookieNames(config.secure) };
 }
 
 /** Server-to-server headers, as the BFF sends them (ingress key, trusted client IP). */
 export function upstreamHeaders(request: NextRequest): Record<string, string> | null {
-  return accountUpstreamHeaders(request.headers);
+  const upstream = accountUpstreamHeaders(request.headers);
+  const version = acceptedEdition(request, portalConfig().secure);
+  return upstream && version ? { ...upstream, 'X-Omoba-Terms': version } : null;
 }
 
 /** A 302 that carries cookie changes; relative locations stay on the portal origin. */

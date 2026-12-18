@@ -10,6 +10,7 @@ import { ProgressFollowsVk, VkSignInButtons, fill, type SocialTicket } from '@/c
 import { SignInLegalNotice } from '@/components/legal';
 import { useContour } from '@/components/contour';
 import { canOfferIosReturn, iosReturnUrl } from '@/lib/ios-universal-links.mjs';
+import RegistrationTerms from './registration-terms';
 import RegionalSignIn from './regional-sign-in';
 
 type Enrollment = { enrollment_id: string; public_key: string; label: string; expires_at: string; nickname?: string; profile_id?: string };
@@ -75,15 +76,15 @@ export default function ConnectView({ signedIn, currentProfileId, socialTicket, 
       } else setPhase(failed(error));
     } finally { setBusy(false); }
   }
-  const signIn = <>
+  const signIn = <RegistrationTerms>
     {features.vkSignIn ? <VkSignInButtons returnTo={here} /> : null}
     <RegionalSignIn returnTo={here} device />
     <ProgressFollowsVk />
     <p className="muted separated"><Link href={portalLoginHref(here, features)}>{t('Connect your game instead')} →</Link></p>
-  </>;
+  </RegistrationTerms>;
   let body: React.ReactNode;
   if (!code) body = <p role="alert" className="notice error">{t('This link has no valid device code. Open it again from the game.')}</p>;
-  else if (emailFirst) body = <RegionalSignIn returnTo={here} emailFirst device />;
+  else if (emailFirst) body = <RegistrationTerms><RegionalSignIn returnTo={here} emailFirst device /></RegistrationTerms>;
   else if (phase.kind === 'approved' || phase.kind === 'attached') body = <p role="status" className="notice" data-connect-done>{phase.kind === 'approved' ? t('Done. Return to the game and confirm sign-in.') : t('Return to the game and confirm.')}</p>;
   else if (phase.kind === 'expired') body = <p role="alert" className="notice error">{t('The code expired. Start again in the game.')}</p>;
   else if (phase.kind === 'conflict') body = <p role="status" className="notice">{t('This code is already linked. Return to the game and confirm.')}</p>;

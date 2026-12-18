@@ -1,3 +1,4 @@
+import { acceptedEdition } from './registration-terms.mjs';
 import 'server-only';
 import { randomBytes } from 'node:crypto';
 import { cookies } from 'next/headers';
@@ -71,7 +72,10 @@ export function signInContext(request: NextRequest) {
     if (!config.accountEnabled || marketName() === 'cn') return fail('not_found', 404);
     const upstream = accountUpstreamHeaders(request.headers);
     if (!upstream) return fail('trusted_ingress_required', 503);
-    return { config, upstream, names: cookieNames(config.secure) };
+    const provider = !['/api/auth/methods', '/api/auth/terms'].includes(request.nextUrl.pathname);
+    const version = provider ? acceptedEdition(request, config.secure) : null;
+    if (provider && !version) return fail('terms_required', 428);
+    return { config, upstream: version ? { ...upstream, 'X-Omoba-Terms': version } : upstream, names: cookieNames(config.secure) };
   } catch { return fail('configuration_unavailable', 503); }
 }
 

@@ -7,6 +7,7 @@ import { api, ApiFailure } from '@/lib/client-api';
 import DevicesView from './devices';
 import ConnectView from './connect';
 import { ProgressFollowsVk, RegistrationView, VkSignInButtons, fill, useMethodLabel, useSigninFailure, type SocialTicket } from './social';
+import RegistrationTerms from './registration-terms';
 import RegionalSignIn, { OtherAccountPortal } from './regional-sign-in';
 import { useMarket } from './market-profile';
 import { LegalLinks, SignInLegalNotice } from './legal';
@@ -77,9 +78,9 @@ function Login({w,onConnected,returnTo}:{w:Words;onConnected:()=>void;returnTo:s
   const pairing=<>{pair?<><div className="pair-code" aria-label={pair.code}>{pair.code.slice(0,4)}—{pair.code.slice(4)}</div><p>{w.pairHelp}</p><p role="status" className="accent">{w.awaiting}</p><time className="muted">{new Date(pair.expires_at).toLocaleTimeString(locale)}</time><div><button onClick={async()=>{try{await api('auth/pairings/cancel','POST',{});setPair(null);setState('cancelled');}catch(e){setError(e);}}}>{w.cancel}</button></div></>:<><p role="status">{state==='denied'?w.denied:['expired','cancelled'].includes(state)?w.expired:''}</p><button className={features.vkSignIn?'':'primary'} disabled={busy} onClick={start}>{w.createPair}</button></>}</>;
   return <div className="portal-login-layout"><section className="portal-login-story"><span className="eyebrow">{c.signIn}</span><h2>{c.signInIntro}</h2><div className="login-benefits"><span><NavIcon href="/me/matches"/>{w.matches}</span><span><NavIcon href="/me/stats"/>{w.stats}</span><span><NavIcon href="/friends"/>{w.friends}</span></div><Link className="button" href="/play">{c.play} <span aria-hidden="true">→</span></Link></section><Card className="login-card"><span className="eyebrow">{t("OMOBA ACCOUNT")}</span>{failure?<p role="alert" className="notice error" data-signin-failure>{failure}</p>:null}
     {params.get('regionalSignIn') === 'failed' ? <p role="alert" className="notice error">{t('Google sign-in did not complete. Try again.')}</p> : null}
-    {features.vkSignIn?<><h1>{t('Sign in to OMOBA')}</h1><p>{t('New players can create a profile here. If you already play, link your existing profile from the game first.')}</p><VkSignInButtons returnTo={returnTo}/><SignInLegalNotice/><ProgressFollowsVk/><RegionalSignIn returnTo={returnTo}/>
+    {features.vkSignIn?<><h1>{t('Sign in to OMOBA')}</h1><p>{t('New players can create a profile here. If you already play, link your existing profile from the game first.')}</p><RegistrationTerms><VkSignInButtons returnTo={returnTo}/><SignInLegalNotice/><ProgressFollowsVk/><RegionalSignIn returnTo={returnTo}/></RegistrationTerms>
       <div className="login-secondary" data-pairing><h2>{t('Or connect your game')}</h2><p>{w.pairingIntro}</p><Status error={error} busy={busy} w={w} retry={start}/>{pairing}</div></>
-    :<><h1>{w.login}</h1><RegionalSignIn returnTo={returnTo}/><p>{w.pairingIntro}</p><Status error={error} busy={busy} w={w} retry={start}/>{pairing}<SignInLegalNotice/></>}
+    :<><h1>{w.login}</h1><RegistrationTerms><RegionalSignIn returnTo={returnTo}/></RegistrationTerms><p>{w.pairingIntro}</p><Status error={error} busy={busy} w={w} retry={start}/>{pairing}</>}
     <p className="muted separated">{t('Use the same account region and sign-in method in the game as on the website.')}</p><Link href="/download">{w.download} ↗</Link></Card></div>;
 }
 

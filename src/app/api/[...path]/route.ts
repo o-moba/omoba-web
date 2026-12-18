@@ -1,3 +1,4 @@
+import { acceptedEdition } from '@/lib/registration-terms.mjs';
 import { NextRequest, NextResponse } from 'next/server';
 import { cookies } from 'next/headers';
 import { randomBytes } from 'node:crypto';
@@ -102,6 +103,11 @@ async function handle(request: NextRequest, context: { params: Promise<{path:str
       if (!pairing) return fail('pairing_expired',401);
       body=pairing;
     }
+  }
+  if (path === 'auth/social/attach') {
+    const version = acceptedEdition(request, config.secure);
+    if (!version) return fail('terms_required', 428);
+    headers['X-Omoba-Terms'] = version;
   }
   if (path === 'auth/social/attach' || path === 'auth/social/ticket' || path === 'auth/social/enrollment') {
     // The VK ID ticket is injected from its HttpOnly cookie, never taken from the browser body.
