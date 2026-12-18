@@ -1,6 +1,6 @@
 'use client';
 
-import { practice } from './browser-hint';
+import { practice, touchControls } from './browser-hint';
 import Link from 'next/link';
 import { useEffect, useRef, useState } from 'react';
 import { Brand } from './brand';
@@ -17,6 +17,10 @@ export function BrowserPlay({displayName, socialName, accountDisabled, accountUn
 }) {
   const {locale} = useLocale(), w = playCopy(locale), {features} = useMarket();
   const [phase,setPhase] = useState<Phase>('idle'), [attempt,setAttempt] = useState(0);
+  const [touch,setTouch] = useState<boolean|null>(null);
+  useEffect(()=>{
+    setTouch(navigator.maxTouchPoints > 0 || window.matchMedia('(pointer: coarse)').matches);
+  },[]);
   const [notice,setNotice] = useState('');
   const frame = useRef<HTMLIFrameElement>(null), arena = useRef<HTMLDivElement>(null);
   const preflight = useRef<AbortController|null>(null);
@@ -52,7 +56,7 @@ export function BrowserPlay({displayName, socialName, accountDisabled, accountUn
       if (!validBrowserGameManifest(await response.json())) throw new Error('invalid artifact');
       if (controller.signal.aborted) return;
       // A top-level document gives Safari the game's own installation scope.
-      if (navigator.maxTouchPoints || window.matchMedia('(pointer: coarse)').matches) {
+      if (touch) {
         window.location.assign(BROWSER_GAME_ENTRY);
         return;
       }
@@ -88,7 +92,7 @@ export function BrowserPlay({displayName, socialName, accountDisabled, accountUn
               onError={()=>setPhase('failed')}/>:<div className="play-arena-cover">
               <div className="play-cover-emblem"><img src="/brand/omoba-logo.png" width="144" height="144" alt=""/></div>
               <span className="eyebrow">OMOBA</span><h2>{w.badge}</h2><p>{w.local}</p>
-              <button className="primary" disabled={phase==='checking'} onClick={()=>void launch()}>{phase==='checking'?w.checking:error?w.retry:w.start}<span aria-hidden="true"> ↗</span></button>
+              <button className="primary" disabled={touch===null || phase==='checking'} onClick={()=>void launch()}>{phase==='checking'?w.checking:error?w.retry:w.start}<span aria-hidden="true"> ↗</span></button>
             </div>}
             {phase==='loading'?<div className="play-loading" role="status"><span className="play-spinner"/>{w.loading}</div>:null}
           </div>
@@ -100,9 +104,9 @@ export function BrowserPlay({displayName, socialName, accountDisabled, accountUn
           <section className="play-info-card"><span className="eyebrow">{w.account}</span>
             {displayName?<><h2>{displayName}</h2><p>{w.signedIn}</p><Link className="play-text-link" href="/me">{w.profile} ↗</Link></>:socialName?<><h2>{socialName}</h2><p>{w.socialConfirmed}</p><Link className="play-text-link" href={portalLoginHref('/play',features)}>{w.linkProfile} ↗</Link></>:<><h2>{features.vkSignIn?w.vkSignin:w.signin}</h2><p>{accountDisabled?w.accountDisabled:accountUnavailable?w.accountUnavailable:w.accountIntro}</p>{!accountDisabled?<Link className="play-signin" href={portalLoginHref('/play',features)}>{features.vkSignIn?w.vkSignin:w.signin} ↗</Link>:null}</>}
           </section>
-          <section className="play-info-card"><h2>{w.controls}</h2><dl className="play-controls">
+          <section className="play-info-card"><h2>{w.controls}</h2>{touch===null ? null : touch ? <p>{touchControls[locale]}</p> : <dl className="play-controls">
             {[[w.movement,w.movementKeys],[w.aim,w.pointer],[w.attack,w.click],[w.skills,'Q W E R'],[w.classes,'1 - 7'],[w.dash,'F'],[w.recall,'B'],[w.pause,'Esc'],[w.rematch,'N']].map(([action,key])=><div key={action}><dt>{action}</dt><dd><kbd>{key}</kbd></dd></div>)}
-          </dl></section>
+          </dl>}</section>
           <section className="play-info-card play-online"><h2>{w.online}</h2><p>{w.onlineIntro}</p><Link className="play-text-link" href="/download">{w.getGame} ↗</Link></section>
         </aside>
       </div>
