@@ -93,6 +93,8 @@ test('the international portal selects its own legal edition when configured', (
   assert.equal(edition.ageRating, '12+');
   assert.equal(edition.supportEmail, 'wotorimovako@gmail.com');
   assert.equal(edition.privacyEmail, edition.supportEmail);
+  assert.deepEqual(deletionPage(edition), { email: 'wotorimovako@gmail.com', privacy: '/privacy#requests', requestOnly: true });
+  assert.ok(legalLinks(edition, MARKET_PRESETS.global).some(link => link.key === 'delete' && link.href === '/delete'));
   assert.equal(legalDocumentFile('global', edition, 'privacy'), 'global/2026.1/privacy.md');
   assert.equal(legalDocumentFile('global', edition, 'terms'), 'global/2026.1/terms.md');
   assert.deepEqual(signInNotice(edition), { version: '2026.1', privacy: '/privacy', terms: '/terms' });
@@ -101,7 +103,7 @@ test('the international portal selects its own legal edition when configured', (
   assert.ok(marketProblems({ OMOBA_GLOBAL_LEGAL_VERSION: '../ru/1' }).some(problem => problem.includes('OMOBA_GLOBAL_LEGAL_VERSION')));
 });
 
-test('the deletion page: ru only, its contact from the legal table, a placeholder without one', () => {
+test('the default deletion page uses the regional contact and handles missing contacts', () => {
   assert.equal(DELETION_PAGE, '/delete');
   // The policy's dedicated privacy contact; the policy section describes the procedure.
   assert.deepEqual(deletionPage(marketLegal('ru')), { email: 'wotori@list.ru', privacy: '/privacy#requests' });

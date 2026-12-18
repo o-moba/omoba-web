@@ -45,7 +45,7 @@ export async function LegalPage({ name }: { name: LegalDocumentName }) {
   return <LegalDocumentView name={name} document={document} siteUrl={contourSiteUrl()} language={language} />;
 }
 
-/** The market's deletion page (`deletionPage`), or null where it has none (global, cn). */
+/** The market's deletion page (`deletionPage`), or null where it has none. */
 function loadDeletionPage() {
   const { market } = assertMarket();
   return deletionPage(marketLegal(market));

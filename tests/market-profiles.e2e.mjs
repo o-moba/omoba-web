@@ -494,7 +494,7 @@ if (market === "ru") {
     for (const name of ["terms", "privacy"]) {
       await writeFile(directory + "/" + name + ".md", [
         "---", "title: Local fixture", "version: " + edition, "status: final", "effective: 2020-01-01",
-        "---", "## Test", "Local browser test only.", "",
+        "---", "## Test {#requests}", "Local browser test only.", "",
       ].join("\n"));
     }
     await run("game Google link requires agreement and keeps the device code through OAuth start", {
@@ -505,6 +505,17 @@ if (market === "ru") {
       try {
         const context = await browser.newContext({ locale: "en-US", extraHTTPHeaders: { "X-Real-IP": INTERNATIONAL_IP } });
         const page = await context.newPage();
+        const before = calls.length;
+        await page.goto(origin + "/delete");
+        await page.locator("[data-deletion-review]").waitFor();
+        assert.equal(await page.locator("[data-deletion-contact]").getAttribute("href"), "mailto:wotorimovako@gmail.com");
+        assert.match(await page.locator("[data-deletion-safety]").innerText(), /recovery code/);
+        assert.equal(await page.locator("[data-deletion-deadline], [data-deletion-key-refused]").count(), 0);
+        assert.ok(!(await page.locator("body").innerText()).includes("wotori@list.ru"));
+        await page.locator("[data-deletion-page] [data-legal-link=privacy]").click();
+        await page.waitForURL("**/privacy#requests");
+        await page.locator("h2#requests").waitFor();
+        assert.equal(calls.length, before, "reading deletion instructions must not contact the Account API");
         const target = "/connect?code=" + CODE;
         const start = "/api/auth/google/start?returnTo=" + encodeURIComponent(target);
         assert.equal((await context.request.get(origin + start, { maxRedirects: 0 })).status(), 428);
@@ -517,6 +528,7 @@ if (market === "ru") {
         await page.goto(origin + target + "&method=google");
         const form = page.locator("[data-registration-terms]");
         await form.waitFor();
+        assert.equal(await page.locator("footer [data-legal-link=delete]").getAttribute("href"), "/delete");
         assert.match(await form.innerText(), /12\+/);
         assert.match(await form.locator("[data-registration-beta]").innerText(), /voluntary/);
         assert.equal(await form.locator('a[href^="mailto:"]').getAttribute("href"), "mailto:wotorimovako@gmail.com");

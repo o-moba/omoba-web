@@ -11,6 +11,7 @@ export type MarketLegal = Readonly<{
   terms: string | null;
   offer: string | null;
   delete: string | null;
+  deletionProcedure?: 'request';
   source: string | null;
   supportEmail: string | null;
   privacyEmail: string | null;
