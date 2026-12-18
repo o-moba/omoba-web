@@ -11,7 +11,7 @@ async function fixture(run) {
  const files={'index.html':'<script src="game.js"></script>','game.js':'export {};','game.wasm':Buffer.from([0,97,115,109,1,0,0,0])};
  const hashes=Object.fromEntries(Object.entries(files).map(([path,bytes])=>[path,createHash('sha256').update(bytes).digest('hex')]));
  for(const [path,bytes] of Object.entries(files)) await writeFile(join(root,path),bytes);
- await writeFile(join(root,'BUILD_INFO.json'),JSON.stringify({entry:'index.html',mode:'local-practice',version:'0.45.0',commit:'7ace97c',networked:false,ranked:false,hashes}));
+ await writeFile(join(root,'BUILD_INFO.json'),JSON.stringify({entry:'index.html',mode:'local-practice',renderer:'webgl2-3d',version:'0.45.0',commit:'7ace97c',networked:false,ranked:false,hashes}));
  try { await run(root); } finally { await rm(root,{recursive:true,force:true}); }
 }
 test('browser import verifies every file before preparing a playable artifact',()=>fixture(async root=>{

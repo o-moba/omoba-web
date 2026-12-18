@@ -3,6 +3,11 @@ import { contourSiteUrl } from '@/lib/navigation.mjs';
 import { BrowserPlay } from '@/components/browser-play';
 import './play.css';
 
+export const metadata = {
+  manifest: '/game/handheld/manifest.webmanifest',
+  appleWebApp: { capable: true, title: 'OMOBA', statusBarStyle: 'black-translucent' as const },
+  icons: { apple: '/game/handheld/icon-180.png' },
+};
 export const dynamic = 'force-dynamic';
 export default async function PlayPage() {
   const state = await initialAccount();

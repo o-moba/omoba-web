@@ -1,5 +1,6 @@
 'use client';
 
+import { practice } from './browser-hint';
 import Link from 'next/link';
 import { useEffect, useRef, useState } from 'react';
 import { Brand } from './brand';
@@ -50,6 +51,11 @@ export function BrowserPlay({displayName, socialName, accountDisabled, accountUn
       if (!response.ok) throw new Error('artifact unavailable');
       if (!validBrowserGameManifest(await response.json())) throw new Error('invalid artifact');
       if (controller.signal.aborted) return;
+      // A top-level document gives Safari the game's own installation scope.
+      if (navigator.maxTouchPoints || window.matchMedia('(pointer: coarse)').matches) {
+        window.location.assign(BROWSER_GAME_ENTRY);
+        return;
+      }
       setAttempt(value=>value+1); setPhase('loading');
     } catch { if (preflight.current === controller) setPhase('failed'); }
     finally { clearTimeout(timer); }
@@ -71,7 +77,7 @@ export function BrowserPlay({displayName, socialName, accountDisabled, accountUn
     </header>
     <main id="play-content">
       <section className="play-intro">
-        <div><span className="eyebrow">{w.badge}</span><h1>{w.title}</h1><p>{w.intro}</p></div>
+        <div><span className="eyebrow">{w.badge}</span><h1>{w.title}</h1><p>{w.intro}</p><p>{practice[locale].hint}</p></div>
         <span className="play-mode"><span aria-hidden="true"/>{w.local}</span>
       </section>
       <div className="play-layout">

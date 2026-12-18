@@ -1,4 +1,6 @@
 'use client';
+import { Trailer } from './trailer';
+import { practice } from './browser-hint';
 import Link from 'next/link';
 import { useLocale } from '@/components/locale-provider';
 import { useMarket } from '@/components/market-profile';
@@ -36,7 +38,9 @@ export function GuestHome({ home, loginHref, signInLabel }: { home: GuestHomeDat
         <h1>{t('Five against five on the Verdant Arena.')}</h1>
         <p className="landing-lead" data-landing-claim>{classesClaim(locale, home.facts.classes)} {t('Ranked and casual matches with other players, games against bots and offline practice.')}</p>
         <div className="landing-actions">
-          <a className="button primary" href="#download">{t('Download the game')} ↓</a>
+          <a className="button primary" href="/play">{practice[locale].play} →</a>
+          <a className="button" href="#trailer">{practice[locale].trailer}</a>
+          <a className="button" href="#download">{t('Download the game')} ↓</a>
           <Link className="button" href={loginHref}>{signInLabel} →</Link>
         </div>
         <p className="landing-badges">
@@ -48,6 +52,11 @@ export function GuestHome({ home, loginHref, signInLabel }: { home: GuestHomeDat
         <img src="/art/supporter/spellblade.webp" alt={t('OMOBA spellblade illustration')} width={1024} height={1024}/>
         <figcaption>{t('OMOBA concept art · not an in-game skin')}</figcaption>
       </figure>
+    </section>
+    <section className="landing-section" id="trailer" aria-labelledby="trailer-title">
+      <h2 id="trailer-title">{practice[locale].trailer} · OMOBA 0.47.0</h2>
+      <Trailer label={practice[locale].trailer} />
+      <p className="muted">{practice[locale].hint}</p>
     </section>
     <section className="landing-section" aria-labelledby="landing-modes">
       <h2 id="landing-modes">{t('Modes')}</h2>
