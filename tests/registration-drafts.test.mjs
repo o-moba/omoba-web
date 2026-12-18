@@ -12,6 +12,13 @@ for (const market of ['ru', 'global']) {
       assert.equal(meta.status, 'draft');
       assert.equal(meta.effective, null);
       assert.match(source, /\{\{/);
+      assert.match(source, /12\+/);
+      assert.match(source, /Соболев Дмитрий Павлович/);
+      assert.ok(source.includes(market === 'global' ? 'wotorimovako@gmail.com' : 'wotori@list.ru'));
+      if (market === 'global' && name === 'terms') {
+        assert.match(source, /Participation is voluntary/);
+        assert.match(source, /mandatory rights/);
+      }
       if (name === 'privacy') assert.match(source, /IP/);
     }
   });

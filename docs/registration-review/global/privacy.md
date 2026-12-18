@@ -6,7 +6,9 @@ effective:
 ---
 ## Who handles your information
 
-{{Controller identity, address, email, EU representative and data protection contact where applicable}}. This notice covers OMOBA’s international beta and portal. The Russian service has separate accounts. See the [service terms](/terms).
+Dmitry Pavlovich Sobolev (Соболев Дмитрий Павлович), an individual entrepreneur registered in Russia, is the controller for the international OMOBA test server and portal. Contact [wotorimovako@gmail.com](mailto:wotorimovako@gmail.com) for privacy questions and requests. The Russian service has separate accounts. See the [service terms](/terms). {{Confirm whether an EU representative or additional contact is required and provide applicable details.}}
+
+The test is rated 12+. Children under 12 should not register. If you are a minor, ask a parent or guardian to read this notice with you. If a parent suspects that a child has registered without permission, contact us. {{Verify the required age checks and parental authorization process by country and lawful basis.}}
 
 ## What happens before registration
 
@@ -24,10 +26,10 @@ A network request discloses your IP address to the receiving infrastructure. For
 
 ## Recipients, locations and retention
 
-{{List operators, processors, support access, database and backup locations, transfers outside the EEA and relevant safeguards, how to obtain copies, and deletion or retention periods by purpose.}} The open-source repository is public. Do not post personal details, codes or keys in public issues. Send private requests through {{private support channel}}.
+{{List operators, processors, support access, database and backup locations, transfers outside the EEA and relevant safeguards, how to obtain copies, and deletion or retention periods by purpose.}} The open-source repository is public. Do not post personal details, codes or keys in public issues. Send private requests through [wotorimovako@gmail.com](mailto:wotorimovako@gmail.com).
 
 ## Your choices
 
-Depending on applicable law you can request access, correction, erasure, restriction or portability, object to processing and withdraw any consent you gave. Withdrawal does not affect the lawfulness of processing before withdrawal. Contact {{verified rights-request address and process}}. We may need to verify account ownership. You can also complain to a competent data protection authority. {{Identify relevant authority and contact details.}}
+Depending on applicable law you can request access, correction, erasure, restriction or portability, object to processing and withdraw any consent you gave. Withdrawal does not affect the lawfulness of processing before withdrawal. Contact [wotorimovako@gmail.com](mailto:wotorimovako@gmail.com) with your request and player name. Do not send passwords, email codes or recovery keys. We may need to verify account ownership. You can also complain to a competent data protection authority. {{Identify relevant authority and contact details.}}
 
 We will publish changes here with the effective date and notify players of material changes where required.

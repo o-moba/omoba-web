@@ -5,7 +5,13 @@ effective date. Do not select them in a deployment. The owner and qualified
 regional counsel should review the entire service, including retained clauses
 from the RU edition, before assigning a new version.
 
-- [ ] Verify each operator, its jurisdiction, notices and private support channel.
+- [x] Record the owner's directions. The Russian service is the official launch.
+      The international service is a voluntary test. Both have a 12+ rating.
+      The operator is the Russian individual entrepreneur named in the current RU terms.
+      Use wotori@list.ru for RU and wotorimovako@gmail.com for Global.
+- [ ] Verify the current registration record, business correspondence address,
+      English spelling, applicable disclosures and any required EU representative.
+      Check who can access both mailboxes and where messages are processed.
 - [ ] Decide where users can register, including travel, citizenship, minors,
       guardians, VPN and incorrect routing. A country estimate proves none of these.
 - [ ] Document the first network contact and logs, identity database, backups,

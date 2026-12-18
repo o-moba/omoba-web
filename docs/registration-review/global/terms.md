@@ -6,19 +6,23 @@ effective:
 ---
 ## Who provides the service
 
-{{Operator legal name, registration, address and support contact}} operates the international OMOBA game servers and player portal. Check the region shown before entering an email address. If you are unsure whether this service is available to you, stop and contact support. Eligibility depends on {{reviewed countries, residence or citizenship criteria and handling of travel}}.
+Dmitry Pavlovich Sobolev (Соболев Дмитрий Павлович), an individual entrepreneur registered in Russia, operates the OMOBA international test server and player portal. Contact [wotorimovako@gmail.com](mailto:wotorimovako@gmail.com) for support, account recovery and questions about these terms.
+
+The international test is intended for players outside Russia where participation is permitted. Russia has a separate official service at [omoba.ru](https://omoba.ru). Your IP address helps route your connection. It cannot establish where you live or which rules apply to you. If the region looks wrong, stop before entering your email. Check your connection or contact support. Travelling does not transfer your account or progress.
 
 ## Joining the beta
 
-OMOBA is an experimental, open-source game supported by its community. Features, balance and matchmaking can change. Maintenance, interruptions, bugs and loss of test progress are possible. We will give notice of planned material changes where practicable and as required by law. Accept these terms only if you meet {{minimum age, guardian authorization and country-specific requirements}}. See the [privacy notice](/privacy) for how we handle data.
+Participation is voluntary. OMOBA is an experimental open-source game supported by its community. You can leave the test at any time. Updates may change gameplay, interrupt access or reset rankings and test progress. Do not rely on permanent availability or preservation of test data. These risks do not limit your mandatory rights.
+
+The age rating is 12+. Do not register if you are under 12. If you are a minor, ask a parent or legal guardian to review these terms with you and obtain their permission before participating. Follow any higher age requirement or additional authorization rules that apply where you live. Read the [privacy notice](/privacy) before registering.
 
 ## Accounts and progress
 
-Keep your email, one-time codes, device keys and recovery codes private. Never approve a device you do not recognize. We will never ask you to send us a sign-in code. Use your existing login method on a new device. To keep existing progress, start linking from that game profile. Separate regions maintain independent accounts. Using the same email in both regions does not combine progress. Report loss of access at {{account recovery contact}}.
+Keep your email, one-time codes, device keys and recovery codes private. Never approve a device you do not recognize. We will never ask you to send us a sign-in code. Use your existing login method on a new device. To keep existing progress, start linking from that game profile. Separate regions maintain independent accounts. Using the same email in both regions does not combine progress. Report loss of access at [wotorimovako@gmail.com](mailto:wotorimovako@gmail.com).
 
 ## Fair play
 
-Do not harass others, share private information, impersonate players, cheat, trade access to accounts or disrupt the game. We may restrict access proportionately to protect players and investigate abuse. You may appeal a restriction through {{appeal channel and review procedure}}. You may stop playing at any time and request account deletion through {{deletion channel}}.
+Do not harass others, share private information, impersonate players, cheat, trade access to accounts or disrupt the game. We may restrict access proportionately to protect players and investigate abuse. You may appeal a restriction through email to [wotorimovako@gmail.com](mailto:wotorimovako@gmail.com) with your player name and the reason for the appeal. You may stop playing at any time and request account deletion through the same address.
 
 ## Code and community support
 
@@ -28,7 +32,7 @@ Playing the free beta requires no donation. Voluntary support funds the project.
 
 ## Availability and responsibility
 
-To the extent permitted by applicable law, we offer the experimental service as available without promising uninterrupted access, permanent rankings or a particular release schedule. We do not exclude liability that cannot lawfully be excluded or limited. Nothing in these terms removes mandatory privacy or consumer protections. Questions and disputes can be sent to {{contact, governing law and available dispute resolution, preserving mandatory local remedies}}.
+To the extent permitted by applicable law, we offer the experimental service as available without promising uninterrupted access, permanent rankings or a particular release schedule. We do not exclude liability that cannot lawfully be excluded or limited. Nothing in these terms removes mandatory privacy or consumer protections. Email [wotorimovako@gmail.com](mailto:wotorimovako@gmail.com) if you have a complaint. You retain any mandatory local remedies and your right to contact the competent authorities or courts. {{Confirm any additional service-provider disclosures and local dispute procedures before launch.}}
 
 ## Changes
 
