@@ -44,15 +44,16 @@ async function handle(request: NextRequest, context: { params: Promise<{path:str
     request.headers.get('x-csrf-token'), jar.get(names.csrf)?.value)) return fail('csrf_rejected',403);
   if (request.nextUrl.search.length > 2048) return fail('invalid_query',400);
   let body: Record<string,unknown> | undefined;
+  const limit = path === "me/face-submissions" ? 16384 : MAX_BODY;
   let rawStrictBody: string | undefined;
   if (request.method === 'POST' || request.method === 'PATCH') {
     if (!request.headers.get('content-type')?.startsWith('application/json')) return fail('json_required',400);
-    if (Number(request.headers.get('content-length') || 0) > MAX_BODY) return fail('body_too_large',413);
+    if (Number(request.headers.get('content-length') || 0) > limit) return fail('body_too_large',413);
     // Read a bounded stream even for chunked requests without Content-Length.
     const reader = request.body?.getReader(); let size=0; const chunks:Uint8Array[]=[];
     if (reader) {
       for (;;) { const {done,value}=await reader.read(); if(done) break; size+=value.length;
-        if(size>MAX_BODY) { await reader.cancel(); return fail('body_too_large',413); } chunks.push(value); }
+        if(size>limit) { await reader.cancel(); return fail('body_too_large',413); } chunks.push(value); }
     }
     let raw: string;
     try { raw=new TextDecoder('utf-8',{fatal:true,ignoreBOM:true}).decode(Buffer.concat(chunks)) || '{}'; body=JSON.parse(raw); }
@@ -60,7 +61,7 @@ async function handle(request: NextRequest, context: { params: Promise<{path:str
     if (!body || Array.isArray(body) || typeof body !== 'object') return fail('invalid_json',400);
     // Preserve duplicate fields and numeric spellings for the authoritative
     // Rust parser; normalizing here would silently accept an invalid document.
-    if (path === 'me/supporter/recognition' || path === CHECKOUT_PATH || /^me\/class-builds(?:\/[0-9a-f]{64})?$/.test(path)) rawStrictBody=raw;
+    if (path === 'me/face-submissions' || path === 'me/supporter/recognition' || path === CHECKOUT_PATH || /^me\/class-builds(?:\/[0-9a-f]{64})?$/.test(path)) rawStrictBody=raw;
   }
   const token = jar.get(names.session)?.value;
   // Ingress key (non-loopback API only) and the player's X-Real-IP from the portal's own ingress.

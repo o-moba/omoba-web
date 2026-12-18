@@ -146,6 +146,7 @@ export function safeEqual(a, b) {
  * @param {readonly string[]} [providers]
  */
 export function allowedPath(path, method, features = marketFeatures(process.env), providers = paymentProviders(marketName(process.env), features)) {
+  if (path === "me/face-submissions") return features.ekza && (method === "GET" || method === "POST");
   if (/^me\/ekza-library(?:\/|$)/.test(path) && !features.ekza) return false;
   if ((/^me\/supporter(?:\/|$)/.test(path) || path === 'supporters') && !features.supporter) return false;
   const provider = /^me\/supporter\/(apple|solana|yookassa)(?:\/|$)/.exec(path)?.[1];

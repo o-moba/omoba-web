@@ -2,6 +2,7 @@ import type { Locale } from "@/lib/i18n";
 
 /** Display copy only. Canonical game documents and user-authored names stay unchanged. */
 export const creatorTranslations: Record<string, { ru: string; zh: string }> = {
+  "Animate a face ↗": { ru: "Создать анимацию лица ↗", zh: "制作面容动画 ↗" },
   "Static handheld": {
     "ru": "Статическая модель оружия",
     "zh": "静态手持模型"
