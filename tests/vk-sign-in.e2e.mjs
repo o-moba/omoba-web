@@ -301,9 +301,9 @@ let vkUser = "", behavior = "success", callbackUrl = "";
     const nextStep = page.locator('[data-game-next-step]');
     await nextStep.waitFor();
     assert.equal(await nextStep.getByRole('link', { name: 'Скачать игру' }).getAttribute('href'), '/download');
-    assert.match(await nextStep.innerText(), /Россия/);
-    assert.match(await nextStep.innerText(), /Профиль → Войти через VK ID/);
-    assert.match(await nextStep.innerText(), /тот же аккаунт VK, OK или Mail\.ru/);
+    assert.doesNotMatch(await nextStep.innerText(), /выберите регион/i);
+    assert.match(await nextStep.innerText(), /в профиле «Войти через VK ID»/);
+    assert.match(await nextStep.innerText(), /тот же аккаунт VK, ОК или Mail\.ru/);
     assert.ok((await context.cookies()).find(c => c.name === "omoba-session")?.httpOnly);
     assert.equal((await context.cookies()).some(c => c.name === "omoba-social"), false);
     await page.goto(origin + "/login");
@@ -459,6 +459,7 @@ let vkUser = "", behavior = "success", callbackUrl = "";
       assert.ok(!nextAttempt.value.includes(authorize.at(-1).state));
     }
     if (mode !== "success") assert.equal(vkCalls.length, callsBefore, "invalid state/cancel never calls provider");
+    await acceptTerms(page);
     const retry = new URL(await page.locator('[data-vk-method="mail_ru"]').first().getAttribute("href"), origin);
     assert.equal(retry.searchParams.get("returnTo"), target);
   }
