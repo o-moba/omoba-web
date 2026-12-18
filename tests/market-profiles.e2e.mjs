@@ -8,7 +8,8 @@
 // .agent/market-profiles/.
 import assert from "node:assert/strict";
 import { spawn } from "node:child_process";
-import { mkdir, readFile } from "node:fs/promises";
+import { randomBytes } from "node:crypto";
+import { mkdir, readFile, rm, writeFile } from "node:fs/promises";
 import { createServer } from "node:http";
 import { chromium } from "@playwright/test";
 
@@ -482,6 +483,53 @@ if (market === "ru") {
         await browser.close();
       }
     });
+  // Supply an ephemeral edition to this local server only. Never change
+  // the source legal directory or follow the redirect to Google.
+  const edition = "test-" + randomBytes(8).toString("hex");
+  const directory = ".next/standalone/legal/global/" + edition;
+  await mkdir(".next/standalone/legal/global", { recursive: true });
+  await mkdir(directory);
+  try {
+    for (const name of ["terms", "privacy"]) {
+      await writeFile(directory + "/" + name + ".md", [
+        "---", "title: Local fixture", "version: " + edition, "status: final", "effective: 2020-01-01",
+        "---", "## Test", "Local browser test only.", "",
+      ].join("\n"));
+    }
+    await run("game Google link requires agreement and keeps the device code through OAuth start", {
+      OMOBA_TRUST_LOOPBACK_PROXY: "1", OMOBA_GLOBAL_LEGAL_VERSION: edition,
+      OMOBA_GOOGLE_CLIENT_ID: "regional-test.apps.googleusercontent.com",
+    }, async ({ origin }) => {
+      const browser = await chromium.launch(browserOptions);
+      try {
+        const context = await browser.newContext({ locale: "en-US", extraHTTPHeaders: { "X-Real-IP": INTERNATIONAL_IP } });
+        const page = await context.newPage();
+        const target = "/connect?code=" + CODE;
+        const start = "/api/auth/google/start?returnTo=" + encodeURIComponent(target);
+        assert.equal((await context.request.get(origin + start, { maxRedirects: 0 })).status(), 428);
+        await page.goto(origin + target + "&method=google");
+        const form = page.locator("[data-registration-terms]");
+        await form.waitFor();
+        assert.equal(await page.locator("[data-regional-sign-in]").count(), 0);
+        await form.locator("input").check();
+        await form.locator("button").click();
+        const link = page.getByRole("link", { name: "Continue with Google" });
+        assert.equal(await link.getAttribute("href"), start);
+        const redirect = await context.request.get(origin + start, { maxRedirects: 0 });
+        assert.equal(redirect.status(), 302);
+        const google = new URL(redirect.headers().location);
+        assert.equal(google.origin, "https://accounts.google.com");
+        assert.ok(!google.href.includes(CODE), "device code must stay on the portal");
+        const attempt = (await context.cookies()).find(c => c.name === "omoba-sign-in-google");
+        assert.ok(attempt?.httpOnly);
+        assert.equal(JSON.parse(Buffer.from(attempt.value, "base64url")).returnTo, target);
+      } finally {
+        await browser.close();
+      }
+    });
+  } finally {
+    await rm(directory, { recursive: true, force: true });
+  }
   await run("the international portal refuses the Russian password endpoint", {}, async ({ origin }) => {
     const before = calls.length;
     const response = await post(origin, "/api/auth/email/password", { action: "sign_in", email: "fixture@example.test", password: "example test password" });

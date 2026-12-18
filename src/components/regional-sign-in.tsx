@@ -21,15 +21,15 @@ export function OtherAccountPortal({ suggestedRussia = false }: { suggestedRussi
   </div>;
 }
 
-export default function RegionalSignIn({ returnTo, emailFirst = false, device = false }: {
-  returnTo: string; emailFirst?: boolean; device?: boolean;
+export default function RegionalSignIn({ returnTo, method, device = false }: {
+  returnTo: string; method?: 'email' | 'google'; device?: boolean;
 }) {
   const { t } = useLocale();
   const { market } = useMarket();
   const [options, setOptions] = useState<{ methods: string[]; suggestedRussia: boolean; emailPassword: boolean } | null>(null);
   const [sent, setSent] = useState(false);
   const [oneTimeCode, setOneTimeCode] = useState(false);
-  const [enterEmail, setEnterEmail] = useState(emailFirst);
+  const [enterEmail, setEnterEmail] = useState(method === 'email');
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
 
@@ -69,11 +69,12 @@ export default function RegionalSignIn({ returnTo, emailFirst = false, device = 
       ? <p role="status" className="notice" data-russian-device-sign-in>{t('Check your network and restart sign-in in OMOBA. If your account is registered elsewhere, contact support.')}</p>
       : <OtherAccountPortal suggestedRussia />;
   }
-  if (emailFirst && !methods.includes('email')) return <p role="alert" className="notice">{t('Email sign-in is unavailable. Try again.')}</p>;
+  if (method === 'google' && !methods.includes('google')) return <p role="alert" className="notice">{t('Registration is temporarily unavailable.')}</p>;
+  if (method === 'email' && !methods.includes('email')) return <p role="alert" className="notice">{t('Email sign-in is unavailable. Try again.')}</p>;
   if (!methods.includes('google') && !methods.includes('email')) return regionSwitch;
   return <><div className="login-secondary" data-regional-sign-in>
-    {!emailFirst && methods.includes('google') ? <a className="button primary" href={'/api/auth/google/start?returnTo=' + encodeURIComponent(returnTo)}>{t('Continue with Google')}</a> : null}
-    {methods.includes('email') ? enterEmail ? emailPassword && !oneTimeCode
+    {method !== 'email' && methods.includes('google') ? <a className="button primary" href={'/api/auth/google/start?returnTo=' + encodeURIComponent(returnTo)}>{t('Continue with Google')}</a> : null}
+    {method !== 'google' && methods.includes('email') ? enterEmail ? emailPassword && !oneTimeCode
       ? <EmailPasswordSignIn returnTo={returnTo} useCode={() => setOneTimeCode(true)} />
       : <form onSubmit={submit}>
       {sent ? <><p role="status">{t('Check your email for an eight-digit code.')}</p>

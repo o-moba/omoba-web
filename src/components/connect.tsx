@@ -31,7 +31,11 @@ export default function ConnectView({ signedIn, currentProfileId, socialTicket, 
   const contour = useContour();
   const query = useSearchParams();
   const raw = query.get('code') || '';
-  const emailFirst = query.get('method') === 'email';
+  // A method chosen in the game must not silently reuse the browser's
+  // previous identity. Only the clean callback URL may review the device.
+  const method = query.get('method');
+  const validMethod = method === 'email' || (method === 'vk' && market === 'ru' && features.vkSignIn)
+    || (method === 'google' && market === 'global');
   const code = CONNECT_CODE.test(raw) ? raw : null;
   const here = code ? '/connect?code=' + code : '/me';
   const [phase, setPhase] = useState<Phase>({ kind: 'idle' }), [busy, setBusy] = useState(false), [revision, setRevision] = useState(0);
@@ -53,7 +57,7 @@ export default function ConnectView({ signedIn, currentProfileId, socialTicket, 
   }
   useEffect(() => {
     setPhase({ kind: 'idle' });
-    if (!code || emailFirst || (!signedIn && !socialTicket)) return;
+    if (!code || method !== null || (!signedIn && !socialTicket)) return;
     let live = true;
     setPhase({ kind: 'checking' });
     api<Enrollment>(signedIn ? 'me/devices/lookup' : 'auth/social/enrollment', 'POST', { code })
@@ -63,7 +67,7 @@ export default function ConnectView({ signedIn, currentProfileId, socialTicket, 
       })
       .catch(error => { if (live) setPhase(failed(error)); });
     return () => { live = false; };
-  }, [code, emailFirst, signedIn, currentProfileId, socialTicket, revision]);
+  }, [code, method, signedIn, currentProfileId, socialTicket, revision]);
   async function run(job: () => Promise<Phase>) {
     if (busy) return;
     setBusy(true);
@@ -83,8 +87,12 @@ export default function ConnectView({ signedIn, currentProfileId, socialTicket, 
     <p className="muted separated"><Link href={portalLoginHref(here, features)}>{t('Connect your game instead')} →</Link></p>
   </RegistrationTerms>;
   let body: React.ReactNode;
-  if (!code) body = <p role="alert" className="notice error">{t('This link has no valid device code. Open it again from the game.')}</p>;
-  else if (emailFirst) body = <RegistrationTerms device><RegionalSignIn returnTo={here} emailFirst device /></RegistrationTerms>;
+  if (!code || (method !== null && !validMethod)) body = <p role="alert" className="notice error">{t('This link has no valid device code. Open it again from the game.')}</p>;
+  else if (method === 'vk' || method === 'google' || method === 'email') body =
+    <RegistrationTerms key={here + method} device>
+      {method === 'vk' ? <VkSignInButtons returnTo={here} />
+        : <RegionalSignIn returnTo={here} method={method} device />}
+    </RegistrationTerms>;
   else if (phase.kind === 'approved' || phase.kind === 'attached') body = <p role="status" className="notice" data-connect-done>{phase.kind === 'approved' ? t('Done. Return to the game and confirm sign-in.') : t('Return to the game and confirm.')}</p>;
   else if (phase.kind === 'expired') body = <p role="alert" className="notice error">{t('The code expired. Start again in the game.')}</p>;
   else if (phase.kind === 'conflict') body = <p role="status" className="notice">{t('This code is already linked. Return to the game and confirm.')}</p>;
