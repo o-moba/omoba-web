@@ -4,6 +4,10 @@ export const legalTranslations: Record<string, { ru: string; zh: string }> = {
   'Registration is temporarily unavailable.': { ru: 'Регистрация временно недоступна.', zh: '暂时无法注册。' },
   'Account service in Russia': { ru: 'Обслуживание аккаунта в России', zh: '俄罗斯账号服务' },
   'International account service': { ru: 'Международный сервис аккаунтов', zh: '国际账号服务' },
+  'Check that this service covers your country of residence. If you are travelling or using a VPN and the region looks wrong, stop and contact support before entering your email.': {
+    ru: 'Проверьте, доступен ли этот сервис в стране вашего проживания. Если в поездке или с VPN регион определился неверно, обратитесь в поддержку до ввода почты.',
+    zh: '请确认该服务适用于您的居住国。如果出行或使用 VPN 时区域有误，请先联系客服，不要输入邮箱。',
+  },
   'I accept the terms of use for this service region.': { ru: 'Я принимаю пользовательское соглашение для этого региона обслуживания.', zh: '我接受该服务区域的用户协议。' },
   'Privacy policy': { ru: 'Политика конфиденциальности', zh: '隐私政策' },
   'Terms of use': { ru: 'Пользовательское соглашение', zh: '用户协议' },

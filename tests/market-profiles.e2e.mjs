@@ -517,6 +517,7 @@ if (market === "ru") {
         await page.goto(origin + target + "&method=google");
         const form = page.locator("[data-registration-terms]");
         await form.waitFor();
+        assert.match(await form.locator("[data-registration-region-help]").innerText(), /country of residence/);
         assert.equal(await page.locator("[data-regional-sign-in]").count(), 0);
         await form.locator("input").check();
         await form.locator("button").click();

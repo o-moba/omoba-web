@@ -517,6 +517,7 @@ let vkUser = "", behavior = "success", callbackUrl = "";
 async function acceptTerms(page) {
   const agreement = page.locator('[data-registration-terms]');
   if (await agreement.count()) {
+    assert.match(await agreement.locator('[data-registration-region-help]').innerText(), /стране вашего проживания/);
     await agreement.locator('input').check();
     await agreement.locator('button').click();
     await agreement.waitFor({ state: 'detached' });

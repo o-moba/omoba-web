@@ -40,6 +40,7 @@ export default function RegistrationTerms({ children, device = false }: { childr
     finally { setBusy(false); }
   }}>
     <p>{t(market === 'ru' ? 'Account service in Russia' : 'International account service')}</p>
+    <p className="muted" data-registration-region-help>{t('Check that this service covers your country of residence. If you are travelling or using a VPN and the region looks wrong, stop and contact support before entering your email.')}</p>
     <SignInLegalNotice />
     <label><input type="checkbox" required checked={checked} disabled={busy} onChange={event => setChecked(event.target.checked)} /> {t('I accept the terms of use for this service region.')}</label>
     <button className="primary" type="submit" disabled={!checked || busy}>{t('Continue')}</button>
