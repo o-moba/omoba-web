@@ -33,6 +33,7 @@ const SESSION = "e".repeat(64), TICKET = "f".repeat(64), CODE = "ABCD2345", KEY 
 const calls = [];
 const discoveries = [];
 let responseRegion = market;
+let apiEdition = null;
 const RU_IP = "198.51.100.10", INTERNATIONAL_IP = "203.0.113.8";
 const account = {
   profile: { profile_id: "a".repeat(64), nickname: "Иван#1234", rating: 1000, matches_played: 0, rated_matches: 0, wins: 0, losses: 0, progression_xp: "0", level: "1" },
@@ -52,7 +53,7 @@ const api = createServer(async (req, res) => {
   const authed = req.headers.authorization === "Bearer " + SESSION;
   const ip = req.headers['x-real-ip'];
   if (req.method === "GET" && path === "/v1/auth/methods" && market === "global") {
-    return send(200, { account_region: market, methods: ip === INTERNATIONAL_IP ? ['google', 'email'] : [] });
+    return send(200, { account_region: market, registration_version: apiEdition, methods: ip === INTERNATIONAL_IP ? ['google', 'email'] : [] });
   }
   if (req.method === "GET" && path === "/v1/auth/region" && market === "global") {
     discoveries.push({ ip, cookie: req.headers.cookie, authorization: req.headers.authorization });
@@ -507,6 +508,12 @@ if (market === "ru") {
         const target = "/connect?code=" + CODE;
         const start = "/api/auth/google/start?returnTo=" + encodeURIComponent(target);
         assert.equal((await context.request.get(origin + start, { maxRedirects: 0 })).status(), 428);
+        for (const stale of [null, "old"]) {
+          apiEdition = stale;
+          const offered = await context.request.get(origin + "/api/auth/methods");
+          assert.deepEqual((await offered.json()).methods, [], "no sign-in on an edition mismatch");
+        }
+        apiEdition = edition;
         await page.goto(origin + target + "&method=google");
         const form = page.locator("[data-registration-terms]");
         await form.waitFor();
@@ -528,6 +535,7 @@ if (market === "ru") {
       }
     });
   } finally {
+    apiEdition = null;
     await rm(directory, { recursive: true, force: true });
   }
   await run("the international portal refuses the Russian password endpoint", {}, async ({ origin }) => {

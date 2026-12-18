@@ -1,4 +1,4 @@
-import { acceptedEdition } from './registration-terms.mjs';
+import { acceptedEdition, registrationEdition } from './registration-terms.mjs';
 import 'server-only';
 import { randomBytes } from 'node:crypto';
 import { cookies } from 'next/headers';
@@ -44,7 +44,9 @@ export async function regionalMethods({ config, upstream }: SignInContext) {
     });
     if (!response.ok || !matchesAccountRegion(response.headers, accountRegion)) return unavailable;
     const value = await response.json();
-    if (value.account_region !== accountRegion || !Array.isArray(value.methods)) return unavailable;
+    const edition = registrationEdition();
+    if (!edition || value.registration_version !== edition.version
+        || value.account_region !== accountRegion || !Array.isArray(value.methods)) return unavailable;
     const result: (Method | 'vk')[] = [];
     if (accountRegion === 'ru' && value.methods.includes('vk') && vkSignInClientId()) result.push('vk');
     if (accountRegion === 'global' && value.methods.includes('google') && process.env.OMOBA_GOOGLE_CLIENT_ID) result.push('google');
