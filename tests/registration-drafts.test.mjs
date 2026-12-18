@@ -8,7 +8,7 @@ for (const market of ['ru', 'global']) {
     for (const name of ['terms', 'privacy']) {
       const file = new URL('../docs/registration-review/' + market + '/' + name + '.md', import.meta.url);
       const source = await readFile(file, 'utf8');
-      const { meta } = parseLegalDocument(source);
+      const { meta, blocks } = parseLegalDocument(source);
       assert.equal(meta.status, 'draft');
       assert.equal(meta.effective, null);
       assert.match(source, /\{\{/);
@@ -19,7 +19,11 @@ for (const market of ['ru', 'global']) {
         assert.match(source, /Participation is voluntary/);
         assert.match(source, /mandatory rights/);
       }
-      if (name === 'privacy') assert.match(source, /IP/);
+      if (name === 'privacy') {
+        assert.match(source, /IP/);
+        assert.ok(blocks.some(block => block.type === 'h2' && block.id === 'requests'));
+        assert.match(source, /\]\(\/delete\)/);
+      }
     }
   });
 }
