@@ -12,7 +12,7 @@ hide the prior request's rows while same-query background refreshes retain data.
 `/play` starts the real WASM practice package on demand. This first browser
 renderer uses the game's existing authoritative local simulation and seven
 standard classes, not the native client's UDP/account/filesystem stack. It is
-desktop keyboard/mouse practice with bots. It does not join online matchmaking,
+WebGL 2 3D practice with bots, with keyboard, mouse and touch controls. On touch devices, launch opens the same-origin game page directly so Safari can install the game from its web manifest. The portal requires the webgl2-3d renderer marker and rejects previous sprite bundles. It does not join online matchmaking,
 settle results, earn XP/rating, or write account state.
 
 Build the companion game branch with its existing Rust/Trunk tools and assigned

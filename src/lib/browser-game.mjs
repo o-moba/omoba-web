@@ -6,7 +6,7 @@ export const BROWSER_GAME_ERROR = 'omoba-practice-error';
 
 export function validBrowserGameManifest(value) {
   return !!value && typeof value === 'object' && !Array.isArray(value)
-    && value.mode === 'local-practice' && value.entry === 'index.html'
+    && value.mode === 'local-practice' && value.renderer === 'webgl2-3d' && value.entry === 'index.html'
     && typeof value.version === 'string' && value.version.length > 0 && value.version.length <= 80
     && typeof value.commit === 'string' && /^[a-f0-9]{7,40}$/.test(value.commit);
 }

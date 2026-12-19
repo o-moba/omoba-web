@@ -1,4 +1,6 @@
 'use client';
+import { Trailer } from './trailer';
+import { practice } from './browser-hint';
 import Link from 'next/link';
 import { useLocale } from '@/components/locale-provider';
 import { useMarket } from '@/components/market-profile';
@@ -16,6 +18,24 @@ const MODES = [
   ['vs Bots', 'You or your party against server bots.'],
   ['Offline practice', 'Every class on your device, without a server or an account.'],
 ] as const;
+
+const captures = [
+  { file: 'desktop-gameplay', title: 'Desktop combat', alt: 'Emberveil duels an enemy by the bridge.' },
+  { file: 'desktop-shop', title: 'Desktop shop', alt: 'Equipment prices and recommendations for Emberveil.' },
+  { file: 'mobile-gameplay-preview', title: 'Touch controls', alt: 'Wildspark on the bridge with a joystick and ability buttons.' },
+  { file: 'mobile-shop-preview', title: 'Mobile shop', alt: 'Touch shop with six equipment cards for Wildspark.' },
+] as const;
+
+function Capture({ file, alt, title }: { file: string; alt: string; title: string }) {
+  const { t } = useLocale();
+  const mobile = file.startsWith('mobile-');
+  const src = '/media/screenshots/048/' + file + '.webp';
+  return <a href={src} className="landing-shot">
+    <img src={src} alt={t(alt)} width={mobile ? 852 : 1600} height={mobile ? 393 : 900}
+      loading={file === 'beta-gameplay' ? 'eager' : 'lazy'} decoding="async" />
+    <span>{t(title)} <span aria-hidden="true">↗</span></span>
+  </a>;
+}
 
 /**
  * The guest home: a market's landing on this portal (`marketLanding`, RU: LR-22). Every
@@ -36,7 +56,10 @@ export function GuestHome({ home, loginHref, signInLabel }: { home: GuestHomeDat
         <h1>{t('Five against five on the Verdant Arena.')}</h1>
         <p className="landing-lead" data-landing-claim>{classesClaim(locale, home.facts.classes)} {t('Ranked and casual matches with other players, games against bots and offline practice.')}</p>
         <div className="landing-actions">
-          <a className="button primary" href="#download">{t('Download the game')} ↓</a>
+          <a className="button primary" href="/play">{practice[locale].play} →</a>
+          <a className="button" href="#trailer">{practice[locale].trailer}</a>
+          <a className="button" href="#screenshots">{t('Screenshots')}</a>
+          <a className="button" href="#download">{t('Download the game')} ↓</a>
           <Link className="button" href={loginHref}>{signInLabel} →</Link>
         </div>
         <p className="landing-badges">
@@ -44,10 +67,17 @@ export function GuestHome({ home, loginHref, signInLabel }: { home: GuestHomeDat
           {legal.ageRating ? <span className="age-sign" title={t('Age rating')} aria-label={t('Age rating') + ' ' + legal.ageRating} data-age-rating>{legal.ageRating}</span> : null}
         </p>
       </div>
-      <figure className="portal-welcome-art">
-        <img src="/art/supporter/spellblade.webp" alt={t('OMOBA spellblade illustration')} width={1024} height={1024}/>
-        <figcaption>{t('OMOBA concept art · not an in-game skin')}</figcaption>
-      </figure>
+      <Capture file="beta-gameplay" title="Desktop practice · 0.48.0 preview" alt="Dawnweaver fires a beam across the bridge." />
+    </section>
+    <section className="landing-section" id="trailer" aria-labelledby="trailer-title">
+      <h2 id="trailer-title">{practice[locale].trailer} · OMOBA 0.47.0</h2>
+      <Trailer label={practice[locale].trailer} />
+      <p className="muted">{practice[locale].hint}</p>
+    </section>
+    <section className="landing-section" id="screenshots" aria-labelledby="screenshots-title">
+      <h2 id="screenshots-title">{t('Screenshots')} · OMOBA 0.48.0</h2>
+      <p className="muted">{t('Local practice with bots. The mobile layout was captured on a computer.')}</p>
+      <div className="landing-shots">{captures.map(shot => <Capture key={shot.file} {...shot} />)}</div>
     </section>
     <section className="landing-section" aria-labelledby="landing-modes">
       <h2 id="landing-modes">{t('Modes')}</h2>

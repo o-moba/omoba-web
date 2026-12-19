@@ -2,7 +2,7 @@ import type { Locale } from './i18n';
 
 const en = {
   section:'PLAY', back:'Player portal', title:'Your next match starts here.',
-  intro:'Pick a class. Learn its rhythm. Take the arena in a practice match with bots, right in your desktop browser.',
+  intro:'Pick a class. Learn its rhythm. Take the arena in a practice match with bots, right in your browser.',
   badge:'BROWSER PRACTICE', local:'Local match · bots · no rating',
   start:'Start practice', retry:'Try again', restart:'New practice', exit:'Leave practice', fullscreen:'Fullscreen',
   checking:'Preparing your arena…', loading:'Loading the arena. The first visit may take a little longer.',
@@ -26,7 +26,7 @@ const en = {
 type Copy = typeof en;
 const ru:Copy = {
   section:'ИГРАТЬ', back:'Кабинет игрока', title:'Твоя следующая игра начинается здесь.',
-  intro:'Выбери класс, освой его ритм и выйди на арену в тренировочном матче с ботами. В браузере компьютера, с клавиатурой и мышью.',
+  intro:'Выбери класс, освой его ритм и выйди на арену в тренировочном матче с ботами. Играй прямо в браузере.',
   badge:'ТРЕНИРОВКА В БРАУЗЕРЕ', local:'Локальный матч · боты · без рейтинга',
   start:'Начать тренировку', retry:'Повторить', restart:'Новая тренировка', exit:'Выйти из тренировки', fullscreen:'На весь экран',
   checking:'Готовим арену…', loading:'Загружаем арену. При первом запуске потребуется немного больше времени.',
@@ -49,7 +49,7 @@ const ru:Copy = {
 };
 const zh:Copy = {
   section:'开始游戏', back:'玩家中心', title:'下一场对战，从这里开始。',
-  intro:'选择职业，熟悉节奏，在电脑浏览器中使用键盘和鼠标与机器人进行训练对战。',
+  intro:'选择职业，熟悉节奏，在浏览器中与机器人进行训练对战。',
   badge:'浏览器训练', local:'本地对战 · 机器人 · 无排位',
   start:'开始训练', retry:'重试', restart:'新训练', exit:'离开训练', fullscreen:'全屏',
   checking:'正在准备竞技场…', loading:'正在加载竞技场，首次启动可能需要更长时间。',
