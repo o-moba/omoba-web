@@ -122,17 +122,26 @@ Each market has a legal table, `MARKET_LEGAL` in `src/lib/market-profile.mjs`, r
 | `offerVersion` (portal only) | `1` (published 2026-11-05; the agreement and policy stay `0-draft`) | the offer shown at `/offer` and the `offer_version` a payment records |
 | `delete` (portal only) | `https://omoba.ru/delete` | `/delete` (account deletion, O-15; the URL for Play's Data safety form), footer |
 | `source` | `https://github.com/o-moba/omoba-bevy/tree/v{version}-ru` | footer (the repository), each download card (the release's tag) |
-| `supportEmail` | `prostosobolev@gmail.com` (LR-21) | footer «Поддержка», `/delete`, `/contacts` |
+| `supportEmail` | `wotori@list.ru` (LR-21) | footer «Поддержка», `/delete`, `/contacts` |
 | `communityVk`, `communityTelegram` | empty until the owner provides them (LR-21) | footer; hidden while empty |
-| `ageRating` | `12+` (placeholder, LR-07) | the guest home and the portal footer (LR-22) |
+| `ageRating` | `12+` (LR-07) | the guest home and the portal footer (LR-22) |
 
-`global` and `cn` have no table (every field null): no legal pages (`/privacy`, `/terms`, `/offer` and `/delete` answer 404), no notice, no legal links, footers as before.
+With `OMOBA_GLOBAL_LEGAL_VERSION` configured, the international portal has
+`/privacy`, `/terms`, `/delete`, the 12+ label and the international support
+address. The default global and CN configurations leave these pages disabled.
+Registration requires a matching pair of published documents and the same
+edition on the Account API.
 
 `offer` and `delete` are portal-only for now: the game's table gains `offer` with LR-67/LR-68 and `delete` with the in-app deletion request (LR-69).
 
-**Pages.** `/privacy`, `/terms` and `/offer` render `legal/<market>/<version>/<name>.md` ([legal/README.md](../legal/README.md): format, and how to publish the counsel-approved texts). They are public and make no Account API call. A file whose front-matter `version` differs from the table refuses to render, so the page always shows the version the game asks players to accept. A `draft` shows the «Проект — требует проверки юристом» banner and «не вступила в силу»; a `final` document shows its effective date and review line. The documents are Russian; other page languages get a one-line note. `next.config.ts` traces `legal/**` into the standalone output.
+**Pages.** `/privacy`, `/terms` and `/offer` render `legal/<market>/<version>/<name>.md` ([legal/README.md](../legal/README.md): format, and how to publish the counsel-approved texts). They are public and make no Account API call. A file whose front-matter `version` differs from the table refuses to render, so the page always shows the version the game asks players to accept. A `draft` shows the «Проект — требует проверки юристом» banner and «не вступила в силу»; a `final` document shows its effective date and review line. Russian documents use Russian and international documents use English. Other page languages get a one-line note. `next.config.ts` traces `legal/**` into the standalone output.
 
-**Account deletion** (`/delete`, `src/components/deletion.tsx`, strings in `src/lib/deletion-translations.ts`; launch plan section 7, O-15): a public page without sign-in and without an Account API call, laid out like the documents and translated (en, ru, zh). Until deletion ships in the game and the portal (LR-42, LR-69) it describes the operator's manual procedure of the privacy policy's requests section: write to the support e-mail with the subject «Персональные данные», giving the nickname with its tag; the operator checks that the request comes from the owner; once confirmed, the account's device keys are refused at once, and erasure (sessions and linked sign-ins revoked, friends, settings, recovery codes, class builds and feedback deleted, the nickname replaced with «Удалённый игрок») completes within 30 days; match results stay anonymised. The address is the legal table's `supportEmail` (`deletionPage`); while the owner has not provided it (LR-21) the page shows a highlighted placeholder. The page names no payment method, so store builds can link it as it is (LR-68).
+**Account deletion** (`/delete`, `src/components/deletion.tsx`). The page is
+public, works without an Account API request and uses the privacy contact in
+the regional profile. Russian instructions follow section 9 of the RU policy.
+The international test explains how to email support and verify ownership.
+Opening the page or sending an email does not execute an account deletion.
+Link the instructions to the `#requests` section of the regional policy.
 
 **Links** (`src/lib/legal.mjs`, `src/components/legal.tsx`):
 

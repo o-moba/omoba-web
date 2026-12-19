@@ -15,6 +15,8 @@ function profile(){return {profile_id:current.profile_id,nickname:current.profil
 const account=()=>({profile:profile(),settings:{public_profile_enabled:true,public_stats_enabled:true,discoverable:false,leaderboard_listed:true,locale:'ru',timezone:'UTC',version:'1'},rules:{newcomer_matches:20},session:{session_id:'fixture'},social:[]});
 const unexpected=[];
 const fixture=createServer((req,res)=>{
+  res.setHeader('X-Omoba-Account-Region', 'ru');
+
  const path=new URL(req.url,'http://127.0.0.1').pathname;
  let value;
  if(path==='/v1/me')value=account();

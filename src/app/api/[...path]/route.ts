@@ -1,7 +1,8 @@
+import { acceptedEdition } from '@/lib/registration-terms.mjs';
 import { NextRequest, NextResponse } from 'next/server';
 import { cookies } from 'next/headers';
 import { randomBytes } from 'node:crypto';
-import { accountUpstreamHeaders, allowedPath, cookieNames, cookieOptions, expireCookie, mutationAllowed, portalConfig, socialTicketBody } from '@/lib/security.mjs';
+import { accountUpstreamHeaders, allowedPath, cookieNames, cookieOptions, expireCookie, matchesAccountRegion, mutationAllowed, portalConfig, socialTicketBody } from '@/lib/security.mjs';
 import { marketFeatures, marketName, paymentProviders } from '@/lib/market-profile.mjs';
 import { CHECKOUT_COOKIE_SECONDS, CHECKOUT_PATH, PAYMENTS_PATH, attemptFinished, attemptId, checkoutAttempt, checkoutCookie, checkoutFingerprint, checkoutFinished, checkoutRequest, confirmationUrl, parseCheckoutCookie } from '@/lib/checkout-attempt.mjs';
 import { contourHostProblem, contourName, requestHostname } from '@/lib/contour.mjs';
@@ -20,7 +21,10 @@ async function handle(request: NextRequest, context: { params: Promise<{path:str
   const path = (await context.params).path.join('/');
   // Routes of a feature or payment provider this market does not serve (Ekza library,
   // Supporter, Solana or YooKassa, VK ID) are 404.
-  const allowed = allowedPath(path, request.method, features, providers);
+  const ticket = request.cookies.get(cookieNames(config.secure).social)?.value;
+  const regionalTicket = marketName() === 'global' && /^[a-f0-9]{64}$/.test(ticket || '')
+    && request.method === 'POST' && /^auth\/social\/(?:attach|ticket|enrollment)$/.test(path);
+  const allowed = allowedPath(path, request.method, features, providers) || regionalTicket;
   if (!config.accountEnabled) return fail(
     (path === 'csrf' && request.method === 'GET') || allowed ? 'account_service_disabled' : 'not_found',
     (path === 'csrf' && request.method === 'GET') || allowed ? 503 : 404,
@@ -40,15 +44,16 @@ async function handle(request: NextRequest, context: { params: Promise<{path:str
     request.headers.get('x-csrf-token'), jar.get(names.csrf)?.value)) return fail('csrf_rejected',403);
   if (request.nextUrl.search.length > 2048) return fail('invalid_query',400);
   let body: Record<string,unknown> | undefined;
+  const limit = path === "me/face-submissions" ? 16384 : MAX_BODY;
   let rawStrictBody: string | undefined;
   if (request.method === 'POST' || request.method === 'PATCH') {
     if (!request.headers.get('content-type')?.startsWith('application/json')) return fail('json_required',400);
-    if (Number(request.headers.get('content-length') || 0) > MAX_BODY) return fail('body_too_large',413);
+    if (Number(request.headers.get('content-length') || 0) > limit) return fail('body_too_large',413);
     // Read a bounded stream even for chunked requests without Content-Length.
     const reader = request.body?.getReader(); let size=0; const chunks:Uint8Array[]=[];
     if (reader) {
       for (;;) { const {done,value}=await reader.read(); if(done) break; size+=value.length;
-        if(size>MAX_BODY) { await reader.cancel(); return fail('body_too_large',413); } chunks.push(value); }
+        if(size>limit) { await reader.cancel(); return fail('body_too_large',413); } chunks.push(value); }
     }
     let raw: string;
     try { raw=new TextDecoder('utf-8',{fatal:true,ignoreBOM:true}).decode(Buffer.concat(chunks)) || '{}'; body=JSON.parse(raw); }
@@ -56,11 +61,11 @@ async function handle(request: NextRequest, context: { params: Promise<{path:str
     if (!body || Array.isArray(body) || typeof body !== 'object') return fail('invalid_json',400);
     // Preserve duplicate fields and numeric spellings for the authoritative
     // Rust parser; normalizing here would silently accept an invalid document.
-    if (path === 'me/supporter/recognition' || path === CHECKOUT_PATH || /^me\/class-builds(?:\/[0-9a-f]{64})?$/.test(path)) rawStrictBody=raw;
+    if (path === 'me/face-submissions' || path === 'me/supporter/recognition' || path === CHECKOUT_PATH || /^me\/class-builds(?:\/[0-9a-f]{64})?$/.test(path)) rawStrictBody=raw;
   }
   const token = jar.get(names.session)?.value;
   // Ingress key (non-loopback API only) and the player's X-Real-IP from the portal's own ingress.
-  const headers = accountUpstreamHeaders(request.headers.get('x-real-ip'));
+  const headers = accountUpstreamHeaders(request.headers);
   if (!headers) return fail('trusted_ingress_required',503);
   headers['Content-Type']='application/json';
   if (token) headers.Authorization='Bearer '+token;
@@ -88,9 +93,11 @@ async function handle(request: NextRequest, context: { params: Promise<{path:str
       ? {pair_id:pieces[0],poll_secret:pieces[1]} : undefined;
     if (path === 'auth/pairings') {
       if (pairing) {
-        try { await fetch(config.api+'/v1/auth/pairings/cancel', {method:'POST',headers,
-          body:JSON.stringify(pairing),cache:'no-store',redirect:'error',signal:AbortSignal.timeout(5000)}); }
-        catch { return fail('account_service_unavailable',503); }
+        try {
+          const cancellation = await fetch(config.api+'/v1/auth/pairings/cancel', {method:'POST',headers,
+            body:JSON.stringify(pairing),cache:'no-store',redirect:'error',signal:AbortSignal.timeout(5000)});
+          if (!matchesAccountRegion(cancellation.headers)) return fail('account_region_mismatch',502);
+        } catch { return fail('account_service_unavailable',503); }
       }
       body={};
     } else {
@@ -104,11 +111,17 @@ async function handle(request: NextRequest, context: { params: Promise<{path:str
     if ('code' in social) return fail(social.code, social.status);
     body=social.body;
   }
+  if (path === 'auth/social/attach') {
+    const version = acceptedEdition(request, config.secure);
+    if (!version) return fail('terms_required', 428);
+    headers['X-Omoba-Terms'] = version;
+  }
   try {
     const upstream=await fetch(config.api+'/v1/'+target+request.nextUrl.search, {
       method:request.method, headers, body:rawStrictBody ?? (body ? JSON.stringify(body):undefined),
       cache:'no-store',redirect:'error',signal:AbortSignal.timeout(12000),
     });
+    if (!matchesAccountRegion(upstream.headers)) return fail('account_region_mismatch',502);
     const content=await upstream.text();
     if(content.length>2*1024*1024) return fail('invalid_service_response',502);
     let result:Record<string,unknown>;

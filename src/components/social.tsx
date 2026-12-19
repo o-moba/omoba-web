@@ -3,7 +3,7 @@ import { useLocale } from '@/components/locale-provider';
 import { useMarket } from '@/components/market-profile';
 import VkOneTap from '@/components/vk-one-tap';
 
-export type SocialTicket = { display_name: string; expires_at: string };
+export type SocialTicket = { provider?: string; display_name: string; expires_at: string };
 export type VkMethod = 'vkid' | 'ok_ru' | 'mail_ru';
 
 /** `{name}` placeholders in an already translated template. */
@@ -20,7 +20,7 @@ const METHODS: { method: VkMethod; mark: string }[] = [
 
 export function useMethodLabel() {
   const { t } = useLocale();
-  return (method: string) => method === 'vkid' ? t('Sign in with VK ID') : method === 'ok_ru' ? t('Odnoklassniki') : method === 'mail_ru' ? 'Mail.ru' : method;
+  return (method: string) => method === 'vkid' ? t('Sign in with VK ID') : method === 'ok_ru' ? t('Odnoklassniki') : method === 'mail_ru' ? 'Mail.ru' : method === 'google' ? 'Google' : method === 'email' ? t('Email address') : method;
 }
 
 /**
@@ -75,12 +75,13 @@ export function useSigninFailure() {
  */
 export function RegistrationView({ ticket, onSignOut, busy, children }: { ticket: SocialTicket; onSignOut: () => void; busy: boolean; children?: React.ReactNode }) {
   const { t, locale } = useLocale();
+  const vk = !ticket.provider || ticket.provider === 'vk';
   return <>
     <section className="card login-card registration-card" data-registration>
-      <span className="eyebrow">{t('VK ID · NEW PLAYER')}</span>
+      <span className="eyebrow">{t(vk ? 'VK ID · NEW PLAYER' : 'OMOBA ACCOUNT')}</span>
       <h1>{t('Almost there')}</h1>
-      <p className="registration-confirmed"><strong>{fill(t('VK account “{name}” confirmed.'), { name: ticket.display_name })}</strong></p>
-      <p>{t('Install OMOBA, open Profile → “Sign in with VK ID” — your game profile will be linked to this VK account.')}</p>
+      <p className="registration-confirmed"><strong>{fill(t(vk ? 'VK account “{name}” confirmed.' : '{name} sign-in confirmed.'), { name: ticket.display_name })}</strong></p>
+      <p>{t(vk ? 'Install OMOBA, open Profile → “Sign in with VK ID” — your game profile will be linked to this VK account.' : 'Open OMOBA and confirm the sign-in to link your game profile.')}</p>
       <p className="muted">{t('The confirmation is valid until')} {new Date(ticket.expires_at).toLocaleTimeString(locale)}</p>
       <button disabled={busy} onClick={onSignOut}>{t('Use another account')}</button>
     </section>

@@ -34,6 +34,14 @@ export const deletionTranslations: Record<string, { ru: string; zh: string }> = 
     ru: 'Оператор проверяет, что запрос отправил владелец аккаунта: например, просит подтвердить вход через игру или кабинет игрока.',
     zh: '我们会核实申请来自账号所有者，例如请你在游戏或本网站中确认一次登录。',
   },
+  'Never send a password, sign-in code, recovery code or device key by email.': {
+    ru: 'Никогда не отправляйте по почте пароль, код входа, код восстановления или ключ устройства.',
+    zh: '请勿通过电子邮件发送密码、登录验证码、恢复码或设备密钥。',
+  },
+  'Support will review your request and contact you about the next steps. Sending the email does not immediately delete your account.': {
+    ru: 'Поддержка рассмотрит запрос и свяжется с вами. Отправка письма не удаляет аккаунт автоматически.',
+    zh: '客服将审核您的请求并联系您说明后续步骤。发送邮件不会立即删除账号。',
+  },
   'What happens next': { ru: 'Что происходит дальше', zh: '接下来会发生什么' },
   'As soon as the request is confirmed, the account’s device keys are refused: the game can no longer sign in to the account.': {
     ru: 'Как только запрос подтверждён, ключи устройств аккаунта больше не принимаются: игра не сможет войти в этот аккаунт.',

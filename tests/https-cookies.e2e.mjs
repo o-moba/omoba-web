@@ -75,6 +75,8 @@ const registry = createServer(async (req, res) => {
 });
 // Just enough of the Account API for the BFF's own cookie writes.
 const account = createServer(async (req, res) => {
+  res.setHeader('X-Omoba-Account-Region', 'global');
+
   const url = new URL(req.url, "http://127.0.0.1");
   await drain(req);
   state.accountCalls.push(req.method + " " + url.pathname);
@@ -210,12 +212,12 @@ try {
   const logout = await call("/api/auth/logout", { method: "POST", csrf: accountCsrf, json: {} });
   assert.equal(logout.status, 200);
   // Sign-out also drops a pending VK ID attempt and an unlinked VK ID ticket (docs/markets.md).
-  assert.deepEqual(logout.expired.sort(), ["__Host-omoba-csrf", "__Host-omoba-pair", "__Host-omoba-session", "__Host-omoba-social", "__Host-omoba-vk"]);
+  assert.deepEqual(logout.expired.sort(), ["__Host-omoba-checkout", "__Host-omoba-csrf", "__Host-omoba-pair", "__Host-omoba-session", "__Host-omoba-social", "__Host-omoba-vk"]);
   assert.equal(jar.has("__Host-omoba-session"), false);
   check("Account BFF: pairing and logout deletions keep Secure; Path=/ on HTTPS");
 
   // Real Chrome: the portal origin is HTTPS, so the browser applies the __Host- rules.
-  browser = await chromium.launch({ channel: "chrome", headless: true });
+  browser = await chromium.launch({ ...(process.env.OMOBA_E2E_CHROMIUM ? { executablePath: process.env.OMOBA_E2E_CHROMIUM } : { channel: "chrome" }), headless: true });
   const context = await browser.newContext({ locale: "en-US" });
   await context.route(PORTAL + "/**", async (route) => {
     const request = route.request();

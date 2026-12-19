@@ -11,6 +11,8 @@ await mkdir(out, { recursive: true });
 const key = 'd'.repeat(64), calls = [], browserRequests = [];
 let redirect = false, redirected = 0;
 const upstream = createServer(async (req, res) => {
+  res.setHeader('X-Omoba-Account-Region', 'global');
+
   for await (const _ of req) {}
   if (req.url === '/redirected') { redirected++; res.writeHead(200); res.end('{}'); return; }
   calls.push({ path: req.url, correctKey: req.headers['x-omoba-portal-key'] === key });
@@ -37,7 +39,8 @@ try {
   let ready = false;
   for(let i=0;i<100;i++) { if(server.exitCode!==null) throw new Error(log);try { if((await fetch(origin+'/supporters')).ok) {ready=true;break;} } catch {} await new Promise(r=>setTimeout(r,100)); }
   assert.ok(ready, log);
-  browser = await chromium.launch({ channel: 'chrome', headless: true });
+  const executablePath = process.env.OMOBA_E2E_CHROMIUM;
+  browser = await chromium.launch({ ...(executablePath ? { executablePath } : { channel: 'chrome' }), headless: true });
   const context = await browser.newContext({ locale: 'en-US', viewport: { width:1280,height:720 } });
   const page = await context.newPage();
   page.on('request', req => browserRequests.push({ hasKey: req.headers()['x-omoba-portal-key'] !== undefined, leaks: (req.postData() || '').includes(key) }));

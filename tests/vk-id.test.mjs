@@ -19,11 +19,11 @@ function start(overrides = {}) {
   return vkStart({ clientId: '54321', origin: ORIGIN, names: NAMES, features: RU, method: 'vkid', returnTo: null, random: counter(), ...overrides });
 }
 /** A stubbed Account API that records what the portal sent. */
-function api(status, body, { raw } = {}) {
+function api(status, body, { raw, region = 'ru' } = {}) {
   const calls = [];
   const fetch = async (url, init) => {
     calls.push({ url, init, body: init.body === undefined ? undefined : JSON.parse(init.body) });
-    return new Response(raw ?? JSON.stringify(body), { status, headers: { 'Content-Type': 'application/json' } });
+    return new Response(raw ?? JSON.stringify(body), { status, headers: { 'Content-Type': 'application/json', ...(region ? { 'X-Omoba-Account-Region': region } : {}) } });
   };
   return { fetch, calls };
 }
@@ -34,6 +34,18 @@ function attempt(returnTo = '/connect?code=ABCD2345', method = 'ok_ru') {
 function callback(a, query, fetch, extra = {}) {
   return vkCallback({ api: API, origin: ORIGIN, names: NAMES, features: RU, query: new URLSearchParams(query), cookie: a?.cookie, headers: { 'X-Omoba-Portal-Key': 'k'.repeat(64) }, fetch, now: Date.parse('2026-10-23T10:00:00Z'), ...extra });
 }
+test('VK callback never accepts a web session from an unidentified or foreign Account API', async () => {
+  const started = attempt();
+  const query = { state: started.state, code: 'code', device_id: 'device' };
+  for (const region of ['global', null]) {
+    const upstream = api(200, { state: 'signed_in', session_token: TOKEN }, { region });
+    const result = await callback(started, query, upstream.fetch);
+    assert.deepEqual(result.cookies.set, []);
+    assert.deepEqual(result.cookies.clear, [NAMES.vk]);
+    assert.match(result.location, /signin=unavailable/);
+  }
+});
+
 function setCookieLines(changes, secure = true) {
   const headers = new Headers();
   applyCookies(new nextCookies.ResponseCookies(headers), changes, secure);

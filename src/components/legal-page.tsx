@@ -8,7 +8,7 @@ import { ContactsView, LegalDocumentView } from '@/components/legal';
 import { deletionText } from '@/lib/deletion-translations';
 import { LEGAL_DIR, deletionPage, legalDocumentFile, legalDocumentVersion, parseLegalDocument, type LegalDocumentName } from '@/lib/legal.mjs';
 import { getLocale } from '@/lib/locale-server';
-import { assertMarket, marketLegal } from '@/lib/market-profile.mjs';
+import { assertMarket, marketLegal, marketLocale } from '@/lib/market-profile.mjs';
 import { contourSiteUrl } from '@/lib/navigation.mjs';
 
 /**
@@ -40,10 +40,12 @@ export async function legalMetadata(name: LegalDocumentName): Promise<Metadata> 
 export async function LegalPage({ name }: { name: LegalDocumentName }) {
   const document = await loadLegalDocument(name);
   if (!document) notFound();
-  return <LegalDocumentView name={name} document={document} siteUrl={contourSiteUrl()} />;
+  const { market } = assertMarket();
+  const language = marketLocale(market) === 'ru' ? 'ru' : 'en';
+  return <LegalDocumentView name={name} document={document} siteUrl={contourSiteUrl()} language={language} />;
 }
 
-/** The market's deletion page (`deletionPage`), or null where it has none (global, cn). */
+/** The market's deletion page (`deletionPage`), or null where it has none. */
 function loadDeletionPage() {
   const { market } = assertMarket();
   return deletionPage(marketLegal(market));
@@ -62,7 +64,7 @@ export function DeletionPage() {
 
 /**
  * `/contacts`: the offer's requisites section (`## … {#seller}` up to the next `##`)
- * and the support address; 404 where the market has no offer (global, cn).
+ * and the personal data contact; 404 where the market has no offer (global, cn).
  */
 export async function ContactsPage() {
   const document = await loadLegalDocument('offer');
@@ -72,5 +74,5 @@ export async function ContactsPage() {
   const next = document.blocks.findIndex((block, index) => index > start && block.type === 'h2');
   const blocks = document.blocks.slice(start + 1, next < 0 ? undefined : next);
   const { market } = assertMarket();
-  return <ContactsView blocks={blocks} email={marketLegal(market).supportEmail} siteUrl={contourSiteUrl()} />;
+  return <ContactsView blocks={blocks} email={marketLegal(market).privacyEmail} siteUrl={contourSiteUrl()} />;
 }

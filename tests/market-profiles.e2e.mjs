@@ -8,9 +8,20 @@
 // .agent/market-profiles/.
 import assert from "node:assert/strict";
 import { spawn } from "node:child_process";
-import { mkdir, readFile } from "node:fs/promises";
+import { randomBytes } from "node:crypto";
+import { mkdir, readFile, rm, writeFile } from "node:fs/promises";
 import { createServer } from "node:http";
 import { chromium } from "@playwright/test";
+
+const executablePath = process.env.OMOBA_E2E_CHROMIUM;
+const browserOptions = { ...(executablePath ? { executablePath } : { channel: "chrome" }), headless: true };
+
+// The provider-frame rehearsal belongs to test:vk-sign-in.
+async function disableProviderFrame(context) {
+  await context.route('**/api/auth/vk/one-tap/prepare', route => route.fulfill({
+    status: 503, contentType: 'application/json', body: '{"code":"unavailable"}',
+  }));
+}
 
 const required = JSON.parse(await readFile(new URL("../.next/required-server-files.json", import.meta.url), "utf8"));
 const built = required.config?.env?.OMOBA_BUILT_MARKET;
@@ -20,8 +31,12 @@ const market = built === RU_LINE ? "ru" : "global";
 
 const SESSION = "e".repeat(64), TICKET = "f".repeat(64), CODE = "ABCD2345", KEY = "0123456789abcdef".repeat(4);
 const calls = [];
+const discoveries = [];
+let responseRegion = market;
+let apiEdition = null;
+const RU_IP = "198.51.100.10", INTERNATIONAL_IP = "203.0.113.8";
 const account = {
-  profile: { profile_id: "a".repeat(64), nickname: "Иван#1234", rating: 1000, rated_matches: 0, wins: 0, losses: 0, progression_xp: "0", level: "1" },
+  profile: { profile_id: "a".repeat(64), nickname: "Иван#1234", rating: 1000, matches_played: 0, rated_matches: 0, wins: 0, losses: 0, progression_xp: "0", level: "1" },
   settings: { public_profile_enabled: false, public_stats_enabled: false, discoverable: false, locale: "ru", timezone: "Europe/Moscow", version: "1" },
   rules: { newcomer_matches: 10 }, session: { session_id: "s".repeat(64) },
   social: [{ provider: "vk", method: "vkid", linked_at: "2026-10-23T09:00:00Z" }],
@@ -34,8 +49,16 @@ const api = createServer(async (req, res) => {
   const path = new URL(req.url, "http://127.0.0.1").pathname;
   const body = raw ? JSON.parse(raw) : null;
   calls.push({ method: req.method, path, body, auth: req.headers.authorization ?? null });
-  const send = (status, value) => { res.writeHead(status, { "Content-Type": "application/json" }); res.end(JSON.stringify(value)); };
+  const send = (status, value) => { res.writeHead(status, { "Content-Type": "application/json", ...(responseRegion ? { "X-Omoba-Account-Region": responseRegion } : {}) }); res.end(JSON.stringify(value)); };
   const authed = req.headers.authorization === "Bearer " + SESSION;
+  const ip = req.headers['x-real-ip'];
+  if (req.method === "GET" && path === "/v1/auth/methods" && market === "global") {
+    return send(200, { account_region: market, registration_version: apiEdition, methods: ip === INTERNATIONAL_IP ? ['google', 'email'] : [] });
+  }
+  if (req.method === "GET" && path === "/v1/auth/region" && market === "global") {
+    discoveries.push({ ip, cookie: req.headers.cookie, authorization: req.headers.authorization });
+    return send(200, { region: ip === RU_IP ? 'ru' : null });
+  }
   if (req.method === "POST" && path === "/v1/auth/social/vk") {
     if (body.code === "linked") return send(200, { state: "signed_in", session_token: SESSION, profile: { profile_id: account.profile.profile_id, nickname: account.profile.nickname } });
     if (body.code === "new") return send(200, { state: "unlinked", social_ticket: TICKET, display_name: "Иван П.", expires_at: later() });
@@ -47,8 +70,13 @@ const api = createServer(async (req, res) => {
     return body?.social_ticket === TICKET && body.code === CODE
       ? send(200, { enrollment_id: "b".repeat(64), public_key: KEY, label: "Desktop", expires_at: later() }) : send(404, { code: "not_found" });
   if (req.method === "POST" && path === "/v1/auth/social/attach")
-    return body?.social_ticket === TICKET && body.code === CODE ? send(200, { status: "social_pending", label: "Desktop", expires_at: later() }) : send(404, { code: "not_found" });
-  if (req.method === "GET" && path === "/v1/me") return authed ? send(200, account) : send(401, { code: "unauthorized" });
+    return market === 'ru' && body?.social_ticket === TICKET && body.code === CODE
+      ? send(200, { status: "social_pending", label: "Desktop", expires_at: later() }) : send(404, { code: "not_found" });
+  if (req.method === "POST" && path === "/v1/auth/pairings/complete") return send(200, { session_token: SESSION });
+  if (req.method === "GET" && path === "/v1/me") {
+    const current = market === "global" && ip === RU_IP ? { ...account, social: [{ ...account.social[0], provider: 'email', method: 'email' }] } : account;
+    return authed ? send(200, current) : send(401, { code: "unauthorized" });
+  }
   if (req.method === "POST" && path === "/v1/me/devices/lookup")
     return !authed ? send(401, { code: "unauthorized" }) : body?.code === CODE
       ? send(200, { enrollment_id: "b".repeat(64), public_key: KEY, label: "Desktop", expires_at: later(), nickname: account.profile.nickname, profile_id: account.profile.profile_id })
@@ -94,7 +122,8 @@ async function run(name, env, body) {
   }
 }
 
-const cookieHeader = (cookies) => Object.entries(cookies).map(([k, v]) => k + "=" + v).join("; ");
+let acceptedTerms = {};
+const cookieHeader = (cookies) => Object.entries({ ...acceptedTerms, ...cookies }).map(([k, v]) => k + "=" + v).join("; ");
 async function get(origin, path, cookies = {}) {
   return fetch(origin + path, { redirect: "manual", headers: { Cookie: cookieHeader(cookies), "Accept-Language": "ru-RU" } });
 }
@@ -125,6 +154,31 @@ async function refused(response, log, pattern) {
   assert.match(log(), pattern);
 }
 
+await run("the portal rejects account data and session tokens without its own region marker",
+  market === "ru" ? { OMOBA_MARKET: "ru", OMOBA_VKID_CLIENT_ID: "12345" } : {}, async ({ origin }) => {
+    const auth = { "omoba-session": SESSION };
+    const accepted = await get(origin, "/api/me", auth);
+    assert.equal(accepted.status, 200);
+    assert.equal((await accepted.json()).profile.nickname, account.profile.nickname);
+    assert.ok((await (await get(origin, "/me", auth)).text()).includes(account.profile.nickname));
+    try {
+      for (const region of [market === "ru" ? "global" : "ru", null]) {
+        responseRegion = region;
+        const mismatch = await get(origin, "/api/me", auth);
+        assert.equal(mismatch.status, 502);
+        assert.deepEqual(await mismatch.json(), { code: "account_region_mismatch" });
+        assert.ok(!(await (await get(origin, "/me", auth)).text()).includes(account.profile.nickname));
+        const social = await post(origin, "/api/auth/social/ticket", {}, { "omoba-social": TICKET });
+        assert.equal(social.status, 502);
+        const pairing = await post(origin, "/api/auth/pairings/complete", {}, { "omoba-pair": SESSION + "." + TICKET });
+        assert.equal(pairing.status, 502);
+        assert.ok(!setCookies(pairing)["omoba-session"]);
+      }
+    } finally {
+      responseRegion = market;
+    }
+  });
+
 if (market === "ru") {
   const RU = { OMOBA_MARKET: "ru", OMOBA_VKID_CLIENT_ID: "12345" };
   await run("a ru build hides every Ekza surface and Solana or Apple checkout, and serves the Hero pages", RU, async ({ origin }) => {
@@ -144,15 +198,21 @@ if (market === "ru") {
     for (const link of ['href="/market"', 'href="/creators"', 'href="/sponsor"', "studio.ekza.io", "hub.ekza.io", "Ekza"])
       assert.ok(!workshop.includes(link), "workshop contains " + link);
     const login = await (await get(origin, "/login")).text();
-    assert.equal([...login.matchAll(/data-vk-method="(\w+)"/g)].map((m) => m[1]).join(","), "vkid,ok_ru,mail_ru");
-    assert.match(login, /Войти через VK ID/);
+    assert.match(login, /data-registration-terms/);
+    assert.doesNotMatch(login, /data-vk-method/);
     assert.match(login, /data-pairing/);
     assert.match(login, /<html lang="ru"/);
+
     for (const link of ['href="/market"', 'href="/creators"']) assert.ok(!login.includes(link), "nav contains " + link);
     for (const link of ['href="/supporter"', 'href="/supporters"', 'href="/offer"']) assert.ok(login.includes(link), "nav or footer lacks " + link);
   });
 
   await run("VK ID start, callback, ticket and /connect through the BFF", RU, async ({ origin }) => {
+    assert.equal((await get(origin, "/api/auth/vk/start?method=vkid")).status, 428);
+    assert.equal((await post(origin, "/api/auth/terms", { edition: "ru.0", accepted: true })).status, 428);
+    const agreement = await post(origin, "/api/auth/terms", { edition: "ru.1", accepted: true });
+    assert.equal(agreement.status, 200);
+    acceptedTerms = { "omoba-terms": setCookies(agreement)["omoba-terms"].value };
     const start = await get(origin, "/api/auth/vk/start?method=ok_ru&returnTo=" + encodeURIComponent("/connect?code=" + CODE));
     assert.equal(start.status, 302);
     const authorize = new URL(start.headers.get("location"));
@@ -225,6 +285,7 @@ if (market === "ru") {
     assert.match(await (await get(origin, "/login?signin=provider_unavailable")).text(), /VK ID сейчас не отвечает/);
 
     // Sign-out also clears the ticket.
+    acceptedTerms = {};
     const out = await post(origin, "/api/auth/logout", {}, { "omoba-social": TICKET });
     assert.ok(setCookies(out)["omoba-social"].attributes.includes("Max-Age=0"));
   });
@@ -232,16 +293,16 @@ if (market === "ru") {
   await run("browser: ru login and /connect device confirmation", RU, async ({ origin }) => {
     const dir = ".agent/market-profiles";
     await mkdir(dir, { recursive: true });
-    const browser = await chromium.launch({ channel: "chrome", headless: true });
+    const browser = await chromium.launch(browserOptions);
     try {
       const context = await browser.newContext({ locale: "ru-RU", viewport: { width: 1440, height: 1000 } });
-      // This market fixture exercises the ordinary sign-in fallback. The real
-      // SDK/provider-frame rehearsal belongs to test:vk-sign-in.
-      await context.route('**/api/auth/vk/one-tap/prepare', route => route.fulfill({ status: 503, contentType: 'application/json', body: '{"code":"unavailable"}' }));
+      await disableProviderFrame(context);
       const page = await context.newPage();
       const errors = [];
       page.on("pageerror", (error) => errors.push(error.message));
       await page.goto(origin + "/login");
+      await page.locator("[data-registration-terms] input").check();
+      await page.locator("[data-registration-terms] button").click();
       await page.locator("[data-vk-method]").first().waitFor();
       assert.equal(await page.locator("[data-vk-method]").count(), 3);
       assert.equal(await page.locator('nav a[href="/market"], nav a[href="/creators"]').count(), 0);
@@ -286,7 +347,7 @@ if (market === "ru") {
     const login = await (await get(origin, "/login")).text();
     const notice = /<p class="legal-notice"[\s\S]*?<\/p>/.exec(login)?.[0] ?? "";
     assert.match(notice, /data-legal-version="1"/);
-    assert.match(notice, /Входя, вы принимаете/);
+    assert.match(notice, /Ознакомьтесь с документами/);
     assert.deepEqual([...notice.matchAll(/href="([^"]+)"/g)].map((m) => m[1]), ["/terms", "/privacy"]);
     const footer = /<nav class="legal-links"[\s\S]*?<\/nav>/.exec(login)?.[0] ?? "";
     // RU sells Hero tiers (LR-67): the offer is linked; support and community wait for the owner (LR-21).
@@ -297,9 +358,10 @@ if (market === "ru") {
   });
 
   await run("browser: ru footer and notice links open the documents", RU, async ({ origin }) => {
-    const browser = await chromium.launch({ channel: "chrome", headless: true });
+    const browser = await chromium.launch(browserOptions);
     try {
       const context = await browser.newContext({ locale: "ru-RU", viewport: { width: 1440, height: 1000 } });
+      await disableProviderFrame(context);
       const page = await context.newPage();
       const errors = [];
       page.on("pageerror", (error) => errors.push(error.message));
@@ -311,7 +373,8 @@ if (market === "ru") {
       await page.locator("footer [data-legal-link=contacts]").click();
       await page.waitForURL("**/contacts");
       assert.equal(await page.locator("h1").innerText(), "Контакты и реквизиты");
-      assert.match(await page.locator("[data-contacts]").innerText(), /ИНН: 501502113878[\s\S]*ОГРНИП: 326508100266477[\s\S]*prostosobolev@gmail\.com/);
+      assert.equal(await page.locator("[data-contacts-email] a").getAttribute("href"), "mailto:wotori@list.ru");
+      assert.match(await page.locator("[data-contacts]").innerText(), /ИНН: 501502113878[\s\S]*ОГРНИП: 326508100266477[\s\S]*wotori@list\.ru/);
       await page.locator("footer [data-legal-link=terms]").click();
       await page.waitForURL("**/terms");
       assert.equal(await page.locator("h1").innerText(), "Пользовательское соглашение");
@@ -329,7 +392,9 @@ if (market === "ru") {
       await page.locator("[data-release-source]").waitFor();
       assert.equal(await page.locator("[data-release-source]").getAttribute("href"), "https://github.com/o-moba/omoba-bevy/tree/v0.45.0-ru");
       // Phones hide the portal footer; with legal links it stays visible.
-      const phone = await (await browser.newContext({ locale: "ru-RU", viewport: { width: 360, height: 800 } })).newPage();
+      const phoneContext = await browser.newContext({ locale: "ru-RU", viewport: { width: 360, height: 800 } });
+      await disableProviderFrame(phoneContext);
+      const phone = await phoneContext.newPage();
       phone.on("pageerror", (error) => errors.push(error.message));
       await phone.goto(origin + "/login");
       assert.ok(await phone.locator("footer [data-legal-links]").isVisible(), "legal links hidden on a phone");
@@ -360,8 +425,10 @@ if (market === "ru") {
       assert.deepEqual(await response.json(), { code: "not_found" });
     }
     const before = calls.length;
-    assert.equal((await post(origin, "/api/auth/social/attach", { code: CODE }, { "omoba-social": TICKET })).status, 404);
+    assert.equal((await post(origin, "/api/auth/social/attach", { code: CODE })).status, 404);
     assert.equal(calls.length, before);
+    assert.equal((await post(origin, "/api/auth/social/attach", { code: CODE }, { "omoba-social": TICKET })).status, 428);
+    assert.equal(calls.length, before, 'a ticket without an accepted edition never reaches the API');
     const login = await (await get(origin, "/login")).text();
     assert.ok(!/data-vk-method/.test(login));
     for (const link of ['href="/market"', 'href="/creators"', 'href="/supporter"', 'href="/supporters"']) assert.ok(login.includes(link), "nav lacks " + link);
@@ -381,6 +448,117 @@ if (market === "ru") {
       const html = await (await get(origin, path)).text();
       for (const marker of ["data-legal-notice", "data-legal-links", "data-legal-link", "data-release-source"]) assert.ok(!html.includes(marker), path + " contains " + marker);
     }
+  });
+  await run('regional sign-in offers Russia without carrying a device code or changing an existing account',
+    { OMOBA_TRUST_LOOPBACK_PROXY: '1', OMOBA_GOOGLE_CLIENT_ID: 'regional-test.apps.googleusercontent.com' }, async ({ origin }) => {
+      const browser = await chromium.launch(browserOptions);
+      try {
+        const ru = await browser.newContext({ locale: 'ru-RU', extraHTTPHeaders: { 'X-Real-IP': RU_IP } });
+        const page = await ru.newPage();
+        await page.goto(origin + '/login?returnTo=' + encodeURIComponent('/connect?code=' + CODE));
+        const recommendation = page.locator('[data-account-region-switch]').filter({ hasText: 'Ваше подключение определено как российское.' });
+        const russianLogin = recommendation.getByRole('link', { name: 'Войти в российский аккаунт' });
+        await russianLogin.waitFor();
+        assert.equal(await russianLogin.getAttribute('href'), 'https://omoba.ru/login');
+        assert.equal(await russianLogin.getAttribute('referrerpolicy'), 'no-referrer');
+        assert.equal(await page.locator('[data-regional-sign-in]').count(), 0);
+        await page.goto(origin + '/connect?code=' + CODE + '&method=email');
+        await page.locator('[data-russian-device-sign-in]').waitFor();
+        assert.equal(await page.locator('[data-account-region-switch]').count(), 0, 'a pending device must stay on its own portal');
+        assert.ok(page.url().startsWith(origin + '/connect?code=' + CODE));
+
+        await ru.addCookies([{ name: 'omoba-session', value: SESSION, url: origin }]);
+        await page.goto(origin + '/me');
+        await page.locator('[data-game-next-step]').getByText(/сайте omoba.io/).waitFor();
+        assert.equal(new URL(page.url()).origin, origin, 'geolocation does not move a signed-in account');
+        assert.ok(discoveries.length >= 2);
+        assert.ok(discoveries.every(request => request.ip === RU_IP && !request.cookie && !request.authorization), 'GeoIP receives no browser credentials');
+
+        const world = await browser.newContext({ locale: 'en-US', extraHTTPHeaders: { 'X-Real-IP': INTERNATIONAL_IP } });
+        const unlocked = await world.newPage();
+        await unlocked.goto(origin + '/login');
+        await unlocked.getByText('Registration is temporarily unavailable.').waitFor();
+        assert.equal(await unlocked.locator('[data-regional-sign-in]').count(), 0, 'missing international terms must block registration');
+        assert.equal(await unlocked.getByText('Your network is in Russia.').count(), 0);
+      } finally {
+        await browser.close();
+      }
+    });
+  // Supply an ephemeral edition to this local server only. Never change
+  // the source legal directory or follow the redirect to Google.
+  const edition = "test-" + randomBytes(8).toString("hex");
+  const directory = ".next/standalone/legal/global/" + edition;
+  await mkdir(".next/standalone/legal/global", { recursive: true });
+  await mkdir(directory);
+  try {
+    for (const name of ["terms", "privacy"]) {
+      await writeFile(directory + "/" + name + ".md", [
+        "---", "title: Local fixture", "version: " + edition, "status: final", "effective: 2020-01-01",
+        "---", "## Test {#requests}", "Local browser test only.", "",
+      ].join("\n"));
+    }
+    await run("game Google link requires agreement and keeps the device code through OAuth start", {
+      OMOBA_TRUST_LOOPBACK_PROXY: "1", OMOBA_GLOBAL_LEGAL_VERSION: edition,
+      OMOBA_GOOGLE_CLIENT_ID: "regional-test.apps.googleusercontent.com",
+    }, async ({ origin }) => {
+      const browser = await chromium.launch(browserOptions);
+      try {
+        const context = await browser.newContext({ locale: "en-US", extraHTTPHeaders: { "X-Real-IP": INTERNATIONAL_IP } });
+        const page = await context.newPage();
+        const before = calls.length;
+        await page.goto(origin + "/delete");
+        await page.locator("[data-deletion-review]").waitFor();
+        assert.equal(await page.locator("[data-deletion-contact]").getAttribute("href"), "mailto:wotorimovako@gmail.com");
+        assert.match(await page.locator("[data-deletion-safety]").innerText(), /recovery code/);
+        assert.equal(await page.locator("[data-deletion-deadline], [data-deletion-key-refused]").count(), 0);
+        assert.ok(!(await page.locator("body").innerText()).includes("wotori@list.ru"));
+        await page.locator("[data-deletion-page] [data-legal-link=privacy]").click();
+        await page.waitForURL("**/privacy#requests");
+        await page.locator("h2#requests").waitFor();
+        assert.equal(calls.length, before, "reading deletion instructions must not contact the Account API");
+        const target = "/connect?code=" + CODE;
+        const start = "/api/auth/google/start?returnTo=" + encodeURIComponent(target);
+        assert.equal((await context.request.get(origin + start, { maxRedirects: 0 })).status(), 428);
+        for (const stale of [null, "old"]) {
+          apiEdition = stale;
+          const offered = await context.request.get(origin + "/api/auth/methods");
+          assert.deepEqual((await offered.json()).methods, [], "no sign-in on an edition mismatch");
+        }
+        apiEdition = edition;
+        await page.goto(origin + target + "&method=google");
+        const form = page.locator("[data-registration-terms]");
+        await form.waitFor();
+        assert.equal(await page.locator("footer [data-legal-link=delete]").getAttribute("href"), "/delete");
+        assert.match(await form.innerText(), /12\+/);
+        assert.match(await form.locator("[data-registration-beta]").innerText(), /voluntary/);
+        assert.equal(await form.locator('a[href^="mailto:"]').getAttribute("href"), "mailto:wotorimovako@gmail.com");
+        assert.match(await form.locator("[data-registration-region-help]").innerText(), /country of residence/);
+        assert.equal(await page.locator("[data-regional-sign-in]").count(), 0);
+        await form.locator("input").check();
+        await form.locator("button").click();
+        const link = page.getByRole("link", { name: "Continue with Google" });
+        assert.equal(await link.getAttribute("href"), start);
+        const redirect = await context.request.get(origin + start, { maxRedirects: 0 });
+        assert.equal(redirect.status(), 302);
+        const google = new URL(redirect.headers().location);
+        assert.equal(google.origin, "https://accounts.google.com");
+        assert.ok(!google.href.includes(CODE), "device code must stay on the portal");
+        const attempt = (await context.cookies()).find(c => c.name === "omoba-sign-in-google");
+        assert.ok(attempt?.httpOnly);
+        assert.equal(JSON.parse(Buffer.from(attempt.value, "base64url")).returnTo, target);
+      } finally {
+        await browser.close();
+      }
+    });
+  } finally {
+    apiEdition = null;
+    await rm(directory, { recursive: true, force: true });
+  }
+  await run("the international portal refuses the Russian password endpoint", {}, async ({ origin }) => {
+    const before = calls.length;
+    const response = await post(origin, "/api/auth/email/password", { action: "sign_in", email: "fixture@example.test", password: "example test password" });
+    assert.equal(response.status, 404);
+    assert.equal(calls.length, before, "the password route contacted the international Account API");
   });
   await run("a global build refuses to serve as ru", { OMOBA_MARKET: "ru" }, async ({ first, log }) => {
     await refused(first, log, /OMOBA market mismatch, refusing to serve \(fail closed\): this build was made for global/);

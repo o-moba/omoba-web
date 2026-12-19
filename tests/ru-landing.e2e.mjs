@@ -45,6 +45,8 @@ const RELEASES = [
 ];
 let releasesUp = true, calls = 0;
 const api = createServer(async (req, res) => {
+  res.setHeader('X-Omoba-Account-Region', 'ru');
+
   calls++;
   for await (const _ of req);
   const path = new URL(req.url, "http://127.0.0.1").pathname;
@@ -188,9 +190,9 @@ if (market === "ru") {
     const { text } = surface(html);
     for (const claim of ["с темой «Персональные данные»", "ник с тегом", "ключи устройств аккаунта больше не принимаются", "не более 30 дней", "«Удалённый игрок»", "вручную по запросу"])
       assert.ok(text.includes(claim), claim);
-    // The operator's support e-mail (LR-21), and the policy section that sets the procedure.
-    assert.match(html, /data-deletion-contact="email"[^>]*>prostosobolev@gmail\.com</);
-    assert.ok(html.includes('href="mailto:prostosobolev@gmail.com"'), "the deletion contact is a mailto link");
+    // The policy's dedicated privacy contact, and the policy section that sets the procedure.
+    assert.match(html, /data-deletion-contact="email"[^>]*>wotori@list\.ru</);
+    assert.ok(html.includes('href="mailto:wotori@list.ru"'), "the deletion contact is a mailto link");
     assert.match(html, /href="\/privacy#requests"/);
     const footer = /<footer class="legal-page-footer">[\s\S]*?<\/footer>/.exec(html)?.[0] ?? "";
     // RU sells Hero tiers (LR-67): the footer links the offer too.
@@ -219,7 +221,7 @@ if (market === "ru") {
   });
 
   await run("browser: the guest home hydrates and fits a phone", RU, async ({ origin }) => {
-    const browser = await chromium.launch({ channel: "chrome", headless: true });
+    const browser = await chromium.launch({ ...(process.env.OMOBA_E2E_CHROMIUM ? { executablePath: process.env.OMOBA_E2E_CHROMIUM } : { channel: "chrome" }), headless: true });
     try {
       const errors = [];
       for (const viewport of [{ width: 1440, height: 1000 }, { width: 360, height: 800 }]) {

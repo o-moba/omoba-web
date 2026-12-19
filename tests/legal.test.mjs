@@ -3,7 +3,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile, readdir } from 'node:fs/promises';
-import { MARKETS, MARKET_LEGAL, MARKET_PRESETS, marketLegal } from '../src/lib/market-profile.mjs';
+import { MARKETS, MARKET_LEGAL, MARKET_PRESETS, marketLegal, marketProblems } from '../src/lib/market-profile.mjs';
 import { DELETION_PAGE, LEGAL_DIR, LEGAL_PAGES, deletionPage, legalDocumentFile, legalDocumentVersion, legalLinks, legalPlainText, legalSourceUrl, parseInline, parseLegalDocument, signInNotice } from '../src/lib/legal.mjs';
 
 // Written out by hand from the game's scripts/markets.py `Legal` (ru), independent of the module.
@@ -12,7 +12,7 @@ const RU_GAME_LEGAL = {
   privacy: 'https://omoba.ru/privacy',
   terms: 'https://omoba.ru/terms',
   source: 'https://github.com/o-moba/omoba-bevy/tree/v{version}-ru',
-  supportEmail: 'prostosobolev@gmail.com',
+  supportEmail: 'wotori@list.ru',
   communityVk: null,
   communityTelegram: null,
   ageRating: '12+',
@@ -21,7 +21,7 @@ const GAME_FIELDS = { version: 'version', privacy: 'privacy', terms: 'terms', so
 const root = new URL('../', import.meta.url);
 const read = (path) => readFile(new URL(path, root), 'utf8');
 // `offer` and `delete` are portal-only until the game table gains them (LR-67/LR-68, LR-69).
-const portalOnly = ({ offer: _offer, offerVersion: _offerVersion, delete: _delete, ...rest }) => rest;
+const portalOnly = ({ offer: _offer, offerVersion: _offerVersion, delete: _delete, privacyEmail: _privacyEmail, ...rest }) => rest;
 
 test('the RU legal table mirrors scripts/markets.py; global and cn have none', () => {
   assert.deepEqual(portalOnly({ ...MARKET_LEGAL.ru }), RU_GAME_LEGAL);
@@ -64,7 +64,7 @@ test('footer links: privacy, terms, offer, contacts, deletion, support and sourc
     { key: 'offer', href: '/offer', external: false },
     { key: 'contacts', href: '/contacts', external: false },
     { key: 'delete', href: '/delete', external: false },
-    { key: 'support', href: 'mailto:prostosobolev@gmail.com', external: true },
+    { key: 'support', href: 'mailto:wotori@list.ru', external: true },
     { key: 'source', href: 'https://github.com/o-moba/omoba-bevy', external: true },
   ]);
   // The offer follows the one Supporter switch (LR-67/LR-68: off without the feature or on
@@ -87,14 +87,30 @@ test('source links: a release tag with a version, the repository without', () =>
   assert.equal(legalSourceUrl(marketLegal('global'), '0.45.0'), null);
 });
 
-test('the deletion page: ru only, its contact from the legal table, a placeholder without one', () => {
+test('the international portal selects its own legal edition when configured', () => {
+  const env = { OMOBA_GLOBAL_LEGAL_VERSION: '2026.1' };
+  const edition = marketLegal('global', env);
+  assert.equal(edition.ageRating, '12+');
+  assert.equal(edition.supportEmail, 'wotorimovako@gmail.com');
+  assert.equal(edition.privacyEmail, edition.supportEmail);
+  assert.deepEqual(deletionPage(edition), { email: 'wotorimovako@gmail.com', privacy: '/privacy#requests', requestOnly: true });
+  assert.ok(legalLinks(edition, MARKET_PRESETS.global).some(link => link.key === 'delete' && link.href === '/delete'));
+  assert.equal(legalDocumentFile('global', edition, 'privacy'), 'global/2026.1/privacy.md');
+  assert.equal(legalDocumentFile('global', edition, 'terms'), 'global/2026.1/terms.md');
+  assert.deepEqual(signInNotice(edition), { version: '2026.1', privacy: '/privacy', terms: '/terms' });
+  assert.equal(marketLegal('ru', env), MARKET_LEGAL.ru);
+  assert.equal(marketLegal('cn', env), MARKET_LEGAL.cn);
+  assert.ok(marketProblems({ OMOBA_GLOBAL_LEGAL_VERSION: '../ru/1' }).some(problem => problem.includes('OMOBA_GLOBAL_LEGAL_VERSION')));
+});
+
+test('the default deletion page uses the regional contact and handles missing contacts', () => {
   assert.equal(DELETION_PAGE, '/delete');
-  // The operator's support e-mail (LR-21); the policy section describes the procedure.
-  assert.deepEqual(deletionPage(marketLegal('ru')), { email: 'prostosobolev@gmail.com', privacy: '/privacy#requests' });
+  // The policy's dedicated privacy contact; the policy section describes the procedure.
+  assert.deepEqual(deletionPage(marketLegal('ru')), { email: 'wotori@list.ru', privacy: '/privacy#requests' });
   // Without an address the page shows a placeholder.
-  assert.deepEqual(deletionPage({ ...MARKET_LEGAL.ru, supportEmail: null }), { email: null, privacy: '/privacy#requests' });
-  assert.deepEqual(deletionPage({ ...MARKET_LEGAL.ru, supportEmail: 'support@omoba.ru' }), { email: 'support@omoba.ru', privacy: '/privacy#requests' });
-  assert.deepEqual(deletionPage({ ...MARKET_LEGAL.ru, privacy: null }), { email: 'prostosobolev@gmail.com', privacy: null });
+  assert.deepEqual(deletionPage({ ...MARKET_LEGAL.ru, privacyEmail: null }), { email: null, privacy: '/privacy#requests' });
+  assert.deepEqual(deletionPage({ ...MARKET_LEGAL.ru, privacyEmail: 'support@omoba.ru' }), { email: 'support@omoba.ru', privacy: '/privacy#requests' });
+  assert.deepEqual(deletionPage({ ...MARKET_LEGAL.ru, privacy: null }), { email: 'wotori@list.ru', privacy: null });
   for (const market of ['global', 'cn']) assert.equal(deletionPage(marketLegal(market)), null, market);
   assert.equal(deletionPage({ ...MARKET_LEGAL.ru, delete: null }), null);
   assert.equal(deletionPage(marketLegal('eu')), null, 'an unknown market has no deletion page');
@@ -247,7 +263,7 @@ const PRIVACY_COVERAGE = {
   'feedback, crash and analytics (LR-20/29/30)': [/отзыв/, /отчёт о сбое/, /аналитика/],
   'log retention': [/системный журнал — 30 дней/, /журнал загрузок — 90 дней/],
   'backups': [/14 дней/, /8 недель/],
-  operator: [/Оператор персональных данных: Индивидуальный предприниматель Соболев Дмитрий Павлович, ИНН 501502113878/, /адрес: 143180/, /prostosobolev@gmail\.com/],
+  operator: [/Оператор персональных данных: Индивидуальный предприниматель Соболев Дмитрий Павлович, ИНН 501502113878/, /адрес: 143180/, /wotori@list\.ru/],
   'storage location and cross-border': [/на территории Российской Федерации/, /Трансграничная передача/],
   'data-subject requests and manual deletion (O-15, until LR-42)': [/Как направить запрос/, /10 рабочих дней/, /в срок не более 30 дней/, /Удалённый игрок/],
   'consent (LR-04)': [/Согласие на обработку персональных данных/],
@@ -263,14 +279,14 @@ test('the user agreement covers conduct, chat, the sanctions ladder, liability a
   const text = legalPlainText((await documents())['ru/terms'].doc);
   for (const pattern of [/Правила поведения/, /Чат и реакции/, /Нарушения и санкции/, /предупреждение/, /запрет отправлять сообщения в чат/,
     /запрет рейтинговых матчей/, /запрет подбора матчей/, /сброс ника/, /временная блокировка аккаунта/, /бессрочная блокировка аккаунта/,
-    /оспорить санкцию/, /Ответственность/, /AGPL-3\.0-only/, /MPL-2\.0/, /CC-BY-4\.0/, /ИНН: 501502113878/, /ОГРНИП: 326508100266477/, /prostosobolev@gmail\.com/])
+    /оспорить санкцию/, /Ответственность/, /AGPL-3\.0-only/, /MPL-2\.0/, /CC-BY-4\.0/, /ИНН: 501502113878/, /ОГРНИП: 326508100266477/, /wotori@list\.ru/])
     assert.match(text, pattern);
 });
 
 test('the offer covers the 30-day aura, prices, the payment service, refunds and the seller', async () => {
   const text = legalPlainText((await documents())['ru/offer'].doc);
   for (const pattern of [/на 30 дней/, /не даёт преимуществ/, /100, 250, 500, 1000, 2500, 5000 или 10 000 рублей/, /от 100 до 100 000 рублей/,
-    /ЮKassa/, /54-ФЗ/, /Возврат/, /не продлевается автоматически/, /ИНН: 501502113878/, /ОГРНИП: 326508100266477/, /«Роза»/, /«Багрянец»/, /Адрес: 143180/, /Телефон: \+7 903 785-95-95/, /prostosobolev@gmail\.com/, /не облагается/, /неиспользованным дням/])
+    /ЮKassa/, /54-ФЗ/, /Возврат/, /не продлевается автоматически/, /ИНН: 501502113878/, /ОГРНИП: 326508100266477/, /«Роза»/, /«Багрянец»/, /Адрес: 143180/, /Телефон: \+7 903 785-95-95/, /wotori@list\.ru/, /не облагается/, /неиспользованным дням/])
     assert.match(text, pattern);
 });
 

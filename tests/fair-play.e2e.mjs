@@ -14,7 +14,9 @@ const participants=Array.from({length:10},(_,i)=>({player_id:String(i+1),profile
 const match={result_id:id,ended_at:now,started_at:now,duration_ms:'120000',outcome:'completed',winner:'green',rated:true,unrated_reason:null,participants,map_profile:'verdant_default',ruleset:'verdant-default-v1'};
 const history={matches:[{result_id:id,ended_at:now,duration_ms:'120000',outcome:'completed',won:false,rated:true,hero_class:'mage',avatar:null,kills:2,deaths:1,assists:3,damage_to_heroes:1200,rating:participants[0].rating}],next_cursor:null,data_as_of:now};
 const unknown=[];
-const api=createServer((req,res)=>{const path=new URL(req.url,'http://localhost').pathname;let body;if(path==='/v1/me')body=account;else if(path==='/v1/me/matches')body=history;else if(path==='/v1/matches/'+id)body={match};else if(path==='/v1/me/friends')body={friends:[],incoming:[],outgoing:[],data_as_of:now};else{unknown.push(path);res.statusCode=404;body={error:'unknown_fixture_route'};}res.setHeader('content-type','application/json');res.end(JSON.stringify(body));});
+const api=createServer((req,res)=>{
+  res.setHeader('X-Omoba-Account-Region', 'ru');
+const path=new URL(req.url,'http://localhost').pathname;let body;if(path==='/v1/me')body=account;else if(path==='/v1/me/matches')body=history;else if(path==='/v1/matches/'+id)body={match};else if(path==='/v1/me/friends')body={friends:[],incoming:[],outgoing:[],data_as_of:now};else{unknown.push(path);res.statusCode=404;body={error:'unknown_fixture_route'};}res.setHeader('content-type','application/json');res.end(JSON.stringify(body));});
 await new Promise(resolve=>api.listen(0,'127.0.0.1',resolve));
 const probe=netServer();await new Promise(resolve=>probe.listen(0,'127.0.0.1',resolve));const port=probe.address().port;await new Promise(resolve=>probe.close(resolve));
 const envBefore=await readFile('next-env.d.ts');

@@ -343,6 +343,7 @@ export default function CreatorCatalog({ catalog, siteUrl=DEFAULT_SITE_URL, stud
             <div className="creator-hero-actions">
               <a href="#creator-library" className="creator-primary">{t("Explore the library")}{" "}<span aria-hidden="true">↘</span>
               </a>
+              <Link href="/creators/faces" className="creator-secondary">{t("Animate a face ↗")}</Link>
               <Link href="/workshop" className="creator-secondary">{t("Open class workshop ↗")}</Link>
             </div>
           </div>

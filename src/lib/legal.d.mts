@@ -26,7 +26,7 @@ export function legalDocumentVersion(legal: MarketLegal, name: LegalDocumentName
 export function legalDocumentFile(market: string, legal: MarketLegal, name: LegalDocumentName): string | null;
 export function legalSourceUrl(legal: MarketLegal, version?: string | null): string | null;
 export function legalLinks(legal: MarketLegal, features: { supporter: boolean }, shown?: boolean): LegalLink[];
-export function deletionPage(legal: MarketLegal): { email: string | null; privacy: string | null } | null;
+export function deletionPage(legal: MarketLegal): { email: string | null; privacy: string | null; requestOnly?: boolean } | null;
 export function signInNotice(legal: MarketLegal): { terms: string; privacy: string; version: string | null } | null;
 export function parseInline(text: string, nested?: boolean): Inline[];
 export function parseLegalDocument(source: string): LegalDocument;

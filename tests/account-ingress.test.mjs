@@ -55,10 +55,12 @@ test('the RU production configuration calls the loopback API with the player add
   assert.deepEqual(portalConfig(ru), { origin: 'https://omoba.ru', api: 'http://127.0.0.1:40550', secure: true, accountEnabled: true });
   assert.deepEqual(assertPortalConfig(ru), portalConfig(ru));
   assert.deepEqual(accountIngressHeaders(ru), {});
-  assert.deepEqual(accountUpstreamHeaders('203.0.113.7', ru), { 'X-Real-IP': '203.0.113.7' });
-  assert.deepEqual(accountUpstreamHeaders('2001:db8::7', ru), { 'X-Real-IP': '2001:db8::7' });
-  for (const missing of [null, undefined, '', 'unknown', '203.0.113.7, 10.0.0.1', '203.0.113.7:4000'])
-    assert.equal(accountUpstreamHeaders(missing, ru), null, String(missing));
+  for (const ip of ['203.0.113.7', '2001:db8::7']) {
+    const headers = new Headers({ 'x-real-ip': ip, 'x-vercel-forwarded-for': '192.0.2.1' });
+    assert.deepEqual(accountUpstreamHeaders(headers, ru), { 'X-Real-IP': ip, 'X-Omoba-Account-Region': 'ru' });
+  }
+  for (const missing of ['', 'unknown', '203.0.113.7, 10.0.0.1', '203.0.113.7:4000'])
+    assert.equal(accountUpstreamHeaders(new Headers({ 'x-real-ip': missing }), ru), null, missing);
   // Without the trust switch every player would share the portal's own address.
   for (const value of [undefined, '', '0'])
     assert.throws(() => assertPortalConfig({ ...ru, OMOBA_TRUST_LOOPBACK_PROXY: value }),
@@ -69,12 +71,36 @@ test('the RU production configuration calls the loopback API with the player add
   assert.equal(portalConfig({ ...ru, OMOBA_TRUST_LOOPBACK_PROXY: undefined, OMOBA_ACCOUNT_MODE: 'disabled' }).accountEnabled, false);
   assert.equal(portalConfig({ ...ru, OMOBA_TRUST_LOOPBACK_PROXY: undefined, OMOBA_ALLOW_INSECURE_LOCAL: '1' }).accountEnabled, true);
   // A local portal on loopback does not forward an address it does not have.
-  assert.deepEqual(accountUpstreamHeaders(null, { OMOBA_ACCOUNT_API_URL: 'http://127.0.0.1:40550' }), {});
+  assert.deepEqual(accountUpstreamHeaders(new Headers(), { OMOBA_ACCOUNT_API_URL: 'http://127.0.0.1:40550' }), { 'X-Omoba-Account-Region': 'global' });
+});
+
+test('Vercel forwards only the IP supplied by its edge', () => {
+  const env = { ...hosted, VERCEL: '1', OMOBA_TRUST_LOOPBACK_PROXY: '1', OMOBA_ACCOUNT_INGRESS_KEY: key };
+  const input = new Headers({ 'x-real-ip': '192.0.2.1', 'x-forwarded-for': '192.0.2.2' });
+  assert.equal(accountUpstreamHeaders(input, env), null);
+  input.set('x-vercel-forwarded-for', '2001:db8::1');
+  assert.deepEqual(accountUpstreamHeaders(input, env), {
+    ...accountIngressHeaders(env), 'X-Omoba-Account-Region': 'global', 'X-Real-IP': '2001:db8::1',
+  });
+  input.append('x-vercel-forwarded-for', '192.0.2.3');
+  assert.equal(accountUpstreamHeaders(input, env), null);
+});
+
+test('RU dev pins its own domains and refuses international or production Account APIs', () => {
+  const dev = { ...ru, OMOBA_CONTOUR: 'dev', OMOBA_PORTAL_ORIGIN: 'https://dev.omoba.ru',
+    OMOBA_ACCOUNT_API_URL: 'https://account.dev.omoba.ru', OMOBA_ACCOUNT_INGRESS_KEY: key };
+  assert.equal(assertContour(dev), 'dev');
+  assert.equal(portalConfig(dev).api, dev.OMOBA_ACCOUNT_API_URL);
+  assert.equal(portalConfig({ ...dev, OMOBA_ACCOUNT_API_URL: 'http://127.0.0.1:40550' }).api, 'http://127.0.0.1:40550');
+  assert.throws(() => portalConfig({ ...dev, OMOBA_ACCOUNT_API_URL: 'https://account.dev.omoba.io' }), /account market/);
+  assert.throws(() => portalConfig({ ...dev, OMOBA_ACCOUNT_API_URL: 'https://account.omoba.ru' }), /production origin/);
+  assert.throws(() => portalConfig({ ...hosted, OMOBA_ACCOUNT_API_URL: 'https://account.dev.omoba.ru' }), /account market/);
 });
 
 test('the BFF, the VK callback and server reads share one upstream header builder', async () => {
   const { readFile } = await import('node:fs/promises');
-  for (const file of ['src/app/api/[...path]/route.ts', 'src/lib/vk-route.ts', 'src/lib/server-api.ts']) {
+  for (const file of ['src/app/api/[...path]/route.ts', 'src/lib/vk-route.ts', 'src/lib/server-api.ts',
+    'src/lib/regional-sign-in.ts', 'src/lib/landing-server.ts']) {
     const source = await readFile(new URL('../' + file, import.meta.url), 'utf8');
     assert.match(source, /accountUpstreamHeaders\(/, file);
     assert.ok(!/OMOBA_TRUST_LOOPBACK_PROXY|accountIngressHeaders/.test(source), file + ' builds its own upstream headers');

@@ -134,7 +134,8 @@ const nativeFixtures = [], profiles = [], checks = [], browserAccounts = [];
 let vkUser = "", behavior = "success", callbackUrl = "";
   await ready(apiOrigin + "/health/ready", api);
   await ready(origin + "/login", portal);
-  browser = await chromium.launch({ channel: "chrome", headless: true });
+  const executablePath = process.env.OMOBA_E2E_CHROMIUM;
+  browser = await chromium.launch({ ...(executablePath ? { executablePath } : { channel: "chrome" }), headless: true });
   const context = await browser.newContext({ locale: "ru-RU", viewport: { width: 852, height: 393 } });
   // No vendor analytics, frame or authorization request leaves this test.
   await context.route(url => url.origin !== origin, route => {
@@ -212,6 +213,7 @@ let vkUser = "", behavior = "success", callbackUrl = "";
   const progressNote = /^Прогресс следует за аккаунтом, привязанным к VK\. .*тем же VK ID.*Коды восстановления/;
   for (const path of ["/me", "/login"]) {
     await page.goto(origin + path);
+    await acceptTerms(page);
     assert.match(await page.locator("[data-progress-follows-vk]").innerText(), progressNote, path);
   }
   checks.push("guest home and sign-in explain progress recovery through the linked VK account");
@@ -219,6 +221,7 @@ let vkUser = "", behavior = "success", callbackUrl = "";
   const widgetProfiles = [];
   // Actual POST endpoints reject CSRF, foreign claims and oversized bodies.
   await page.goto(origin + '/login');
+  await acceptTerms(page);
   await page.locator('[data-vk-one-tap="ready"]').waitFor();
   const widgetCsrf = (await (await page.request.get(origin + '/api/csrf')).json()).token;
   const widgetHeaders = { Origin: origin, 'X-CSRF-Token': widgetCsrf };
@@ -236,6 +239,7 @@ let vkUser = "", behavior = "success", callbackUrl = "";
   for (const method of ['vkid', 'ok_ru', 'mail_ru']) {
     vkUser = String(100000000 + Math.floor(Math.random() * 700000000));
     await page.goto(origin + '/login');
+    await acceptTerms(page);
     await page.locator('[data-vk-one-tap="ready"]').waitFor();
     const button = method === 'vkid' ? page.locator('[data-vk-one-tap] button[class*="VkIdWebSdk__button_"]').first()
       : page.locator('[data-vk-one-tap] [data-oauth="' + method + '"]');
@@ -268,6 +272,7 @@ let vkUser = "", behavior = "success", callbackUrl = "";
   widgetFrameError = true;
   vkUser = String(100000000 + Math.floor(Math.random() * 700000000));
   await page.goto(origin + '/login');
+  await acceptTerms(page);
   await page.locator('[data-vk-one-tap="failed"]').waitFor();
   const sdkFallbackButton = page.locator('[data-vk-one-tap] button[class*="VkIdWebSdk__button_"]').first();
   await sdkFallbackButton.waitFor();
@@ -281,6 +286,7 @@ let vkUser = "", behavior = "success", callbackUrl = "";
   for (const method of ["vkid", "ok_ru", "mail_ru"]) {
     vkUser = String(100000000 + Math.floor(Math.random() * 700000000));
     await page.goto(origin + "/login");
+    await acceptTerms(page);
     await signIn(method);
     const first = await me();
     assert.equal(first.status, 200, JSON.stringify(first.body));
@@ -295,12 +301,13 @@ let vkUser = "", behavior = "success", callbackUrl = "";
     const nextStep = page.locator('[data-game-next-step]');
     await nextStep.waitFor();
     assert.equal(await nextStep.getByRole('link', { name: 'Скачать игру' }).getAttribute('href'), '/download');
-    assert.match(await nextStep.innerText(), /Россия/);
-    assert.match(await nextStep.innerText(), /Профиль → Войти через VK ID/);
-    assert.match(await nextStep.innerText(), /тот же аккаунт VK, OK или Mail\.ru/);
+    assert.doesNotMatch(await nextStep.innerText(), /выберите регион/i);
+    assert.match(await nextStep.innerText(), /в профиле «Войти через VK ID»/);
+    assert.match(await nextStep.innerText(), /тот же аккаунт VK, ОК или Mail\.ru/);
     assert.ok((await context.cookies()).find(c => c.name === "omoba-session")?.httpOnly);
     assert.equal((await context.cookies()).some(c => c.name === "omoba-social"), false);
     await page.goto(origin + "/login");
+    await acceptTerms(page);
     await signIn(method);
     assert.equal((await me()).body.profile.profile_id, profile.profile_id, "repeat login keeps the profile");
     browserAccounts.push({ account: first.body, cookie: (await context.cookies()).find(c => c.name === "omoba-session") });
@@ -378,7 +385,10 @@ let vkUser = "", behavior = "success", callbackUrl = "";
   const pending = keyOf(randomBytes(32)), game = await enrollment(pending), target = "/connect?code=" + game.code;
   vkUser = String(800000000 + Math.floor(Math.random() * 100000000));
   const before = Number(sql("SELECT count(*) FROM career_profiles"));
-  await page.goto(origin + "/login?returnTo=" + encodeURIComponent(target));
+  await page.goto(origin + target + "&method=vk");
+  await page.locator("[data-registration-terms]").waitFor();
+  assert.equal(await page.locator("[data-connect-review], [data-vk-method]").count(), 0);
+  await acceptTerms(page);
   await signIn("vkid", target);
   assert.equal((await context.cookies()).some(c => c.name === "omoba-session"), false, "unknown B clears existing A session");
   assert.equal((await me()).status, 401);
@@ -403,6 +413,7 @@ let vkUser = "", behavior = "success", callbackUrl = "";
   assert.equal(linked.body.profile_id, home.profile);
   assert.equal(sql("SELECT rating||':'||progression_xp FROM career_profiles WHERE profile_id='" + home.profile + "'"), "1234:7000");
   await page.goto(origin + "/login");
+  await acceptTerms(page);
   await signIn("vkid");
   assert.equal((await me()).body.profile.profile_id, home.profile);
   nativeFixtures.push({ method: "game-first", profile_id: home.profile, seed: home.seed.toString("hex") });
@@ -411,12 +422,36 @@ let vkUser = "", behavior = "success", callbackUrl = "";
   checks.push("Devices explains linked-account recovery beside recovery codes");
   checks.push("game-first link clears old browser identity, reviews device and preserves signed current profile/progress");
 
+  // A brand-new install can create its own profile before reaching the lobby.
+  await context.clearCookies();
+  const firstKey = keyOf(randomBytes(32)), firstDevice = await enrollment(firstKey);
+  const firstTarget = "/connect?code=" + firstDevice.code;
+  vkUser = String(900000000 + Math.floor(Math.random() * 90000000));
+  await page.goto(origin + firstTarget + "&method=vk");
+  await page.locator("[data-registration-terms]").waitFor();
+  assert.equal(await page.locator("[data-connect-review], [data-vk-method]").count(), 0);
+  await acceptTerms(page);
+  await signIn("vkid", firstTarget);
+  await page.getByRole("button", { name: "Создать новый аккаунт OMOBA", exact: true }).click();
+  await page.getByRole("heading", { name: /Войти как .* на устройстве «Desktop»\?/ }).waitFor();
+  const freshProfile = (await me()).body.profile.profile_id;
+  assert.match(freshProfile, /^[a-f0-9]{64}$/);
+  assert.ok((await device(firstKey, firstDevice.e, "complete", freshProfile)).status >= 400);
+  await page.getByRole("button", { name: "Подтвердить вход", exact: true }).click();
+  await page.locator("[data-connect-done]").waitFor();
+  const completed = await device(firstKey, firstDevice.e, "complete", freshProfile);
+  assert.equal(completed.status, 200);
+  assert.equal(completed.body.account_region, "ru");
+  assert.equal(completed.body.profile_id, freshProfile);
+  checks.push("a fresh game install creates a RU profile and binds only the signed and approved enrollment key");
+
   await context.clearCookies();
   for (const [mode, reason] of [["cancelled", "cancelled"], ["foreign", "failed"], ["success", "provider_unavailable"]]) {
     behavior = mode;
     providerDown = reason === "provider_unavailable";
     const callsBefore = vkCalls.length;
     await page.goto(origin + "/login?returnTo=" + encodeURIComponent(target));
+    await acceptTerms(page);
     await signIn("mail_ru", "/login?signin=" + reason + "&returnTo=" + encodeURIComponent(target));
     await page.locator("[data-signin-failure]").waitFor();
     const afterFailure = await context.cookies();
@@ -428,6 +463,7 @@ let vkUser = "", behavior = "success", callbackUrl = "";
       assert.ok(!nextAttempt.value.includes(authorize.at(-1).state));
     }
     if (mode !== "success") assert.equal(vkCalls.length, callsBefore, "invalid state/cancel never calls provider");
+    await acceptTerms(page);
     const retry = new URL(await page.locator('[data-vk-method="mail_ru"]').first().getAttribute("href"), origin);
     assert.equal(retry.searchParams.get("returnTo"), target);
   }
@@ -439,6 +475,7 @@ let vkUser = "", behavior = "success", callbackUrl = "";
   checks.push("cancel, mismatched state, provider outage and replay reject identity changes and preserve retry destinations");
   await context.route(url => url.pathname === '/api/auth/vk/one-tap/prepare', route => route.fulfill({ status: 503, contentType: 'application/json', body: '{"code":"unavailable"}' }));
   await page.goto(origin + '/login');
+  await acceptTerms(page);
   await page.locator('[data-vk-one-tap="failed"]').waitFor();
   assert.equal(await page.locator('[data-vk-method]:visible').count(), 3);
   await page.screenshot({ path: out + '/one-tap-unavailable.png', fullPage: true });
@@ -475,4 +512,17 @@ let vkUser = "", behavior = "success", callbackUrl = "";
     vk.close(() => { clearTimeout(timer); resolve(); });
     vk.closeAllConnections();
   });
+}
+
+async function acceptTerms(page) {
+  const agreement = page.locator('[data-registration-terms]');
+  if (await agreement.count()) {
+    assert.match(await agreement.innerText(), /12\+/);
+    assert.equal(await agreement.locator('[data-registration-beta]').count(), 0);
+    assert.equal(await agreement.locator('a[href^="mailto:"]').getAttribute('href'), 'mailto:wotori@list.ru');
+    assert.match(await agreement.locator('[data-registration-region-help]').innerText(), /стране вашего проживания/);
+    await agreement.locator('input').check();
+    await agreement.locator('button').click();
+    await agreement.waitFor({ state: 'detached' });
+  }
 }

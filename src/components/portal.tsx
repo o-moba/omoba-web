@@ -7,6 +7,8 @@ import { api, ApiFailure } from '@/lib/client-api';
 import DevicesView from './devices';
 import ConnectView from './connect';
 import { ProgressFollowsVk, RegistrationView, VkSignInButtons, fill, useMethodLabel, useSigninFailure, type SocialTicket } from './social';
+import RegistrationTerms from './registration-terms';
+import RegionalSignIn, { OtherAccountPortal } from './regional-sign-in';
 import { useMarket } from './market-profile';
 import { LegalLinks, SignInLegalNotice } from './legal';
 import { GuestHome, type GuestHomeData } from './guest-home';
@@ -64,7 +66,7 @@ function Copy({value,w}:{value:string;w:Words}){const[done,setDone]=useState(fal
 function Login({w,onConnected,returnTo}:{w:Words;onConnected:()=>void;returnTo:string}) {
   const { t, locale } = useLocale();
   const c=presentationWords(locale);
-  const { features } = useMarket();const failure=useSigninFailure()(useSearchParams().get('signin'));
+  const { features } = useMarket();const params=useSearchParams();const failure=useSigninFailure()(params.get('signin'));
   const[pair,setPair]=useState<{code:string;expires_at:string}|null>(null),[state,setState]=useState(''),[error,setError]=useState<unknown>(null),[busy,setBusy]=useState(false);
   useEffect(()=>{if(!pair)return;let live=true,active=false;const poll=async()=>{if(active)return;active=true;try {
     const result=await api<{state:string}>('auth/pairings/status','POST',{});if(!live)return;setState(result.state);
@@ -75,10 +77,11 @@ function Login({w,onConnected,returnTo}:{w:Words;onConnected:()=>void;returnTo:s
   // Markets with VK ID (ru): VK, OK and Mail.ru first; game pairing stays the secondary path.
   const pairing=<>{pair?<><div className="pair-code" aria-label={pair.code}>{pair.code.slice(0,4)}—{pair.code.slice(4)}</div><p>{w.pairHelp}</p><p role="status" className="accent">{w.awaiting}</p><time className="muted">{new Date(pair.expires_at).toLocaleTimeString(locale)}</time><div><button onClick={async()=>{try{await api('auth/pairings/cancel','POST',{});setPair(null);setState('cancelled');}catch(e){setError(e);}}}>{w.cancel}</button></div></>:<><p role="status">{state==='denied'?w.denied:['expired','cancelled'].includes(state)?w.expired:''}</p><button className={features.vkSignIn?'':'primary'} disabled={busy} onClick={start}>{w.createPair}</button></>}</>;
   return <div className="portal-login-layout"><section className="portal-login-story"><span className="eyebrow">{c.signIn}</span><h2>{c.signInIntro}</h2><div className="login-benefits"><span><NavIcon href="/me/matches"/>{w.matches}</span><span><NavIcon href="/me/stats"/>{w.stats}</span><span><NavIcon href="/friends"/>{w.friends}</span></div><Link className="button" href="/play">{c.play} <span aria-hidden="true">→</span></Link></section><Card className="login-card"><span className="eyebrow">{t("OMOBA ACCOUNT")}</span>{failure?<p role="alert" className="notice error" data-signin-failure>{failure}</p>:null}
-    {features.vkSignIn?<><h1>{t('Sign in to OMOBA')}</h1><p>{t('Use your VK, OK or Mail.ru account. New players get a profile here. If you already play, link your existing profile from the game first.')}</p><VkSignInButtons returnTo={returnTo}/><SignInLegalNotice/><ProgressFollowsVk/>
+    {params.get('regionalSignIn') === 'failed' ? <p role="alert" className="notice error">{t('Google sign-in did not complete. Try again.')}</p> : null}
+    {features.vkSignIn?<><h1>{t('Sign in to OMOBA')}</h1><p>{t('New players can create a profile here. If you already play, link your existing profile from the game first.')}</p><RegistrationTerms><VkSignInButtons returnTo={returnTo}/><SignInLegalNotice/><ProgressFollowsVk/><RegionalSignIn returnTo={returnTo}/></RegistrationTerms>
       <div className="login-secondary" data-pairing><h2>{t('Or connect your game')}</h2><p>{w.pairingIntro}</p><Status error={error} busy={busy} w={w} retry={start}/>{pairing}</div></>
-    :<><h1>{w.login}</h1><p>{w.pairingIntro}</p><Status error={error} busy={busy} w={w} retry={start}/>{pairing}<SignInLegalNotice/></>}
-    <p className="muted separated">{features.vkSignIn?t('After signing in, install OMOBA and open Profile → “Sign in with VK ID” in the game to use this account.'):w.newPlayer}</p><Link href="/download">{w.download} ↗</Link></Card></div>;
+    :<><h1>{w.login}</h1><RegistrationTerms><RegionalSignIn returnTo={returnTo}/></RegistrationTerms><p>{w.pairingIntro}</p><Status error={error} busy={busy} w={w} retry={start}/>{pairing}</>}
+    <p className="muted separated">{t('Use the same sign-in method on a new device. If the region is wrong, stop and contact support before creating an account.')}</p><Link href="/download">{w.download} ↗</Link></Card></div>;
 }
 
 function FilterBar({w,stats=false}:{w:Words;stats?:boolean}){
@@ -285,11 +288,21 @@ function SettingsView({account,w,update}:{account:Account;w:Words;update:()=>voi
 // game's update button opens `?platform=<its platform>`, which is listed first.
 function Downloads({w}:{w:Words}){const{data,error,busy,refresh}=useData<unknown>('releases');const releases=data?pageReleases(data):null;const platform=useSearchParams().get('platform');return <><h1>{w.downloadsTitle}</h1><p>{w.downloadsHelp}</p><Status error={error} busy={busy} w={w} retry={refresh}/>{releases?.length===0?<Card><Empty text={w.noRelease}/></Card>:null}{releases?<ReleaseList releases={releases} platform={platform}/>:null}</>;}
 
-function GameNextStep() {
+function GameNextStep({ account }: { account: Account }) {
   const { t } = useLocale();
+  const { market, features } = useMarket();
+  const linked = account.social?.some(method =>
+    method.provider === 'email' || (market === 'ru' && features.vkSignIn && method.provider === 'vk') || (market === 'global' && method.provider === 'google'));
+  if (!linked || market === 'cn') return null;
+  const vkOnly = market === 'ru' && account.social?.every(method => method.provider === 'vk');
+  const message = vkOnly
+    ? 'Open Profile → “Sign in with VK ID”. Use the same VK, OK or Mail.ru account you used here.'
+    : market === 'ru'
+      ? 'Install OMOBA and use your Russian account’s sign-in method.'
+      : 'Install OMOBA and use your international account’s sign-in method.';
   return <section className="card" data-game-next-step>
     <h2>{t('Continue in the game')}</h2>
-    <p>{t('Install OMOBA, select Russia, then open Profile → “Sign in with VK ID”. Use the same VK, OK or Mail.ru account you used here.')}</p>
+    <p>{t(message)}</p>
     <Link className="button primary" href="/download">{t('Download the game')} →</Link>
   </section>;
 }
@@ -347,6 +360,7 @@ export default function Portal({initialAccount,initiallyUnavailable,accountDisab
           {guestLinks.includes("/creators") ? <Link className="button" href="/creators">{t("Asset library")}</Link> : null}
           {guestLinks.includes("/sponsor") ? <Link className="button" href="/sponsor">{t("Community sculptures")}</Link> : null}
           {guestLinks.includes("/market") ? <Link className="button" href="/market">{t("Market")}</Link> : null}
+          {path === '/login' || path === '/me' ? <OtherAccountPortal /> : null}
         </div>
         <figure className="portal-welcome-art">
           <img
@@ -379,7 +393,7 @@ export default function Portal({initialAccount,initiallyUnavailable,accountDisab
   else if(path==='/supporter'&&features.supporter)content=<SupporterView locale={locale} nickname={account.profile.nickname}/>;
   else if(path==='/devices')content=<DevicesView locale={locale} nickname={account.profile.nickname}/>;
   else if(path==='/settings')content=<SettingsView account={account} w={w} update={()=>void reload()}/>;
-  else if(path==='/'||path==='/me')content=<>{path==='/me'&&features.vkSignIn&&account.profile.matches_played===0&&account.profile.progression_xp==='0'?<GameNextStep/>:null}<Overview account={account} w={w} tz={tz} locale={locale}/></>;
+  else if(path==='/'||path==='/me')content=<>{path==='/me'&&account.profile.matches_played===0&&account.profile.progression_xp==='0'?<GameNextStep account={account}/>:null}<Overview account={account} w={w} tz={tz} locale={locale}/></>;
   else content=<Card><Empty text={w.private}/></Card>;
   return <div className="shell portal-shell"><aside className="sidebar"><Link href={brandHref} className="brand"><Brand section={t("Player portal")} /></Link><Link className="button primary sidebar-play" href="/play"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="currentColor"><path d="m8 4 13 8-13 8Z"/></svg>{c.play}</Link><nav aria-label={t("Main")}>{nav.map(([href,title])=><Link key={href} href={href} className={(path===href||(href==='/me/matches'&&path.startsWith('/matches/'))?'active ':'')+(['/devices','/settings'].includes(href)?'nav-utility':'')} aria-current={path===href?'page':undefined}><NavIcon href={href}/>{title}{experimental(href)}</Link>)}</nav><div className="sidebar-bottom">{ownLanding?null:<a className="button" href={siteUrl}>{t('OMOBA website')} ↗</a>}<Link className="button" href="/download">{w.download} ↗</Link><small>{t("OPEN SOURCE · OPEN MOBA")}</small></div></aside><div className="workspace"><header className="topbar"><Link href={brandHref} className="portal-mobile-brand" aria-label={t("OMOBA player portal")}><Brand section={t("Player portal")} /></Link><span className="beta">BETA</span><span className="muted topbar-location">{titles[path]||w.account}</span><div className="grow"/><LanguageSelector /><Link className="button topbar-play" href="/play">{c.play} <span aria-hidden="true">↗</span></Link>{account?<><Link className="account-link" href="/me">{account.profile.nickname}</Link><button disabled={signingOut} onClick={()=>void signOut()}>{w.logout}</button></>:accountDisabled?<span className="muted">{t('Guest prototype')}</span>:socialTicket?<button disabled={signingOut} onClick={()=>void signOut()}>{w.logout}</button>:<Link href={loginHref}>{signInLabel}</Link>}</header><main>{unavailable&&!accountDisabled?<div role="alert" className="notice error">{w.unavailable} <button onClick={()=>void reload()}>{w.retry}</button></div>:null}{account?<RankedChangeNotice p={account.profile}/>:null}{content}</main><footer>{ownLanding?<Link href="/">OMOBA</Link>:<a href={siteUrl}>OMOBA · {t('Website')} ↗</a>}<LegalLinks/><a className="portal-credits" href="/art/portal/LICENSES.md">{c.credits}</a>{legal.ageRating?<span className="age-sign" title={t('Age rating')} aria-label={t('Age rating')+' '+legal.ageRating} data-age-rating>{legal.ageRating}</span>:null}<span>2026</span></footer></div><nav className="mobile-nav" aria-label={t("Mobile")}>{nav.filter(([p])=>mobileNav(features,landing,supporterLinks).includes(p)).map(([href,title])=><Link href={href} key={href} className={path===href?'active':''}><NavIcon href={href}/>{title}</Link>)}</nav></div>;
 }

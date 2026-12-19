@@ -6,7 +6,9 @@ version: `legal/<market>/<version>/{privacy,terms,offer}.md`, served at `/privac
 (`src/lib/market-profile.mjs` `MARKET_LEGAL`, the same `version` as the game's
 `scripts/markets.py` and `shared/src/market.rs`): the page always shows the version the
 game asks players to accept, and refuses to render a file whose front matter says
-otherwise. Only `ru` has documents today; `global` and `cn` have none (404).
+otherwise. The RU edition is included in the repository. The international
+portal uses `OMOBA_GLOBAL_LEGAL_VERSION` to select the approved edition at
+`legal/global/<version>/{privacy,terms}.md`.
 
 `ru/0-draft/` holds the Russian drafts: a visible «Проект — требует проверки юристом»
 banner, no effective date, and `{{…}}` fields (highlighted on the page) for what the
@@ -34,6 +36,14 @@ offer edition does not make the game ask for acceptance again.
 4. Keep the old folders: they are the record of what players accepted.
 5. `npm test` checks that every document parses, carries the market's version and still
    covers every data category (`tests/legal.test.mjs`).
+
+For `global`, add the approved English privacy policy and terms with the same
+final version, provide the effective date, and set `OMOBA_GLOBAL_LEGAL_VERSION`
+in the international deployment. Verify that `/privacy` and `/terms` render the
+selected edition without signing in. The footer and sign-in form use these links.
+Before adding email sign-in to the RU public service, update the RU edition to
+describe the login address, one-time codes, regional IP checks and the actual
+mail processor. Keep the approved Russian texts and editions in `legal/ru`.
 
 ## Format
 

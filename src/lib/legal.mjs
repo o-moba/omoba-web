@@ -4,7 +4,7 @@
 // Every market value comes from `marketLegal` (market-profile.mjs); nothing here
 // compares markets. Portable: no framework, network or Node-only APIs.
 
-import { supporterLinks } from "./market-profile.mjs";
+import { LEGAL_VERSION, supporterLinks } from "./market-profile.mjs";
 
 /** The documents this portal serves, each at a fixed page. */
 export const LEGAL_PAGES = Object.freeze({ privacy: "/privacy", terms: "/terms", offer: "/offer" });
@@ -13,7 +13,7 @@ export const CONTACTS_PAGE = "/contacts";
 /** The public account-deletion page (O-15): a page of this portal, not a versioned document. */
 export const DELETION_PAGE = "/delete";
 /** A document version is also a folder name: lower case, digits, dots and dashes. */
-export const LEGAL_VERSION = /^[0-9a-z][0-9a-z.-]{0,31}$/;
+export { LEGAL_VERSION };
 const STATUSES = new Set(["draft", "final"]);
 const META_KEYS = new Set(["title", "version", "status", "effective", "review"]);
 
@@ -99,17 +99,18 @@ export function signInNotice(legal) {
 
 /**
  * What the public deletion page (`/delete`) shows, or null where the market has none
- * (global, cn: 404). Until account deletion ships in the game and the portal (LR-42,
+ * (404). Until account deletion ships in the game and the portal (LR-42,
  * LR-69), deletion is the operator's manual e-mail procedure (O-15, the privacy policy's
  * requests section): `email` is where the request goes, null while the owner has not
- * provided the support e-mail (LR-21; the page shows a placeholder), and `privacy` is
+ * provided the privacy contact (the page shows a placeholder), and `privacy` is
  * the policy section that describes the procedure, when the market has the policy.
  * @param {MarketLegal} legal
- * @returns {{email: string | null, privacy: string | null} | null}
+ * @returns {{email: string | null, privacy: string | null, requestOnly?: boolean} | null}
  */
 export function deletionPage(legal) {
   if (!legal.delete) return null;
-  return { email: legal.supportEmail || null, privacy: legal.privacy ? LEGAL_PAGES.privacy + "#requests" : null };
+  const page = { email: legal.privacyEmail || null, privacy: legal.privacy ? LEGAL_PAGES.privacy + "#requests" : null };
+  return legal.deletionProcedure === "request" ? { ...page, requestOnly: true } : page;
 }
 
 // --- Document format -------------------------------------------------------------
