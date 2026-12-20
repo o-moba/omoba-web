@@ -1,6 +1,6 @@
 import { createHash } from 'node:crypto';
 import type { NextRequest } from 'next/server';
-import { acceptIdentity, attemptCookie, getAttempt, identityRequest, navigationResponse, signInContext } from '@/lib/regional-sign-in';
+import { acceptIdentity, attemptCookie, getAttempt, identityRequest, navigationResponse, regionalMethods, signInContext } from '@/lib/regional-sign-in';
 import { expireCookie, safeEqual } from '@/lib/security.mjs';
 import { marketName } from '@/lib/market-profile.mjs';
 import { portalLoginHref } from '@/lib/navigation.mjs';
@@ -24,6 +24,7 @@ export async function GET(request: NextRequest) {
   const query = request.nextUrl.searchParams;
   const code = query.get('code');
   if (!safeEqual(query.get('state'), expected) || !code || query.has('error')) return failed();
+  if (!(await regionalMethods(context)).methods.includes('google')) return failed();
   const result = await identityRequest(context, 'google', { code, code_verifier: attempt.secret,
     register: !attempt.returnTo.startsWith('/connect?') });
   if (result instanceof Response) return failed();

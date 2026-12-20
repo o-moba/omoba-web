@@ -1,5 +1,6 @@
 import { acceptedEdition, registrationEdition } from './registration-terms.mjs';
 import 'server-only';
+import { googleRegionAllowed } from './google-region.mjs';
 import { randomBytes } from 'node:crypto';
 import { cookies } from 'next/headers';
 import { NextResponse, type NextRequest } from 'next/server';
@@ -49,7 +50,8 @@ export async function regionalMethods({ config, upstream }: SignInContext) {
         || value.account_region !== accountRegion || !Array.isArray(value.methods)) return unavailable;
     const result: (Method | 'vk')[] = [];
     if (accountRegion === 'ru' && value.methods.includes('vk') && vkSignInClientId()) result.push('vk');
-    if (accountRegion === 'global' && value.methods.includes('google') && process.env.OMOBA_GOOGLE_CLIENT_ID) result.push('google');
+    if (accountRegion === 'global' && value.methods.includes('google') && process.env.OMOBA_GOOGLE_CLIENT_ID
+        && await googleRegionAllowed(accountRegion, config.api, upstream)) result.push('google');
     if (value.methods.includes('email')) result.push('email');
     return { methods: result, emailPassword: accountRegion === 'ru' && value.email_password === true && result.includes('email') };
   } catch { return unavailable; }

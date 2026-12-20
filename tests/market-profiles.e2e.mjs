@@ -32,6 +32,7 @@ const market = built === RU_LINE ? "ru" : "global";
 const SESSION = "e".repeat(64), TICKET = "f".repeat(64), CODE = "ABCD2345", KEY = "0123456789abcdef".repeat(4);
 const calls = [];
 const discoveries = [];
+let staleGoogleOffer = false;
 let responseRegion = market;
 let apiEdition = null;
 const RU_IP = "198.51.100.10", INTERNATIONAL_IP = "203.0.113.8";
@@ -53,11 +54,11 @@ const api = createServer(async (req, res) => {
   const authed = req.headers.authorization === "Bearer " + SESSION;
   const ip = req.headers['x-real-ip'];
   if (req.method === "GET" && path === "/v1/auth/methods" && market === "global") {
-    return send(200, { account_region: market, registration_version: apiEdition, methods: ip === INTERNATIONAL_IP ? ['google', 'email'] : [] });
+    return send(200, { account_region: market, registration_version: apiEdition, methods: staleGoogleOffer || ip === INTERNATIONAL_IP ? ['google', 'email'] : [] });
   }
   if (req.method === "GET" && path === "/v1/auth/region" && market === "global") {
     discoveries.push({ ip, cookie: req.headers.cookie, authorization: req.headers.authorization });
-    return send(200, { region: ip === RU_IP ? 'ru' : null });
+    return send(200, { region: ip === RU_IP ? 'ru' : ip === INTERNATIONAL_IP ? 'global' : null });
   }
   if (req.method === "POST" && path === "/v1/auth/social/vk") {
     if (body.code === "linked") return send(200, { state: "signed_in", session_token: SESSION, profile: { profile_id: account.profile.profile_id, nickname: account.profile.nickname } });
@@ -546,6 +547,26 @@ if (market === "ru") {
         const attempt = (await context.cookies()).find(c => c.name === "omoba-sign-in-google");
         assert.ok(attempt?.httpOnly);
         assert.equal(JSON.parse(Buffer.from(attempt.value, "base64url")).returnTo, target);
+        // Simulate a stale provider list after the browser switches networks.
+        staleGoogleOffer = true;
+        try {
+          const headers = { "X-Real-IP": RU_IP };
+          const offered = await context.request.get(origin + "/api/auth/methods", { headers });
+          assert.deepEqual((await offered.json()).methods, ["email"]);
+          assert.equal((await context.request.get(origin + start, { headers, maxRedirects: 0 })).status(), 404);
+          const previous = calls.length;
+          const callback = new URL("/api/auth/google/callback", origin);
+          callback.searchParams.set("state", google.searchParams.get("state"));
+          callback.searchParams.set("code", "test-only");
+          const result = await context.request.get(callback.href, { headers, maxRedirects: 0 });
+          assert.equal(result.status(), 302);
+          assert.match(result.headers().location, /regionalSignIn=failed/);
+          assert.ok(calls.slice(previous).some(call => call.path === "/v1/auth/region"));
+          assert.ok(!calls.slice(previous).some(call => call.method === "POST"));
+          assert.ok(!(await context.cookies()).some(c => c.name === attempt.name));
+        } finally {
+          staleGoogleOffer = false;
+        }
       } finally {
         await browser.close();
       }
