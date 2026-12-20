@@ -1,0 +1,8 @@
+.notice { max-width: 760px; margin: auto; padding: 48px clamp(18px, 5vw, 48px) 80px; color: #e4ecfa; background: #0a1222; font: 16px/1.65 system-ui, sans-serif; overflow-wrap: anywhere; }
+.notice header { color: #c6d5ec; }
+.notice h1, .notice h2 { line-height: 1.16; color: white; margin: 16px 0; }
+.notice h1 { font-size: clamp(32px, 6vw, 48px); }
+.notice h2 { font-size: 24px; }
+.notice section { border-top: 1px solid #30415e; margin-top: 28px; padding-top: 12px; }
+.notice p { margin: 14px 0; }
+.notice a { color: #76e9e3; text-decoration: underline; text-underline-offset: 3px; }
