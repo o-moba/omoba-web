@@ -45,7 +45,7 @@ export function DeletionView({ page, siteUrl }: { page: NonNullable<ReturnType<t
           <li>{t('We check that the request comes from the account owner, for example by asking you to confirm a sign-in in the game or on this site.')}</li>
         </ol>
         <h2>{t('What happens next')}</h2>
-        {page.requestOnly ? <p data-deletion-review>{t('Support will review your request and contact you about the next steps. Sending the email does not immediately delete your account.')}</p> : <ul>
+        {page.requestOnly ? <p data-deletion-review>{t('We verify account ownership, process your deletion request within 30 days and confirm completion by email. Sending the email does not immediately delete your account.')}</p> : <ul>
           <li data-deletion-key-refused>{t('As soon as the request is confirmed, the account’s device keys are refused: the game can no longer sign in to the account.')}</li>
           <li data-deletion-deadline>{t('Erasure is completed within 30 days: sign-in sessions and linked accounts are revoked; friends, settings, recovery codes, class builds and feedback texts are deleted; your nickname is replaced with “Deleted player” in the profile and in match history.')}</li>
           <li>{t('Match results stay in anonymised form so that other players’ ratings do not change.')}</li>

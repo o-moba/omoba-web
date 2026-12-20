@@ -508,7 +508,7 @@ if (market === "ru") {
         const page = await context.newPage();
         const before = calls.length;
         await page.goto(origin + "/delete");
-        await page.locator("[data-deletion-review]").waitFor();
+        assert.match(await page.locator("[data-deletion-review]").innerText(), /within 30 days/);
         assert.equal(await page.locator("[data-deletion-contact]").getAttribute("href"), "mailto:wotorimovako@gmail.com");
         assert.match(await page.locator("[data-deletion-safety]").innerText(), /recovery code/);
         assert.equal(await page.locator("[data-deletion-deadline], [data-deletion-key-refused]").count(), 0);

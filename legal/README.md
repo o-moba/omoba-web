@@ -61,3 +61,14 @@ belong in the offer, which store builds never link (LR-67, LR-68).
 (`src/components/deletion.tsx`) that restates the privacy policy's requests section
 (`#requests`). When the counsel-approved policy changes that procedure or its deadline,
 change the page's strings (`src/lib/deletion-translations.ts`) with it.
+
+## Global edition 2
+
+This pair supersedes the standalone international game privacy notice (version 1)
+when activated. Its presence in this tree does not enable accounts. Before rollout,
+confirm the operator's review, the actual publication date, regional processing
+locations, age requirements and the 30-day removal and notification procedure.
+Publish both pages before enabling sign-in. Use the same
+`OMOBA_GLOBAL_LEGAL_VERSION=2` for the Global portal, Account API and native
+release build. Leave the RU configuration unchanged. Never reuse an edition
+number after a published text changes.
