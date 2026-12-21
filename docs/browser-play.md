@@ -167,3 +167,24 @@ The ten butterfly anchors follow the game's mirrored healing pickup layout.
 Their four wing colors are presentation choices for the tour. They do not
 create Hub requirements or alter gameplay. Public Hub activation still
 operates on the reviewed requirement as a whole.
+
+### Live map preview
+
+With a local game package advertising `mapEditor: 1`, open
+`/creators/map` and select **In-game 3D**. The game loads on demand.
+Select a category and tap a placement in the scene to edit it. Choosing a
+target in the inspector also moves the camera. **Shared map** temporarily
+hides local overrides. **Draft** restores them without reloading the frame.
+
+**Try in game** previews an approved model without saving it. **Save to
+draft** keeps it locally. Canceling or changing the target ends the trial.
+Forest presets and wing colors update the private draft directly. The
+preview never submits or publishes a change.
+
+After importing the game and building the portal, check both directions
+with the local test Registry and the compiled WebAssembly client.
+
+```sh
+OMOBA_MAP_TEST_MODEL="$GAME/client/assets/map-props/calyx-lantern.glb" \
+  OMOBA_MAP_EDITOR=1 npm run test:creator-map
+```

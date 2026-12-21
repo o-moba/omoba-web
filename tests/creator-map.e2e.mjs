@@ -79,7 +79,57 @@ try {
   await page.locator("dialog canvas").waitFor();
   await page.locator("dialog .market-model-fallback").waitFor({ state: "hidden" });
   await page.keyboard.press("Escape");
-  await page.locator(".creator-map-library-save").click();
+  if (process.env.OMOBA_MAP_EDITOR) {
+    // Use the packaged game and the validated Calyx reference, never a mocked renderer.
+    assert.ok(process.env.OMOBA_MAP_TEST_MODEL);
+    const stored = () => page.evaluate(() => localStorage.getItem("omoba:creator-map:draft:v1"));
+    const button = name => page.getByRole("button", { name, exact: true });
+    await button("Try in game").click();
+    const iframe = page.locator(".map-game-preview iframe");
+    const game = await (await iframe.elementHandle()).contentFrame();
+    const count = (slot, total) => game.waitForFunction(([slot, total]) =>
+      window.__omobaPractice?.omoba_map_instances(slot) === total, [slot, total]);
+    await game.waitForSelector("#loading[hidden]", { state: "attached", timeout: 60000 });
+    await count(64, 1);
+    assert.equal(await stored(), null);
+    await button("Shared map").click();
+    await count(64, 0);
+    await count(0, 1);
+    await button("Try on").click();
+    await count(64, 1);
+    await button("Cancel").click();
+    await count(64, 0);
+    assert.equal(await stored(), null);
+    await page.locator(".map-view-bar select").selectOption("tree");
+    await button("Jade canopy tree").click();
+    await count(64, map.groups[0].placements.length);
+    const scope = page.locator("#forest-scope");
+    const box = await iframe.boundingBox();
+    const [x, z] = map.groups[0].placements[0].position;
+    const [u, v] = await game.evaluate(([x, z]) => [0, 1].map(axis =>
+      window.__omobaPractice.omoba_map_project(x, 2, z, axis)), [x, z]);
+    await page.touchscreen.tap(box.x + u * box.width, box.y + v * box.height);
+    await page.waitForFunction(key => document.querySelector("#forest-scope").value === key,
+      map.groups[0].placements[0].instanceKey);
+    await button("River pine").click();
+    await game.waitForFunction(() => document.querySelector("#tour-name").textContent === "River Pine");
+    const totals = () => game.evaluate(() => [64, 65].map(i => window.__omobaPractice.omoba_map_instances(i)));
+    assert.deepEqual((await totals()).sort((a,b) => a-b), [1, map.groups[0].placements.length - 1]);
+    await button("Shared map").click();
+    await count(64, 0);
+    await count(65, 0);
+    await button("Draft").click();
+    await button("Use group setting").click();
+    await scope.selectOption({ index: 0 });
+    await button("Reset group").click();
+    await count(64, 0);
+    await page.locator(".map-view-bar select").selectOption("all");
+    await choices.selectOption(target);
+    await button("Map").click();
+    assert.equal(JSON.parse(await stored()).selections.length, 0);
+    console.log("PASS embedded game, unsaved try-on, comparison, picking and scoped reset");
+  }
+  await page.locator(".creator-map-library-save[aria-pressed]").click();
   await page.reload();
   await page.locator('.creator-map-library-save[aria-pressed="true"]').waitFor();
   await choices.selectOption(map.groups[0].requirementId);
