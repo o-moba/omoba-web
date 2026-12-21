@@ -442,8 +442,14 @@ if (market === "ru") {
     assert.equal((await post(origin, "/api/me/supporter/yookassa/checkout", {})).status, 404);
     assert.equal(calls.length, before2, "a YooKassa route reached the Account API in a global build");
   });
-  await run("a global build has no legal pages, sign-in notice or legal links", {}, async ({ origin }) => {
-    for (const path of ["/privacy", "/terms", "/offer", "/delete"]) assert.equal((await get(origin, path)).status, 404, path);
+  await run("global game privacy is readable without activating registration terms", {}, async ({ origin }) => {
+    const privacy = await get(origin, "/privacy");
+    assert.equal(privacy.status, 200);
+    const notice = await privacy.text();
+    assert.match(notice, /Game privacy policy/);
+    assert.match(notice, /id="requests"/);
+    assert.match(notice, /mailto:wotorimovako@gmail.com/);
+    for (const path of ["/terms", "/offer", "/delete"]) assert.equal((await get(origin, path)).status, 404, path);
     for (const path of ["/login", "/workshop", "/connect?code=" + CODE, "/download"]) {
       const html = await (await get(origin, path)).text();
       for (const marker of ["data-legal-notice", "data-legal-links", "data-legal-link", "data-release-source"]) assert.ok(!html.includes(marker), path + " contains " + marker);
