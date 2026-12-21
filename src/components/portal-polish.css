@@ -344,3 +344,28 @@
 
 /* Participation notices explain one player across the whole details panel. */
 .detail-grid .notice { grid-column: 1 / -1; }
+
+.portal-shell .ladder-entry {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: clamp(16px, 3vw, 32px);
+  padding: clamp(20px, 4vw, 40px);
+  background: linear-gradient(110deg, #153c37, #101c29 80%);
+  border: 1px solid #44817875;
+}
+.portal-shell .ladder-mark {
+  display: grid;
+  place-items: center;
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  color: #f7d690;
+  background: #0a2027;
+  border: 1px solid #f7d69070;
+}
+.portal-shell .ladder-entry > div:last-child { flex: 1 1 230px; }
+.portal-shell .ladder-entry h1 { margin: 0; font-size: clamp(24px, 4vw, 36px); }
+.portal-shell .ladder-entry p { color: #c8d8dd; margin: 8px 0 18px; line-height: 1.5; }
+.portal-shell .ladder-placement { display: grid; gap: 8px; }
+.portal-shell .ladder-placement progress { width: min(100%, 340px); accent-color: var(--mint); }

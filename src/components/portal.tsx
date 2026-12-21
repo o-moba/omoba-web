@@ -63,7 +63,7 @@ function ProfileMetrics({p,w}:{p:Profile;w:Words}) {
 }
 function Copy({value,w}:{value:string;w:Words}){const[done,setDone]=useState(false);return <button onClick={()=>navigator.clipboard.writeText(value).then(()=>setDone(true)).catch(()=>setDone(false))}>{done?w.copied:w.copy}</button>;}
 
-function Login({w,onConnected,returnTo}:{w:Words;onConnected:()=>void;returnTo:string}) {
+function Login({w,onConnected,returnTo,leaderboardOnly}:{leaderboardOnly:boolean;w:Words;onConnected:()=>void;returnTo:string}) {
   const { t, locale } = useLocale();
   const c=presentationWords(locale);
   const { features } = useMarket();const params=useSearchParams();const failure=useSigninFailure()(params.get('signin'));
@@ -76,6 +76,13 @@ function Login({w,onConnected,returnTo}:{w:Words;onConnected:()=>void;returnTo:s
   async function start(){setBusy(true);setError(null);try{setPair(await api('auth/pairings','POST',{}));setState('pending');}catch(e){setError(e);}finally{setBusy(false);}}
   // Markets with VK ID (ru): VK, OK and Mail.ru first; game pairing stays the secondary path.
   const pairing=<>{pair?<><div className="pair-code" aria-label={pair.code}>{pair.code.slice(0,4)}—{pair.code.slice(4)}</div><p>{w.pairHelp}</p><p role="status" className="accent">{w.awaiting}</p><time className="muted">{new Date(pair.expires_at).toLocaleTimeString(locale)}</time><div><button onClick={async()=>{try{await api('auth/pairings/cancel','POST',{});setPair(null);setState('cancelled');}catch(e){setError(e);}}}>{w.cancel}</button></div></>:<><p role="status">{state==='denied'?w.denied:['expired','cancelled'].includes(state)?w.expired:''}</p><button className={features.vkSignIn?'':'primary'} disabled={busy} onClick={start}>{w.createPair}</button></>}</>;
+  if (leaderboardOnly) return <Card className="login-card">
+    <span className="eyebrow">{w.leaderboard}</span>
+    <h1>{w.login}</h1>
+    <p>{w.ladderPair}</p>
+    <Status error={error} busy={busy} w={w} retry={start}/>
+    {pairing}
+  </Card>;
   return <div className="portal-login-layout"><section className="portal-login-story"><span className="eyebrow">{c.signIn}</span><h2>{c.signInIntro}</h2><div className="login-benefits"><span><NavIcon href="/me/matches"/>{w.matches}</span><span><NavIcon href="/me/stats"/>{w.stats}</span><span><NavIcon href="/friends"/>{w.friends}</span></div><Link className="button" href="/play">{c.play} <span aria-hidden="true">→</span></Link></section><Card className="login-card"><span className="eyebrow">{t("OMOBA ACCOUNT")}</span>{failure?<p role="alert" className="notice error" data-signin-failure>{failure}</p>:null}
     {params.get('regionalSignIn') === 'failed' ? <p role="alert" className="notice error">{t('Sign-in did not complete. Try again.')}</p> : null}
     {features.vkSignIn?<><h1>{t('Sign in to OMOBA')}</h1><p>{t('New players can create a profile here. If you already play, link your existing profile from the game first.')}</p><RegistrationTerms><VkSignInButtons returnTo={returnTo}/><SignInLegalNotice/><ProgressFollowsVk/><RegionalSignIn returnTo={returnTo}/></RegistrationTerms>
@@ -220,23 +227,50 @@ function Overview({account,w,tz,locale}:{account:Account;w:Words;tz:string;local
 }
 
 /** The top 100 by rating past the newcomer bracket (opted-out players left out), with the caller's own standing first. */
-function LeaderboardView({w,tz,locale,me}:{w:Words;tz:string;locale:string;me:string}){
+function LeaderboardEntry({w, login, retry}: {
+  w: Words;
+  login?: {href: string; label: string};
+  retry?: () => void;
+}) {
+  return <section className="card ladder-entry" data-ladder-entry>
+    <div className="ladder-mark" aria-hidden="true">
+      <svg viewBox="0 0 48 48" width="46" height="46" fill="none" stroke="currentColor" strokeWidth="2">
+        <path d="M14 8h20v8c0 8-5 13-10 13s-10-5-10-13V8Zm0 4H7c0 7 2 11 10 12m17-12h7c0 7-2 11-10 12M24 29v8m-9 3h18"/>
+      </svg>
+    </div>
+    <div>
+      <h1>{w.leaderboard}</h1>
+      <p role="status">{login ? w.ladderSignIn : retry ? w.unavailable : w.ladderUnavailable}</p>
+      {login && <Link className="button primary" href={login.href}>{login.label}</Link>}
+      {retry && <button onClick={retry}>{w.retry}</button>}
+    </div>
+  </section>;
+}
+
+function LeaderboardView({w,tz,locale,me,login,leaderboardOnly}:{leaderboardOnly:boolean;w:Words;tz:string;locale:string;me:string;login:{href:string;label:string}}){
   const c=presentationWords(locale);
   const number=(value:Parameters<typeof formatNumber>[0])=>formatNumber(value,locale);
   const {data,error,busy,refresh}=useData<Leaderboard>('leaderboard?limit=100');
+  if (error instanceof ApiFailure && error.status === 401) return <LeaderboardEntry w={w} login={login}/>;
+  if (error instanceof ApiFailure && (error.status === 404 || error.status >= 500))
+    return <LeaderboardEntry w={w} retry={refresh}/>;
   const total=String(data?.min_rated_matches??20),own=data?.me,played=own?.ranked?.rated_matches??own?.rated_matches??0;
   const rw=rankedWords(locale),matchesLabel=own?.ranked?rw.seasonMatches:w.ratedMatches;
   return <>
-    <div className="page-heading portal-page-heading"><div><span className="eyebrow">{c.career}</span><h1>{w.leaderboard}</h1><p>{fill(own?.ranked?rw.ladderIntro:w.leaderboardIntro,{total})}</p></div><button onClick={refresh}>{w.refresh}</button></div>
+    <div className="page-heading portal-page-heading"><div><span className="eyebrow">{c.career}</span><h1>{w.leaderboard}</h1><p>{fill(own?.ranked?rw.ladderIntro:w.leaderboardIntro,{total})}</p></div><button disabled={busy} onClick={refresh}>{w.refresh}</button></div>
     <Status error={error} busy={busy&&!data} w={w} retry={refresh}/>
     {data&&own?<>
-      <Card className="leaderboard-me" data-leaderboard-me>{!own.listed?<p className="muted"><Link href="/settings">{w.leaderboardHidden}</Link></p>
+      <Card className="leaderboard-me" data-leaderboard-me>{!own.listed?<p className="muted">{leaderboardOnly ? w.ladderUnlisted : <Link href="/settings">{w.leaderboardHidden}</Link>}</p>
         :own.rank!=null?<div className="metrics"><Metric label={w.yourPlace} value={'#'+number(own.rank)} accent/><Metric label={w.rating} value={number(own.rating)}/><Metric label={matchesLabel} value={number(played)}/></div>
-        :played<Number(total)?<p className="muted">{fill(w.leaderboardNewcomer,{n:String(played),total})}</p>
+        :played<Number(total)?<div className="ladder-placement">
+          <strong>{own.ranked ? fill(rw.placement,{n:String(played),total}) : fill(w.leaderboardNewcomer,{n:String(played),total})}</strong>
+          <progress aria-label={matchesLabel} max={Number(total)} value={played}/>
+          <span className="muted">{w.ladderPlacement}</span>
+        </div>
         :<div className="metrics"><Metric label={w.rating} value={number(own.rating)} accent/><Metric label={matchesLabel} value={number(played)}/></div>}{own.ranked?<RankedSeason p={{...own,profile_id:me,nickname:''}}/>:null}</Card>
       <Card className="leaderboard-card">{data.entries.length===0?<Empty text={fill(w.leaderboardEmpty,{total})}/>:<div className="leaderboard-scroll"><table className="leaderboard-table" data-leaderboard>
         <thead><tr><th>{w.rank}</th><th>{w.player}</th><th>{w.rating}</th><th>{matchesLabel}</th><th>{w.winsLosses}</th></tr></thead>
-        <tbody>{data.entries.map(entry=><tr key={entry.profile_id} className={entry.profile_id===me?'mine':''}><td>#{number(entry.rank)}</td><td><Link href={'/players/'+entry.profile_id}>{entry.nickname}</Link> <RankedTag p={entry}/>{entry.profile_id===me?<em className="self-badge">{c.you}</em>:null}</td><td>{number(entry.rating)}</td><td>{number(entry.ranked?.rated_matches??entry.rated_matches)}</td><td><span className="record-wins">{number(entry.ranked?.wins??entry.wins)}</span> / <span className="record-losses">{number(entry.ranked?.losses??entry.losses)}</span></td></tr>)}</tbody>
+        <tbody>{data.entries.map(entry=><tr key={entry.profile_id} className={entry.profile_id===me?'mine':''}><td>#{number(entry.rank)}</td><td>{leaderboardOnly ? entry.nickname : <Link href={'/players/'+entry.profile_id}>{entry.nickname}</Link>} <RankedTag p={entry}/>{entry.profile_id===me?<em className="self-badge">{c.you}</em>:null}</td><td>{number(entry.rating)}</td><td>{number(entry.ranked?.rated_matches??entry.rated_matches)}</td><td><span className="record-wins">{number(entry.ranked?.wins??entry.wins)}</span> / <span className="record-losses">{number(entry.ranked?.losses??entry.losses)}</span></td></tr>)}</tbody>
       </table></div>}</Card>
       {data.data_as_of?<p className="muted stats-asof">{w.asOf} {time(data.data_as_of,tz,locale)}</p>:null}
     </>:null}
@@ -308,7 +342,7 @@ function GameNextStep({ account }: { account: Account }) {
 }
 
 /** `home`: the guest home's data, given only on `/` where the market's landing is this portal (LR-22). */
-export default function Portal({initialAccount,initiallyUnavailable,accountDisabled=false,siteUrl=DEFAULT_SITE_URL,socialTicket:initialTicket=null,home=null}:{initialAccount:Account|null;initiallyUnavailable:boolean;accountDisabled?:boolean;siteUrl?:string;socialTicket?:SocialTicket|null;home?:GuestHomeData|null}){
+export default function Portal({initialAccount,initiallyUnavailable,leaderboardOnly=false,accountDisabled=false,siteUrl=DEFAULT_SITE_URL,socialTicket:initialTicket=null,home=null}:{leaderboardOnly?:boolean;initialAccount:Account|null;initiallyUnavailable:boolean;accountDisabled?:boolean;siteUrl?:string;socialTicket?:SocialTicket|null;home?:GuestHomeData|null}){
   const[account,setAccount]=useState(initialAccount),[unavailable,setUnavailable]=useState(initiallyUnavailable);
   const[socialTicket,setSocialTicket]=useState(initialTicket),[signingOut,setSigningOut]=useState(false);
   const { features, landing, legal, providers, supporterLinks } = useMarket();
@@ -317,10 +351,10 @@ export default function Portal({initialAccount,initiallyUnavailable,accountDisab
   const number=(value:Parameters<typeof formatNumber>[0])=>formatNumber(value,locale);
   const path=usePathname();const router=useRouter();const w=dictionaries[locale],tz=account?.settings.timezone||'UTC';
   const reload=useCallback(async()=>{try{setAccount(await api<Account>('me'));setUnavailable(false);}catch(e){if(e instanceof ApiFailure&&e.status===401){setAccount(null);setUnavailable(false);}else setUnavailable(true);}},[]);
-  const loginParams=useSearchParams();const returnTo=portalReturnTo(loginParams.get('returnTo'),features);
-  const loginHref=portalLoginHref(path==='/login'?returnTo:path+(loginParams.size?'?'+loginParams.toString():''),features);
+  const loginParams=useSearchParams();const returnTo=leaderboardOnly?'/leaderboard':portalReturnTo(loginParams.get('returnTo'),features);
+  const loginHref=portalLoginHref(leaderboardOnly || path==='/login'?returnTo:path+(loginParams.size?'?'+loginParams.toString():''),features);
   // Sign-out also drops an unlinked VK ID ticket (the BFF clears both cookies).
-  const signOut=useCallback(async()=>{setSigningOut(true);try{await api('auth/logout','POST',{});setAccount(null);setSocialTicket(null);router.push('/me');}catch{setUnavailable(true);}finally{setSigningOut(false);}},[router]);
+  const signOut=useCallback(async()=>{setSigningOut(true);try{await api('auth/logout','POST',{});setAccount(null);setSocialTicket(null);router.push(leaderboardOnly?'/leaderboard':'/me');}catch{setUnavailable(true);}finally{setSigningOut(false);}},[router]);
   const signInLabel=features.vkSignIn?t('Sign in'):w.login;
   const connected=useCallback(()=>{void reload();router.push(returnTo);},[reload,router,returnTo]);
   // The account refreshes every 30 s while the tab is visible, and on focus.
@@ -328,16 +362,21 @@ export default function Portal({initialAccount,initiallyUnavailable,accountDisab
   const titles:Record<string,string>={'/me':w.overview,'/me/matches':w.matches,'/me/stats':w.stats,'/leaderboard':w.leaderboard,'/players':w.players,'/friends':w.friends,'/creators':t('Creators'),'/market':t('Market'),'/sponsor':t('Community sculptures'),'/workshop':t('Workshop'),'/supporter':t('Hero'),'/supporters':t('Supporters'),'/devices':t('Devices'),'/settings':w.settings};
   // Only pages this market serves (no Ekza pages in ru/cn, no Supporter pages in cn);
   // the Supporter navigation also follows the one Supporter-links switch (LR-67/LR-68).
-  const nav=portalNav(PORTAL_NAV,features,supporterLinks).map(href=>[href,titles[href]] as const);
+  const nav=portalNav(PORTAL_NAV,features,supporterLinks)
+    .filter(href=>!leaderboardOnly || ['/leaderboard','/creators','/workshop','/market'].includes(href)).map(href=>[href,titles[href]] as const);
   // Where `/` is the market's landing (LR-22) the brand leads there and no other website is linked.
-  const ownLanding=landing.home==='portal',brandHref=ownLanding?'/':'/me';
+  const ownLanding=landing.home==='portal',brandHref=leaderboardOnly?'/leaderboard':ownLanding?'/':'/me';
   const experimental=(href:string)=>href==='/workshop'&&landing.workshop==='experimental'?<em className="nav-tag" data-experimental>{t('experimental')}</em>:null;
   const guestLinks=portalNav(GUEST_LINKS,features);
+  const ladderLogin={href:portalLoginHref('/leaderboard',features),label:signInLabel};
   let content:React.ReactNode;
   if (path === '/' && home && !account) content = <GuestHome home={home} loginHref={portalLoginHref('/me',features)} signInLabel={signInLabel}/>;
   else if (path === '/supporters' && features.supporter) content = <SupportersView accountDisabled={accountDisabled}/>;
   // Hero tiers through YooKassa (RU, LR-67): prices and the offer are readable without sign-in.
   else if (path === '/supporter' && features.supporter && providers.includes('yookassa')) content = <HeroTiersView signedIn={Boolean(account)} accountDisabled={accountDisabled} loginHref={portalLoginHref('/supporter',features)}/>;
+  else if(path==='/leaderboard' && !account && (accountDisabled || !socialTicket))
+    content=<LeaderboardEntry w={w} login={accountDisabled || unavailable ? undefined : ladderLogin}
+      retry={unavailable && !accountDisabled ? () => void reload() : undefined}/>;
   else if (accountDisabled)
     content = (
       <Card className="portal-welcome">
@@ -378,7 +417,7 @@ export default function Portal({initialAccount,initiallyUnavailable,accountDisab
       </Card>
     );
   else if(path==='/connect')content=<ConnectView signedIn={Boolean(account)} currentProfileId={account?.profile.profile_id??null} socialTicket={socialTicket} onAccountChanged={reload}/>;
-  else if(path==='/login')content=<Login w={w} onConnected={connected} returnTo={returnTo}/>;
+  else if(path==='/login')content=<Login leaderboardOnly={leaderboardOnly} w={w} onConnected={connected} returnTo={returnTo}/>;
   // A confirmed but unlinked VK ID: finish registration in the game (public pages stay as they are).
   else if(!account&&socialTicket&&path!=='/download'&&!path.startsWith('/players/'))content=<RegistrationView ticket={socialTicket} busy={signingOut} onSignOut={()=>void signOut()}><Downloads w={w}/></RegistrationView>;
   else if(path==='/download')content=<Downloads w={w}/>;
@@ -387,7 +426,7 @@ export default function Portal({initialAccount,initiallyUnavailable,accountDisab
   else if(path==='/me/matches')content=<HistoryView w={w} tz={tz} locale={locale}/>;
   else if(path.startsWith('/matches/'))content=<MatchView id={path.split('/')[2]} me={account.profile.profile_id} w={w} tz={tz} locale={locale}/>;
   else if(path==='/me/stats')content=<StatsView account={account} w={w} tz={tz} locale={locale}/>;
-  else if(path==='/leaderboard')content=<LeaderboardView w={w} tz={tz} locale={locale} me={account.profile.profile_id}/>;
+  else if(path==='/leaderboard')content=<LeaderboardView leaderboardOnly={leaderboardOnly} key={account.profile.profile_id} login={ladderLogin} w={w} tz={tz} locale={locale} me={account.profile.profile_id}/>;
   else if(path==='/friends')content=<FriendsView w={w}/>;
   else if(path==='/players')content=<PlayersView w={w} me={account.profile.profile_id}/>;
   else if(path==='/supporter'&&features.supporter)content=<SupporterView locale={locale} nickname={account.profile.nickname}/>;
@@ -395,5 +434,5 @@ export default function Portal({initialAccount,initiallyUnavailable,accountDisab
   else if(path==='/settings')content=<SettingsView account={account} w={w} update={()=>void reload()}/>;
   else if(path==='/'||path==='/me')content=<>{path==='/me'&&account.profile.matches_played===0&&account.profile.progression_xp==='0'?<GameNextStep account={account}/>:null}<Overview account={account} w={w} tz={tz} locale={locale}/></>;
   else content=<Card><Empty text={w.private}/></Card>;
-  return <div className="shell portal-shell"><aside className="sidebar"><Link href={brandHref} className="brand"><Brand section={t("Player portal")} /></Link><Link className="button primary sidebar-play" href="/play"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="currentColor"><path d="m8 4 13 8-13 8Z"/></svg>{c.play}</Link><nav aria-label={t("Main")}>{nav.map(([href,title])=><Link key={href} href={href} className={(path===href||(href==='/me/matches'&&path.startsWith('/matches/'))?'active ':'')+(['/devices','/settings'].includes(href)?'nav-utility':'')} aria-current={path===href?'page':undefined}><NavIcon href={href}/>{title}{experimental(href)}</Link>)}</nav><div className="sidebar-bottom">{ownLanding?null:<a className="button" href={siteUrl}>{t('OMOBA website')} ↗</a>}<Link className="button" href="/download">{w.download} ↗</Link><small>{t("OPEN SOURCE · OPEN MOBA")}</small></div></aside><div className="workspace"><header className="topbar"><Link href={brandHref} className="portal-mobile-brand" aria-label={t("OMOBA player portal")}><Brand section={t("Player portal")} /></Link><span className="beta">BETA</span><span className="muted topbar-location">{titles[path]||w.account}</span><div className="grow"/><LanguageSelector /><Link className="button topbar-play" href="/play">{c.play} <span aria-hidden="true">↗</span></Link>{account?<><Link className="account-link" href="/me">{account.profile.nickname}</Link><button disabled={signingOut} onClick={()=>void signOut()}>{w.logout}</button></>:accountDisabled?<span className="muted">{t('Guest prototype')}</span>:socialTicket?<button disabled={signingOut} onClick={()=>void signOut()}>{w.logout}</button>:<Link href={loginHref}>{signInLabel}</Link>}</header><main>{unavailable&&!accountDisabled?<div role="alert" className="notice error">{w.unavailable} <button onClick={()=>void reload()}>{w.retry}</button></div>:null}{account?<RankedChangeNotice p={account.profile}/>:null}{content}</main><footer>{ownLanding?<Link href="/">OMOBA</Link>:<a href={siteUrl}>OMOBA · {t('Website')} ↗</a>}<LegalLinks/><a className="portal-credits" href="/art/portal/LICENSES.md">{c.credits}</a>{legal.ageRating?<span className="age-sign" title={t('Age rating')} aria-label={t('Age rating')+' '+legal.ageRating} data-age-rating>{legal.ageRating}</span>:null}<span>2026</span></footer></div><nav className="mobile-nav" aria-label={t("Mobile")}>{nav.filter(([p])=>mobileNav(features,landing,supporterLinks).includes(p)).map(([href,title])=><Link href={href} key={href} className={path===href?'active':''}><NavIcon href={href}/>{title}</Link>)}</nav></div>;
+  return <div className="shell portal-shell"><aside className="sidebar"><Link href={brandHref} className="brand"><Brand section={t("Player portal")} /></Link><Link className="button primary sidebar-play" href="/play"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="currentColor"><path d="m8 4 13 8-13 8Z"/></svg>{c.play}</Link><nav aria-label={t("Main")}>{nav.map(([href,title])=><Link key={href} href={href} className={(path===href||(href==='/me/matches'&&path.startsWith('/matches/'))?'active ':'')+(['/devices','/settings'].includes(href)?'nav-utility':'')} aria-current={path===href?'page':undefined}><NavIcon href={href}/>{title}{experimental(href)}</Link>)}</nav><div className="sidebar-bottom">{ownLanding?null:<a className="button" href={siteUrl}>{t('OMOBA website')} ↗</a>}<Link className="button" href="/download">{w.download} ↗</Link><small>{t("OPEN SOURCE · OPEN MOBA")}</small></div></aside><div className="workspace"><header className="topbar"><Link href={brandHref} className="portal-mobile-brand" aria-label={t("OMOBA player portal")}><Brand section={t("Player portal")} /></Link><span className="beta">BETA</span><span className="muted topbar-location">{titles[path]||w.account}</span><div className="grow"/><LanguageSelector /><Link className="button topbar-play" href="/play">{c.play} <span aria-hidden="true">↗</span></Link>{account?<><Link className="account-link" href={leaderboardOnly?"/leaderboard":"/me"}>{account.profile.nickname}</Link><button disabled={signingOut} onClick={()=>void signOut()}>{w.logout}</button></>:accountDisabled?<span className="muted">{t('Guest prototype')}</span>:socialTicket?<button disabled={signingOut} onClick={()=>void signOut()}>{w.logout}</button>:<Link href={loginHref}>{signInLabel}</Link>}</header><main>{unavailable&&!accountDisabled&&(path!=='/leaderboard'||account)?<div role="alert" className="notice error">{w.unavailable} <button onClick={()=>void reload()}>{w.retry}</button></div>:null}{account?<RankedChangeNotice p={account.profile}/>:null}{content}</main><footer>{ownLanding?<Link href="/">OMOBA</Link>:<a href={siteUrl}>OMOBA · {t('Website')} ↗</a>}<LegalLinks/><a className="portal-credits" href="/art/portal/LICENSES.md">{c.credits}</a>{legal.ageRating?<span className="age-sign" title={t('Age rating')} aria-label={t('Age rating')+' '+legal.ageRating} data-age-rating>{legal.ageRating}</span>:null}<span>2026</span></footer></div><nav className="mobile-nav" aria-label={t("Mobile")}>{nav.filter(([p])=>leaderboardOnly || mobileNav(features,landing,supporterLinks).includes(p)).map(([href,title])=><Link href={href} key={href} className={path===href?'active':''}><NavIcon href={href}/>{title}</Link>)}</nav></div>;
 }
