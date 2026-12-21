@@ -15,6 +15,8 @@ const sha256 = createHash("sha256").update(glb).digest("hex");
 const target = map.targets[0].requirementId;
 const model = { name: "Lantern fixture", license: "Test only", credit: "Fixture",
   sha256, sizeBytes: glb.length, active: true };
+const artist = "909f4849-de88-4bf7-8b03-123456789012";
+let corrupt = false;
 let revoked = false;
 let geometryId = map.geometryId;
 let reads = 0;
@@ -27,6 +29,8 @@ const registry = createServer((req, res) => {
   };
   if (url.pathname === api) return reply({ schemaVersion: 1, revision: 4, geometryId,
     baseProfile: "verdant_default", bindings: revoked ? [] : [{ ...model, requirementId: target }] });
+  if (url.pathname === api + "/credits") return reply({ schemaVersion: 1,
+    items: [{ requirementId: target, assetId: artist, sha256, author: "river", description: "A <light> in the garden" }] });
   if (url.pathname === api + "/library") {
     reads++;
     return reply({ schemaVersion: 1, nextOffset: null,
@@ -34,7 +38,7 @@ const registry = createServer((req, res) => {
   }
   if (url.pathname === "/v1/studio/assets/" + sha256 + "/rendition") {
     res.writeHead(200, { "Content-Type": "model/gltf-binary", "Access-Control-Allow-Origin": "*" });
-    return res.end(glb);
+    return res.end(corrupt ? Buffer.alloc(glb.length) : glb);
   }
   res.writeHead(404).end();
 });
@@ -60,6 +64,8 @@ try {
   const page = await browser.newPage({ locale: "en-US", viewport: { width: 852, height: 393 }, hasTouch: true });
   const errors = [];
   page.on("pageerror", error => errors.push(error.message));
+  page.on("console", msg => { if (["error","warning"].includes(msg.type())) console.log(msg.text().slice(0,300)); });
+  page.on("pageerror", e => console.error(e.message));
   await page.goto(origin + "/creators/map");
   const choices = page.locator("#creator-map-object");
   assert.equal(await choices.locator("option").count(), 40);
@@ -88,6 +94,45 @@ try {
   await page.getByText("The draft model is no longer available", { exact: false }).waitFor();
   await page.getByRole("button", { name: "Remove draft choice" }).click();
   await page.locator(".creator-map-draft").waitFor({ state: "detached" });
+  const uploads = new URL(await page.locator(".creator-map-uploads").getAttribute("href"));
+  assert.equal(uploads.searchParams.get("view"), "uploads");
+  assert.equal(uploads.searchParams.get("requirement"), target);
+  if (process.env.OMOBA_MAP_EXPLORER_SCREEN) {
+    assert.ok(process.env.OMOBA_MAP_TEST_MODEL, "Use the Calyx reference for the compiled explorer");
+    await page.locator(".creator-map-tour").click();
+    await page.waitForSelector("#tour-sites");
+    await page.waitForSelector("#loading[hidden]", { state: "attached", timeout: 60000 });
+    assert.equal(await page.locator("#tour-sites option").count(), 40);
+    const count = () => page.evaluate(() => window.__omobaPractice.omoba_map_instances(0));
+    assert.equal(await count(), 0);
+    revoked = false;
+    const profile = page.locator("#tour-profile");
+    await profile.waitFor({ timeout: 55000 });
+    assert.equal(await count(), 1);
+    assert.equal(await profile.getAttribute("href"), registryOrigin + "/authors/" + artist);
+    assert.equal(await page.locator("#tour-description").textContent(), "A <light> in the garden");
+    await page.screenshot({ path: process.env.OMOBA_MAP_EXPLORER_SCREEN });
+    await page.locator("#tour-sites").selectOption("21");
+    await page.locator("#tour-count").click();
+    assert.match(await page.locator("#tour-count").textContent(), /^2 /);
+    await page.locator("#tour-sites").selectOption("0");
+    const refresh = () => page.evaluate(() => document.dispatchEvent(new Event("visibilitychange")));
+    revoked = true;
+    await refresh();
+    await profile.waitFor({state:"hidden"});
+    await page.waitForFunction(() => window.__omobaPractice.omoba_map_instances(0) === 0);
+    corrupt = true;
+    revoked = false;
+    const download = page.waitForResponse(r => r.url().endsWith("/rendition"));
+    await refresh();
+    await (await download).finished();
+    await delay(1000);
+    assert.equal(await count(), 0);
+    assert.equal(await profile.getAttribute("href"), null);
+    await page.locator("#tour-editor").click();
+    await page.locator("#creator-map-object").waitFor();
+    console.log("PASS compiled tour, scheduled activation, credits, revocation and tampered bytes");
+  }
   geometryId = "incompatible";
   await page.reload();
   await page.getByText("The model registry is currently unavailable.").waitFor();

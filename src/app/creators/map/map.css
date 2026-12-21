@@ -147,3 +147,21 @@
 .creator-map-draft { margin-top: 12px; justify-content: space-between; }
 .creator-map-draft p, .creator-map-draft .creator-map-refresh { margin: 4px 0 0; }
 @media (max-width: 720px) { .creator-map-layout { grid-template-columns: minmax(0, 1fr); } }
+
+.creator-map-page .creator-map-tour,
+.creator-map-page .creator-map-uploads {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 16px;
+  border-radius: 10px;
+  font-weight: 650;
+  text-decoration: none;
+  border: 1px solid #659a88;
+  color: #adedd4;
+  margin-bottom: 10px;
+}
+.creator-map-page .creator-map-submit { width: 100%; border-radius: 10px; padding: 12px 16px; }
+.creator-map-page .creator-map-tour { color: #112926; background: #a6e9cc; }
+.creator-map-page .creator-map-tour:hover,
+.creator-map-page .creator-map-uploads:hover { box-shadow: 0 0 0 2px #a6e9cc; }

@@ -17,6 +17,7 @@ export function BrowserPlay({displayName, socialName, accountDisabled, accountUn
 }) {
   const {locale} = useLocale(), w = playCopy(locale), {features} = useMarket();
   const [phase,setPhase] = useState<Phase>('idle'), [attempt,setAttempt] = useState(0);
+  const entry = features.ekza ? BROWSER_GAME_ENTRY + "?map=live" : BROWSER_GAME_ENTRY;
   const [touch,setTouch] = useState<boolean|null>(null);
   useEffect(()=>{
     setTouch(navigator.maxTouchPoints > 0 || window.matchMedia('(pointer: coarse)').matches);
@@ -57,7 +58,7 @@ export function BrowserPlay({displayName, socialName, accountDisabled, accountUn
       if (controller.signal.aborted) return;
       // A top-level document gives Safari the game's own installation scope.
       if (touch) {
-        window.location.assign(BROWSER_GAME_ENTRY);
+        window.location.assign(entry);
         return;
       }
       setAttempt(value=>value+1); setPhase('loading');
@@ -87,7 +88,7 @@ export function BrowserPlay({displayName, socialName, accountDisabled, accountUn
       <div className="play-layout">
         <section className="play-arena-card" aria-label={w.frame}>
           <div className={'play-arena '+(active?'play-arena-active':'')} ref={arena} aria-busy={phase==='checking'||phase==='loading'}>
-            {active?<iframe key={attempt} ref={frame} src={BROWSER_GAME_ENTRY} title={w.frame}
+            {active?<iframe key={attempt} ref={frame} src={entry} title={w.frame}
               allow="fullscreen; gamepad" sandbox="allow-scripts allow-same-origin allow-pointer-lock" allowFullScreen
               onError={()=>setPhase('failed')}/>:<div className="play-arena-cover">
               <div className="play-cover-emblem"><img src="/brand/omoba-logo.png" width="144" height="144" alt=""/></div>

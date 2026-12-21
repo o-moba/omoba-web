@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { type MouseEvent, useEffect, useRef, useState, useTransition } from "react";
+import { BROWSER_GAME_MANIFEST, validBrowserGameManifest } from "@/lib/browser-game.mjs";
 import { Brand } from "@/components/brand";
 import { LanguageSelector, useLocale } from "@/components/locale-provider";
 import MapModelLibrary from "@/components/map-model-library";
@@ -95,6 +96,17 @@ export default function CreatorMap({ visuals, studio }: {
   const [pending, startTransition] = useTransition();
   const [libraryVersion, refreshLibrary] = useState(0);
   const [draft, setDraft] = useState<MapDraft>({});
+  const [tourReady, setTourReady] = useState(false);
+  useEffect(() => {
+    const controller = new AbortController();
+    fetch(BROWSER_GAME_MANIFEST, { cache: "no-store", credentials: "omit", signal: controller.signal })
+      .then(response => response.ok ? response.json() : null)
+      .then(info => {
+        if (!controller.signal.aborted) setTourReady(info?.mapExplorer === 1 && validBrowserGameManifest(info));
+      })
+      .catch(() => {});
+    return () => controller.abort();
+  }, []);
   const [stored, setStored] = useState(true);
   const router = useRouter();
   const targets = map.targets.filter(target => kind === "all" || target.kind === kind);
@@ -105,6 +117,13 @@ export default function CreatorMap({ visuals, studio }: {
   const published = visuals?.find(visual => visual.requirementId === selected.requirementId);
   const draftSize = Object.keys(draft).length;
   useEffect(() => {
+    const params = new URLSearchParams(location.search);
+    const focus = params.get("target");
+    if (focus && [...map.targets, ...map.groups].some(t => t.requirementId === focus)) {
+      setSelectedId(focus);
+      const group = map.groups.find(g => g.requirementId === focus);
+      setPickedPlacement(group?.placements.find(p => p.instanceKey === params.get("instance")) ?? null);
+    }
     try { setDraft(parseMapDraft(localStorage.getItem(MAP_DRAFT_KEY))); }
     catch { setStored(false); }
     function sync(event: StorageEvent) {
@@ -193,6 +212,10 @@ export default function CreatorMap({ visuals, studio }: {
       view: "new", kind: "map_prop", project: "omoba", requirement: selected.requirementId,
     }).toString();
   }
+  const uploads = submission && new URL(submission.href);
+  uploads?.searchParams.set("view", "uploads");
+  const tour = new URLSearchParams({ mode: "explore", target: selected.requirementId, lang: ru ? "ru" : "en" });
+  if (pickedPlacement) tour.set("instance", pickedPlacement.instanceKey);
   const [sculptureX, sculptureY] = mapPoint(map.sculptureSlot);
   return (
     <div className="creator-page creator-map-page" lang={locale === "zh" ? "zh-CN" : locale}>
@@ -304,9 +327,18 @@ export default function CreatorMap({ visuals, studio }: {
             </a>
             <p>{ru ? "Самодостаточный GLB до 8 МиБ, с цветом материалов или вершин. Укажите автора и лицензию." :
               "Use a self-contained GLB up to 8 MiB with material or vertex colors. Include credit and a license."}</p>
+            {tourReady && <a className="creator-map-tour" href={"/game/index.html?" + tour}>
+              {ru ? "Открыть это место в 3D" : "Explore this spot in 3D"} <span aria-hidden="true">↗</span>
+            </a>}
+            {visuals !== null && uploads && <a className="creator-map-uploads" href={uploads.href}>
+              {ru ? "Выбрать из моих моделей в Hub" : "Choose from my Hub uploads"}
+            </a>}
             {visuals !== null && (submission ? <a className="creator-map-submit" href={submission.href}>
               {ru ? "Предложить модель в Ekza Hub" : "Propose a model in Ekza Hub"}
             </a> : <p>{ru ? "Ekza Hub сейчас недоступен." : "Ekza Hub is currently unavailable."}</p>)}
+            {visuals !== null && submission && <p>{ru
+              ? "В Hub выберите модель, подготовьте версию для OMOBA и отправьте её на проверку. После одобрения владелец игры выбирает версию для общей карты."
+              : "In Hub, prepare a version for OMOBA and submit it for review. Once approved, the game owner chooses which version goes live."}</p>}
             <button type="button" className="creator-map-refresh" disabled={pending}
               onClick={() => {
                 refreshLibrary(version => version + 1);

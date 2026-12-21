@@ -79,3 +79,70 @@ load test, completed browser match or online/ranked browser game was accepted.
 Online browser play needs a reviewed browser transport/admission bridge to the
 UDP lobby/workers, account-bound admission and reconnection proof, and an
 authorized server rollout. The local package does not claim to provide them.
+
+## Verdant explorer acceptance
+
+The Global editor at `/creators/map` enables the 3D link only for packages
+advertising `mapExplorer: 1`. The editor passes a requirement and optional
+instance, never a user-controlled asset URL. The selected model can be
+submitted through My uploads in Hub. Hub holds the creator session. The
+portal does not receive a Hub token or write to the Registry.
+
+Global practice adds `?map=live` to the game entry. The same-origin scene
+endpoint is gated by the Ekza market feature and returns no-store responses.
+It reads approved bindings independently from credits. Missing credits omit
+the artist link. They cannot promote a model. Only the game owner can activate
+a reviewed model. To undo a selection the owner restores the default or
+chooses an earlier eligible submission. The separate 24-hour sculpture
+request has its own lifecycle.
+
+### Local linked check
+
+Use current game, Registry and portal release candidates with dependencies
+installed. Use disposable loopback services only. Set GAME to the absolute
+game source directory in each relevant shell. Build the game with
+`bash scripts/build-web.sh` from that directory. Start these processes
+in separate shells and stop them after the test.
+
+From the Registry root, with PostgreSQL binaries in PG_BINDIR, run
+
+```sh
+backend/.venv/bin/python tools/check_map_placement_http.py \
+  --model "$GAME/client/assets/map-props/calyx-lantern.glb" \
+  --serve-port 30881 --studio-web-url http://127.0.0.1:30882
+```
+
+From Registry web, run
+
+```sh
+npm run build
+HOST=127.0.0.1 PORT=30882 EKZA_STUDIO_WEB_ORIGIN= \
+  EKZA_STUDIO_API_URL=http://127.0.0.1:30881/v1/studio npm start
+```
+
+From the portal, run
+
+```sh
+npm run game:import -- "$GAME/builds/browser-practice"
+npm run game:check
+npm run build
+PORT=30883 OMOBA_MARKET=global OMOBA_FEATURE_EKZA=on \
+  OMOBA_PORTAL_ORIGIN=http://127.0.0.1:30883 OMOBA_ACCOUNT_MODE=disabled \
+  OMOBA_ALLOW_INSECURE_LOCAL=1 OMOBA_REGISTRY_URL=http://127.0.0.1:30881 \
+  OMOBA_STUDIO_URL=http://127.0.0.1:30882 node scripts/start.mjs
+```
+
+In a second portal shell with Chrome installed, run
+
+```sh
+node tests/creator-map-linked.e2e.mjs
+OMOBA_MAP_TEST_MODEL="$GAME/client/assets/map-props/calyx-lantern.glb" \
+  OMOBA_MAP_EXPLORER_SCREEN=/tmp/verdant-tour.png npm run test:creator-map
+```
+
+The first test uses fixture identities, in-memory storage, real HTTP handlers,
+workers and a temporary PostgreSQL database. It withdraws and resubmits the
+fixture through Hub, approves and activates via the project API, and checks
+both tour and practice on visibility refresh. The second test uses a mock
+Registry to exercise the real 30-second timer and reject tampered model bytes.
+Neither test covers hosted authentication, CDN caching or a physical device.
