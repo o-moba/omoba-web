@@ -225,7 +225,7 @@ test('every document of every market exists, parses and carries the version the 
       assert.ok([...Object.values(LEGAL_PAGES), '/supporter'].includes(link[1]), key + ' links ' + link[1]);
   }
   // Only versioned folders of known markets (and the format guide) live under legal/.
-  assert.deepEqual((await readdir(new URL('legal/', root))).sort(), ['README.md', 'ru']);
+  assert.deepEqual((await readdir(new URL('legal/', root))).sort(), ['README.md', 'global', 'ru']);
 });
 
 /** Every category of data the RU services process → the words the privacy policy must contain. */
@@ -303,4 +303,23 @@ test('legal code reads market values only through the accessors (LR-68)', async 
   for (const file of ['src/lib/legal.mjs', 'src/components/legal.tsx', 'src/components/legal-page.tsx', 'src/components/deletion.tsx', 'src/app/delete/page.tsx'])
     // No market comparisons or hosts: values come from marketLegal / the market context.
     assert.doesNotMatch(await read(file), /market\s*[!=]==?|['"](global|cn)['"]|omoba\.ru|MARKET_LEGAL|marketName\(/, file);
+});
+
+test('Global edition 2 has matching documents and a stable deletion destination', async () => {
+  const env = { OMOBA_MARKET: 'global', OMOBA_GLOBAL_LEGAL_VERSION: '2' };
+  const edition = marketLegal('global', env);
+  assert.equal(marketLegal('global', {}).version, null);
+  for (const name of ['terms', 'privacy']) {
+    const file = legalDocumentFile('global', edition, name);
+    const source = await read(LEGAL_DIR + '/' + file);
+    const { meta, blocks } = parseLegalDocument(source);
+    assert.equal(meta.version, '2');
+    assert.equal(meta.status, 'final');
+    assert.equal(meta.effective, '2026-12-21');
+    assert.ok(!source.includes('{{'));
+    assert.ok(source.includes(edition.supportEmail));
+    assert.ok(source.includes('within 30 days'));
+    assert.ok(source.includes('](/delete)'));
+    if (name === 'privacy') assert.ok(blocks.some(b => b.id === 'requests'));
+  }
 });

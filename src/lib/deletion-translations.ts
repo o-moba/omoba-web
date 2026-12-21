@@ -38,9 +38,9 @@ export const deletionTranslations: Record<string, { ru: string; zh: string }> = 
     ru: 'Никогда не отправляйте по почте пароль, код входа, код восстановления или ключ устройства.',
     zh: '请勿通过电子邮件发送密码、登录验证码、恢复码或设备密钥。',
   },
-  'Support will review your request and contact you about the next steps. Sending the email does not immediately delete your account.': {
-    ru: 'Поддержка рассмотрит запрос и свяжется с вами. Отправка письма не удаляет аккаунт автоматически.',
-    zh: '客服将审核您的请求并联系您说明后续步骤。发送邮件不会立即删除账号。',
+  'We verify account ownership, process your deletion request within 30 days and confirm completion by email. Sending the email does not immediately delete your account.': {
+    ru: 'Мы проверим, что аккаунт принадлежит вам, выполним запрос на удаление в течение 30 дней и подтвердим это по почте. Отправка письма не удаляет аккаунт автоматически.',
+    zh: '我们会核实账号归属，在 30 天内处理删除请求，并通过电子邮件确认完成。发送邮件不会立即删除账号。',
   },
   'What happens next': { ru: 'Что происходит дальше', zh: '接下来会发生什么' },
   'As soon as the request is confirmed, the account’s device keys are refused: the game can no longer sign in to the account.': {
