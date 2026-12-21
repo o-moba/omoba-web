@@ -14,6 +14,7 @@
     "test:app-loop": "node tests/app-loop.e2e.mjs",
     "test:load": "node tests/load.mjs",
     "catalog:import": "node scripts/import-asset-catalog.mjs",
+    "test:creator-map": "node tests/creator-map.e2e.mjs",
     "test:creators": "node tests/creators.e2e.mjs",
     "catalog:check": "node scripts/import-asset-catalog.mjs --check",
     "workshop:import": "node scripts/import-workshop.mjs",
