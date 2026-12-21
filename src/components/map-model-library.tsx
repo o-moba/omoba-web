@@ -13,10 +13,11 @@ function ModelCover({ model }: { model: MapLibraryModel }) {
   </span>;
 }
 
-export default function MapModelLibrary({ requirement, ru, saved, onSave }: {
+export default function MapModelLibrary({ requirement, ru, saved, onSave, onTry }: {
   requirement: string;
   ru: boolean;
   saved: string | undefined;
+  onTry?: (model: MapLibraryModel) => void;
   onSave: (sha: string | null) => void;
 }) {
   const [offset, setOffset] = useState(0);
@@ -74,6 +75,8 @@ export default function MapModelLibrary({ requirement, ru, saved, onSave }: {
           {model.credit && <span>{model.credit}</span>}
           {model.license && <span>{model.license}</span>}
         </div>
+        {onTry && <button className="creator-map-library-save map-try" type="button"
+          onClick={() => onTry(model)}>{ru ? "Примерить в игре" : "Try in game"}</button>}
         <button className="creator-map-library-save" type="button" aria-pressed={model.sha256 === saved}
           aria-label={ru ? `Выбрать для черновика — ${model.name}` : `Choose ${model.name} for the draft`}
           onClick={() => onSave(model.sha256)}>

@@ -79,3 +79,112 @@ load test, completed browser match or online/ranked browser game was accepted.
 Online browser play needs a reviewed browser transport/admission bridge to the
 UDP lobby/workers, account-bound admission and reconnection proof, and an
 authorized server rollout. The local package does not claim to provide them.
+
+## Verdant explorer acceptance
+
+The Global editor at `/creators/map` enables the 3D link only for packages
+advertising `mapExplorer: 1`. The editor passes a requirement and optional
+instance, never a user-controlled asset URL. The selected model can be
+submitted through My uploads in Hub. Hub holds the creator session. The
+portal does not receive a Hub token or write to the Registry.
+
+Global practice adds `?map=live` to the game entry. The same-origin scene
+endpoint is gated by the Ekza market feature and returns no-store responses.
+It reads approved bindings independently from credits. Missing credits omit
+the artist link. They cannot promote a model. Only the game owner can activate
+a reviewed model. To undo a selection the owner restores the default or
+chooses an earlier eligible submission. The separate 24-hour sculpture
+request has its own lifecycle.
+
+### Local linked check
+
+Use current game, Registry and portal release candidates with dependencies
+installed. Use disposable loopback services only. Set GAME to the absolute
+game source directory in each relevant shell. Build the game with
+`bash scripts/build-web.sh` from that directory. Start these processes
+in separate shells and stop them after the test.
+
+From the Registry root, with PostgreSQL binaries in PG_BINDIR, run
+
+```sh
+backend/.venv/bin/python tools/check_map_placement_http.py \
+  --model "$GAME/client/assets/map-props/calyx-lantern.glb" \
+  --serve-port 30881 --studio-web-url http://127.0.0.1:30882
+```
+
+From Registry web, run
+
+```sh
+npm run build
+HOST=127.0.0.1 PORT=30882 EKZA_STUDIO_WEB_ORIGIN= \
+  EKZA_STUDIO_API_URL=http://127.0.0.1:30881/v1/studio npm start
+```
+
+From the portal, run
+
+```sh
+npm run game:import -- "$GAME/builds/browser-practice"
+npm run game:check
+npm run build
+PORT=30883 OMOBA_MARKET=global OMOBA_FEATURE_EKZA=on \
+  OMOBA_PORTAL_ORIGIN=http://127.0.0.1:30883 OMOBA_ACCOUNT_MODE=disabled \
+  OMOBA_ALLOW_INSECURE_LOCAL=1 OMOBA_REGISTRY_URL=http://127.0.0.1:30881 \
+  OMOBA_STUDIO_URL=http://127.0.0.1:30882 node scripts/start.mjs
+```
+
+In a second portal shell with Chrome installed, run
+
+```sh
+node tests/creator-map-linked.e2e.mjs
+OMOBA_MAP_TEST_MODEL="$GAME/client/assets/map-props/calyx-lantern.glb" \
+  OMOBA_MAP_EXPLORER_SCREEN=/tmp/verdant-tour.png npm run test:creator-map
+```
+
+The first test uses fixture identities, in-memory storage, real HTTP handlers,
+workers and a temporary PostgreSQL database. It withdraws and resubmits the
+fixture through Hub, approves and activates via the project API, and checks
+both tour and practice on visibility refresh. The second test uses a mock
+Registry to exercise the real 30-second timer and reject tampered model bytes.
+Neither test covers hosted authentication, CDN caching or a physical device.
+
+### Forest drafts
+
+Filter by object category and select a point on the map or from the scope
+selector. The whole group is a fallback. A point choice overrides the group,
+and removing that choice restores inheritance. Drafts with per-point choices
+or built-in variants export as schema 2. Plain group-only model hashes retain
+schema 1. The editor validates point ownership, category and geometry on import
+from local storage. Downloaded JSON is a portable record, not a publication.
+
+Packages with `mapDraft: 1` can preview the local draft in the 3D tour. A
+normal tour and practice ignore local drafts. The preview resolves saved
+digests against the approved library again, with a limit of 16 distinct
+target/digest pairs and eight pages per target. It also accepts built-in
+variants of the same category. The engine checks fit per instance. An
+incompatible model leaves the original visible.
+
+The ten butterfly anchors follow the game's mirrored healing pickup layout.
+Their four wing colors are presentation choices for the tour. They do not
+create Hub requirements or alter gameplay. Public Hub activation still
+operates on the reviewed requirement as a whole.
+
+### Live map preview
+
+With a local game package advertising `mapEditor: 1`, open
+`/creators/map` and select **In-game 3D**. The game loads on demand.
+Select a category and tap a placement in the scene to edit it. Choosing a
+target in the inspector also moves the camera. **Shared map** temporarily
+hides local overrides. **Draft** restores them without reloading the frame.
+
+**Try in game** previews an approved model without saving it. **Save to
+draft** keeps it locally. Canceling or changing the target ends the trial.
+Forest presets and wing colors update the private draft directly. The
+preview never submits or publishes a change.
+
+After importing the game and building the portal, check both directions
+with the local test Registry and the compiled WebAssembly client.
+
+```sh
+OMOBA_MAP_TEST_MODEL="$GAME/client/assets/map-props/calyx-lantern.glb" \
+  OMOBA_MAP_EDITOR=1 npm run test:creator-map
+```

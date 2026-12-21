@@ -3,20 +3,22 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { type MouseEvent, useEffect, useRef, useState, useTransition } from "react";
+import { BROWSER_GAME_MANIFEST, validBrowserGameManifest } from "@/lib/browser-game.mjs";
 import { Brand } from "@/components/brand";
 import { LanguageSelector, useLocale } from "@/components/locale-provider";
+import MapGamePreview from "@/components/map-game-preview";
 import MapModelLibrary from "@/components/map-model-library";
-import { MAP_DRAFT_KEY, draftDocument, parseMapDraft, type MapDraft } from "@/lib/creator-map-models";
+import { forestGroups, isModelHash, wingColors, MAP_DRAFT_KEY, draftDocument, parseMapDraft, type MapDraft } from "@/lib/creator-map-models";
 import map from "@/lib/verdant-creator-map.json";
 
 export type PublishedVisual = { requirementId: string; name: string; credit: string; license: string };
 type Target = (typeof map.targets)[number];
-type Group = (typeof map.groups)[number];
+type Group = (typeof forestGroups)[number];
 type Placement = Group["placements"][number];
-type Kind = "all" | "tree" | "vegetation" | "rock" | "decoration" | "tower" | "nexus";
+type Kind = "butterfly" | "all" | "tree" | "vegetation" | "rock" | "decoration" | "tower" | "nexus";
 const REFERENCE_REVISION = "dec1e52f98e527604af76668128b5beb9d837919";
 const groupColors: Record<string, string> = {
-  tree: "#a9e07e", vegetation: "#73c7a6", rock: "#c5c6e0", decoration: "#eac595",
+  butterfly: "#ef9acb", tree: "#a9e07e", vegetation: "#73c7a6", rock: "#c5c6e0", decoration: "#eac595",
 };
 
 function mapPoint([x, z]: number[]) {
@@ -60,10 +62,10 @@ function ArenaPaths({ groups, selectedId, placement, draft }: {
     }
     for (const group of groups) {
       const selected = group.requirementId === selectedId;
-      const customized = Boolean(draft[group.requirementId]);
-      context.fillStyle = customized ? "#ffd78a" : groupColors[group.kind];
-      context.globalAlpha = selected || customized ? 0.95 : 0.34;
       for (const point of group.placements) {
+        const customized = Boolean(draft[point.instanceKey] ?? draft[group.requirementId]);
+        context.fillStyle = customized ? "#ffd78a" : groupColors[group.kind];
+        context.globalAlpha = selected || customized ? 0.95 : 0.34;
         const [x, y] = mapPoint(point.position);
         context.beginPath();
         context.arc(x, y, selected || customized ? 0.65 : 0.32, 0, Math.PI * 2);
@@ -95,16 +97,51 @@ export default function CreatorMap({ visuals, studio }: {
   const [pending, startTransition] = useTransition();
   const [libraryVersion, refreshLibrary] = useState(0);
   const [draft, setDraft] = useState<MapDraft>({});
+  const [previewReady, setPreviewReady] = useState(false);
+  const [canEmbed, setCanEmbed] = useState(false);
+  const [live, setLive] = useState(false);
+  const [compare, setCompare] = useState(false);
+  const [trial, setTrial] = useState<{ scope: string; sha: string; name: string; credit: string } | null>(null);
+  const workspace = useRef<HTMLDivElement>(null);
+  const inspector = useRef<HTMLElement>(null);
+  const [tourReady, setTourReady] = useState(false);
+  useEffect(() => {
+    const controller = new AbortController();
+    fetch(BROWSER_GAME_MANIFEST, { cache: "no-store", credentials: "omit", signal: controller.signal })
+      .then(response => response.ok ? response.json() : null)
+      .then(info => {
+        if (!controller.signal.aborted) {
+          const valid = info?.mapExplorer === 1 && validBrowserGameManifest(info);
+          setTourReady(valid);
+          setCanEmbed(valid && "mapEditor" in info && info.mapEditor === 1);
+          setPreviewReady(valid && "mapDraft" in info && info.mapDraft === 1);
+        }
+      })
+      .catch(() => {});
+    return () => controller.abort();
+  }, []);
   const [stored, setStored] = useState(true);
   const router = useRouter();
   const targets = map.targets.filter(target => kind === "all" || target.kind === kind);
-  const groups = map.groups.filter(group => kind === "all" || group.kind === kind);
+  const groups = forestGroups.filter(group => kind === "all" || group.kind === kind);
   const options = [...targets, ...groups];
   const selected = options.find(target => target.requirementId === selectedId) ?? options[0];
   const selectedGroup = "placements" in selected ? selected : null;
+  const wings = selected.kind === "butterfly";
+  const scope = pickedPlacement?.instanceKey ?? selected.requirementId;
+  const testing = trial?.scope === scope ? trial : null;
+  const saved = draft[scope];
+  const effective = saved ?? draft[selected.requirementId];
   const published = visuals?.find(visual => visual.requirementId === selected.requirementId);
   const draftSize = Object.keys(draft).length;
   useEffect(() => {
+    const params = new URLSearchParams(location.search);
+    const focus = params.get("target");
+    if (focus && [...map.targets, ...forestGroups].some(t => t.requirementId === focus)) {
+      setSelectedId(focus);
+      const group = forestGroups.find(g => g.requirementId === focus);
+      setPickedPlacement(group?.placements.find(p => p.instanceKey === params.get("instance")) ?? null);
+    }
     try { setDraft(parseMapDraft(localStorage.getItem(MAP_DRAFT_KEY))); }
     catch { setStored(false); }
     function sync(event: StorageEvent) {
@@ -114,15 +151,41 @@ export default function CreatorMap({ visuals, studio }: {
     return () => window.removeEventListener("storage", sync);
   }, []);
 
+  useEffect(() => {
+    if (live) workspace.current?.scrollIntoView({ block: "start" });
+  }, [live]);
+
+  function pickInGame(target: string, instance: string) {
+    const item = options.find(option => option.requirementId === target);
+    if (!item) return;
+    const point = "placements" in item ? item.placements.find(p => p.instanceKey === instance) : null;
+    if ("placements" in item && !point) return;
+    setSelectedId(target);
+    setPickedPlacement(point ?? null);
+    if (scope !== (point?.instanceKey ?? target)) setTrial(null);
+    inspector.current?.scrollTo(0, 0);
+  }
+
+  function filterKind(filter: Kind) {
+    setKind(filter);
+    const first = [...map.targets, ...forestGroups].find(t => t.kind === filter);
+    if (first && filter !== selected.kind) setSelectedId(first.requirementId);
+    setPickedPlacement(null);
+    setTrial(null);
+    inspector.current?.scrollTo(0, 0);
+  }
+
   function saveModel(sha: string | null) {
+    setCompare(false);
+    setTrial(null);
     let updated = { ...draft };
     // Merge the most recent other-tab choices before changing one target.
     if (stored) {
       try { updated = parseMapDraft(localStorage.getItem(MAP_DRAFT_KEY)); }
       catch { /* Continue with the in-memory draft. */ }
     }
-    if (sha) updated[selected.requirementId] = sha;
-    else delete updated[selected.requirementId];
+    if (sha) updated[scope] = sha;
+    else delete updated[scope];
     try {
       localStorage.setItem(MAP_DRAFT_KEY, JSON.stringify(draftDocument(updated)));
       setStored(true);
@@ -144,6 +207,7 @@ export default function CreatorMap({ visuals, studio }: {
   }
   const names: Record<Kind, string> = {
     all: ru ? "Все объекты" : "All objects",
+    butterfly: ru ? "Бабочки" : "Butterflies",
     tree: ru ? "Деревья" : "Trees",
     vegetation: ru ? "Растения" : "Plants",
     rock: ru ? "Камни" : "Rocks",
@@ -163,6 +227,7 @@ export default function CreatorMap({ visuals, studio }: {
     return `${team} · ${lane} · ${tier}`;
   }
   function choose(id: string) {
+    setTrial(null);
     setSelectedId(id);
     setPickedPlacement(null);
   }
@@ -187,12 +252,18 @@ export default function CreatorMap({ visuals, studio }: {
       setPickedPlacement(closest.point);
     }
   }
-  const submission = studio ? new URL("/studio", studio) : null;
+  const submission = studio && !wings ? new URL("/studio", studio) : null;
   if (submission) {
     submission.search = new URLSearchParams({
       view: "new", kind: "map_prop", project: "omoba", requirement: selected.requirementId,
     }).toString();
   }
+  const uploads = submission && new URL(submission.href);
+  uploads?.searchParams.set("view", "uploads");
+  const tour = new URLSearchParams({ mode: "explore", target: selected.requirementId, lang: ru ? "ru" : "en" });
+  if (pickedPlacement) tour.set("instance", pickedPlacement.instanceKey);
+  const preview = new URLSearchParams(tour);
+  preview.set("draft","1");
   const [sculptureX, sculptureY] = mapPoint(map.sculptureSlot);
   return (
     <div className="creator-page creator-map-page" lang={locale === "zh" ? "zh-CN" : locale}>
@@ -211,15 +282,42 @@ export default function CreatorMap({ visuals, studio }: {
         <h1>Verdant Confluence</h1>
         <p>{ru ? "Выберите объект или группу ассетов и предложите свою 3D-модель." :
           "Choose an object or asset group and propose your own 3D model."}</p>
-        <div className="creator-map-layout">
+        <div ref={workspace} className="map-workspace" data-live={live}>
+          {canEmbed && <div className="map-view-bar">
+            <div className="map-switch">
+              <button type="button" aria-pressed={!live} onClick={() => {
+                setLive(false); setCompare(false); setTrial(null);
+              }}>{ru ? "Схема" : "Map"}</button>
+              <button type="button" aria-pressed={live} onClick={() => setLive(true)}>
+                {ru ? "3D в игре" : "In-game 3D"}
+              </button>
+            </div>
+            {live && <>
+              <select aria-label={ru ? "Тип объекта" : "Object type"} value={kind}
+                onChange={event => filterKind(event.target.value as Kind)}>
+                {(Object.keys(names) as Kind[]).map(k => <option key={k} value={k}>{names[k]}</option>)}
+              </select>
+              <div className="map-switch">
+                <button type="button" aria-pressed={!compare} onClick={() => setCompare(false)}>
+                  {testing ? (ru ? "Примерка" : "Try on") : (ru ? "Черновик" : "Draft")}
+                </button>
+                <button type="button" aria-pressed={compare} onClick={() => setCompare(true)}>
+                  {ru ? "Общая карта" : "Shared map"}
+                </button>
+              </div>
+            </>}
+          </div>}
+          <div className="creator-map-layout">
           <section aria-label={ru ? "Карта объектов" : "Map objects"}>
+            {live ? <MapGamePreview ru={ru} target={selected.requirementId} category={kind}
+              instance={pickedPlacement?.instanceKey ?? null} onPick={pickInGame}
+              draft={compare ? null : testing ? { ...draft, [scope]: testing.sha } : draft} /> : <>
             <div className="creator-map-filters" role="group" aria-label={ru ? "Тип объекта" : "Object type"}>
               {(Object.keys(names) as Kind[]).map(filter => (
-                <button key={filter} type="button" aria-pressed={kind === filter} onClick={() => {
-                  setKind(filter);
-                  setPickedPlacement(null);
-                }}>
-                  {names[filter]}
+                <button key={filter} type="button" aria-pressed={kind === filter} onClick={() => filterKind(filter)}>
+                  {names[filter]} <small>{map.targets.filter(t => filter === "all" || t.kind === filter).length +
+                    forestGroups.filter(g => filter === "all" || g.kind === filter)
+                      .reduce((sum,g) => sum+g.placements.length,0)}</small>
                 </button>
               ))}
             </div>
@@ -247,7 +345,8 @@ export default function CreatorMap({ visuals, studio }: {
                 ><span aria-hidden="true" /></Link>
               )}
             </div>
-            {draftSize > 0 && <div className="creator-map-draft">
+            </>}
+            {!live && draftSize > 0 && <div className="creator-map-draft">
               <div aria-live="polite">
                 <strong>{ru ? "Мой черновик карты" : "My map draft"}</strong>
                 <p>{ru ? `Выбрано замен — ${draftSize}. Они отмечены золотым.` :
@@ -260,7 +359,9 @@ export default function CreatorMap({ visuals, studio }: {
               </button>
             </div>}
           </section>
-          <aside className="creator-map-detail">
+          <aside ref={inspector} className="creator-map-detail">
+            {live && <p className="map-help">{ru ? "Нажмите на объект в игре или выберите из списка." :
+              "Tap an object in the game or choose one below."}</p>}
             <label htmlFor="creator-map-object">{ru ? "Объект или группа" : "Object or group"}</label>
             <select id="creator-map-object" value={selected.requirementId}
               onChange={event => choose(event.target.value)}>
@@ -273,7 +374,16 @@ export default function CreatorMap({ visuals, studio }: {
                 </option>)}
               </optgroup>}
             </select>
-            <div aria-live="polite">
+            {testing && <div className="map-trial">
+              <strong>{testing.name}</strong>
+              {testing.credit && <span>{testing.credit}</span>}
+              <span>{ru ? "Примерка без сохранения" : "Unsaved preview"}</span>
+              <button type="button" onClick={() => saveModel(testing.sha)}>{ru ? "В черновик" : "Save to draft"}</button>
+              <button type="button" onClick={() => { setTrial(null); setCompare(false); }}>
+                {ru ? "Отменить" : "Cancel"}
+              </button>
+            </div>}
+            <div aria-live="polite" className="map-object-info">
               <h2>{label(selected)}</h2>
               {selectedGroup && (
                 <p>{ru ? `Точек на карте — ${selectedGroup.placements.length}` :
@@ -283,17 +393,61 @@ export default function CreatorMap({ visuals, studio }: {
                 {ru ? "Точка" : "Placement"} {pickedPlacement.instanceKey.split(" / ").at(-1)}
                 {pickedPlacement.solid && (ru ? " · с коллизией" : " · with collision")}
               </p>}
-              {visuals === null ? (
+              {wings ? null : visuals === null ? (
                 <p>{ru ? "Реестр моделей сейчас недоступен." : "The model registry is currently unavailable."}</p>
               ) : published ? (
-                <p><strong>{published.name}</strong><br />{published.credit} · {published.license}</p>
+                <p>{live && (ru ? "На общей карте · " : "Shared map · ")}<strong>{published.name}</strong><br />{published.credit} · {published.license}</p>
               ) : (
                 <p>{ru ? "Сейчас используется модель из игры." : "Currently using the built-in game model."}</p>
               )}
             </div>
+            {selectedGroup && <section className="forest-choices">
+              <label htmlFor="forest-scope">{ru ? "Где применить" : "Apply to"}</label>
+              <select id="forest-scope" value={pickedPlacement?.instanceKey ?? ""}
+                onChange={e => {
+                  setTrial(null);
+                  setPickedPlacement(selectedGroup.placements.find(p => p.instanceKey === e.target.value) ?? null);
+                }}>
+                <option value="">{ru ? "Вся группа" : "Whole group"} ({selectedGroup.placements.length})</option>
+                {selectedGroup.placements.map((p,i) => <option value={p.instanceKey} key={p.instanceKey}>
+                  {draft[p.instanceKey] ? "◆ " : ""}{ru ? "Точка" : "Point"} {i+1} · {p.position.map(n=>Math.round(n)).join(", ")}
+                </option>)}
+              </select>
+              <p>{pickedPlacement ? (ru ? "Меняется только эта точка." : "Only this point changes.") :
+                (ru ? "Индивидуальные настройки сохранятся." : "Individual choices take priority.")}</p>
+              <strong>{ru ? "Внешний вид в черновике" : "Draft appearance"}</strong>
+              {wings && <p>{ru ? "Цвет крыльев не влияет на лечение и возрождение." :
+                "Wing color leaves healing and respawn unchanged."}</p>}
+              <div className="forest-options">
+                {wings ? wingColors.map(([value,en,local,color]) =>
+                  <button key={value} type="button" aria-pressed={(effective ?? "jade")===value} onClick={()=>saveModel(value)}>
+                    <i style={{backgroundColor:color}} />{ru ? local : en}</button>) :
+                  map.groups.filter(g=>g.kind===selected.kind).map(g=>
+                    <button key={g.requirementId} type="button" aria-pressed={effective===g.requirementId}
+                      onClick={()=>saveModel(g.requirementId)}>{label(g)}</button>)}
+              </div>
+              {saved && <button className="forest-reset" type="button" onClick={()=>saveModel(null)}>
+                {pickedPlacement ? (ru ? "Как у группы" : "Use group setting") : (ru ? "Сбросить группу" : "Reset group")}
+              </button>}
+            </section>}
+            {!wings && visuals !== null && <MapModelLibrary key={selected.requirementId + ":" + libraryVersion}
+              requirement={selected.requirementId} ru={ru} saved={isModelHash(saved) ? saved : undefined} onSave={saveModel}
+              onTry={canEmbed ? model => {
+                setTrial({ scope, sha: model.sha256, name: model.name, credit: [model.credit, model.license].filter(Boolean).join(" · ") });
+                setCompare(false);
+                setLive(true);
+                inspector.current?.scrollTo(0, 0);
+              } : undefined} />}
+            {draftSize>0 && previewReady && stored && <a className="creator-map-tour forest-preview" href={"/game/index.html?" + preview}>
+              {ru ? "Посмотреть черновик в 3D" : "Preview draft in 3D"} <span aria-hidden="true">↗</span>
+            </a>}
+            {wings && <p>{ru ? "Цвет виден только в вашем черновике." : "Colors are private to this draft."}</p>}
+            {selectedGroup && !wings && <p>{ru ? "Черновик виден только вам. Подача в Hub относится ко всей группе моделей." :
+              "Drafts are private. Hub submissions target the model group."}</p>}
+            {!wings && <>
             <p>{selectedGroup ? (ru
-              ? `Один GLB заменит внешний вид всей группы. Сохраните опору у земли. Бюджет модели — ${selectedGroup.maxTriangles} треугольников, до 12 примитивов и 24 узлов.`
-              : `One GLB updates every placement in the group. Keep the pivot at ground level. Use up to ${selectedGroup.maxTriangles} triangles, 12 primitives and 24 nodes.`)
+              ? `Сохраните опору у земли. Бюджет модели — ${selectedGroup.maxTriangles} треугольников, до 12 примитивов и 24 узлов.`
+              : `Keep the pivot at ground level. Use up to ${selectedGroup.maxTriangles} triangles, 12 primitives and 24 nodes.`)
               : selected.kind === "decoration"
               ? (ru ? "Сохраните точку опоры и пропорции фонаря." : "Match the lantern’s ground pivot and proportions.")
               : (ru ? "Сохраните точку опоры и размеры оригинала. Подача меняет внешний вид." :
@@ -304,9 +458,19 @@ export default function CreatorMap({ visuals, studio }: {
             </a>
             <p>{ru ? "Самодостаточный GLB до 8 МиБ, с цветом материалов или вершин. Укажите автора и лицензию." :
               "Use a self-contained GLB up to 8 MiB with material or vertex colors. Include credit and a license."}</p>
-            {visuals !== null && (submission ? <a className="creator-map-submit" href={submission.href}>
+            </>}
+            {tourReady && (!wings || previewReady) && <a className="creator-map-tour" href={"/game/index.html?" + tour}>
+              {ru ? "Открыть это место в 3D" : "Explore this spot in 3D"} <span aria-hidden="true">↗</span>
+            </a>}
+            {visuals !== null && uploads && <a className="creator-map-uploads" href={uploads.href}>
+              {ru ? "Выбрать из моих моделей в Hub" : "Choose from my Hub uploads"}
+            </a>}
+            {!wings && visuals !== null && (submission ? <a className="creator-map-submit" href={submission.href}>
               {ru ? "Предложить модель в Ekza Hub" : "Propose a model in Ekza Hub"}
             </a> : <p>{ru ? "Ekza Hub сейчас недоступен." : "Ekza Hub is currently unavailable."}</p>)}
+            {visuals !== null && submission && <p>{ru
+              ? "В Hub выберите модель, подготовьте версию для OMOBA и отправьте её на проверку. После одобрения владелец игры выбирает версию для общей карты."
+              : "In Hub, prepare a version for OMOBA and submit it for review. Once approved, the game owner chooses which version goes live."}</p>}
             <button type="button" className="creator-map-refresh" disabled={pending}
               onClick={() => {
                 refreshLibrary(version => version + 1);
@@ -314,9 +478,8 @@ export default function CreatorMap({ visuals, studio }: {
               }}>
               {pending ? (ru ? "Обновляем…" : "Refreshing…") : (ru ? "Обновить статус" : "Refresh status")}
             </button>
-            {visuals !== null && <MapModelLibrary key={selected.requirementId + ":" + libraryVersion}
-              requirement={selected.requirementId} ru={ru} saved={draft[selected.requirementId]} onSave={saveModel} />}
           </aside>
+          </div>
         </div>
       </main>
     </div>
