@@ -745,7 +745,7 @@ const supplementalTranslations: Record<string, { ru: string; zh: string }> = {
   "Confirm email": { ru: "Подтвердить почту", zh: "确认邮箱" },
   "Sign in with a one-time code": { ru: "Войти по одноразовому коду", zh: "使用一次性验证码登录" },
   "Email sign-in is unavailable. Try again.": { ru: "Вход по почте недоступен. Попробуйте ещё раз.", zh: "暂时无法通过电子邮件登录，请重试。" },
-  "Google sign-in did not complete. Try again.": { ru: "Не удалось завершить вход через Google. Попробуйте ещё раз.", zh: "未能完成 Google 登录，请重试。" },
+  "Sign-in did not complete. Try again.": { ru: "Не удалось завершить вход. Попробуйте ещё раз.", zh: "未能完成登录，请重试。" },
   "Link {name} to the game on “{label}”?": { ru: "Привязать {name} к игре на устройстве «{label}»?", zh: "将 {name} 关联到设备“{label}”上的游戏吗？" },
   "{name} sign-in confirmed.": { ru: "Вход через {name} подтверждён.", zh: "已确认通过 {name} 登录。" },
   "Open OMOBA and confirm the sign-in to link your game profile.": { ru: "Откройте OMOBA и подтвердите вход, чтобы привязать игровой профиль.", zh: "打开 OMOBA 并确认登录，即可关联您的游戏资料。" },

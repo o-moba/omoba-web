@@ -60,6 +60,13 @@ const api = createServer(async (req, res) => {
     discoveries.push({ ip, cookie: req.headers.cookie, authorization: req.headers.authorization });
     return send(200, { region: ip === RU_IP ? 'ru' : ip === INTERNATIONAL_IP ? 'global' : null });
   }
+  if (req.method === "POST" && path === "/v1/auth/social/google" && market === "global") {
+    if (ip !== INTERNATIONAL_IP || !apiEdition || req.headers["x-omoba-terms"] !== apiEdition
+        || !/^[a-f0-9]{64}$/.test(body?.code_verifier)) return send(403, { code: "unavailable" });
+    if (body.code === "device" && body.register === false) return send(200, { state: "unlinked", social_ticket: TICKET });
+    if (body.code === "linked" && body.register === true) return send(200, { state: "signed_in", session_token: SESSION });
+    return send(400, { code: "invalid_request" });
+  }
   if (req.method === "POST" && path === "/v1/auth/social/vk") {
     if (body.code === "linked") return send(200, { state: "signed_in", session_token: SESSION, profile: { profile_id: account.profile.profile_id, nickname: account.profile.nickname } });
     if (body.code === "new") return send(200, { state: "unlinked", social_ticket: TICKET, display_name: "Иван П.", expires_at: later() });
@@ -493,6 +500,21 @@ if (market === "ru") {
     });
   // Supply an ephemeral edition to this local server only. Never change
   // the source legal directory or follow the redirect to Google.
+  await run("Global edition 2 takes precedence over the guest notice without enabling Google", {
+    OMOBA_GLOBAL_LEGAL_VERSION: "2",
+  }, async ({ origin }) => {
+    for (const [path, title] of [["privacy", "OMOBA Global Privacy Policy"], ["terms", "OMOBA Global Terms of Use"],
+      ["delete", "Delete your OMOBA account"]]) {
+      const response = await fetch(origin + "/" + path, { headers: { "Accept-Language": "en" } });
+      assert.equal(response.status, 200);
+      const html = await response.text();
+      assert.ok(html.includes(title), path);
+      assert.ok(html.includes("mailto:wotorimovako@gmail.com"), path);
+      assert.ok(html.includes("30 days"), path);
+      assert.ok(!html.includes("Game privacy policy"), path);
+    }
+    assert.deepEqual((await (await get(origin, "/api/auth/methods")).json()).methods, []);
+  });
   const edition = "test-" + randomBytes(8).toString("hex");
   const directory = ".next/standalone/legal/global/" + edition;
   await mkdir(".next/standalone/legal/global", { recursive: true });
@@ -570,8 +592,36 @@ if (market === "ru") {
           assert.ok(calls.slice(previous).some(call => call.path === "/v1/auth/region"));
           assert.ok(!calls.slice(previous).some(call => call.method === "POST"));
           assert.ok(!(await context.cookies()).some(c => c.name === attempt.name));
+          await page.setExtraHTTPHeaders(headers);
+          await page.goto(result.headers().location);
+          await page.getByText("Sign-in did not complete. Try again.").waitFor();
+          assert.doesNotMatch(await page.locator("body").innerText(), /Google/i);
+          await page.setExtraHTTPHeaders({});
         } finally {
           staleGoogleOffer = false;
+        }
+        // Complete both paths against the local Account API, without contacting Google.
+        for (const [destination, code, cookieName, expected] of [
+          [target, "device", "omoba-social", TICKET],
+          ["/me", "linked", "omoba-session", SESSION],
+        ]) {
+          const begin = await context.request.get(origin + "/api/auth/google/start?returnTo=" + encodeURIComponent(destination), { maxRedirects: 0 });
+          assert.equal(begin.status(), 302);
+          const authorize = new URL(begin.headers().location);
+          assert.equal(authorize.searchParams.get("redirect_uri"), origin + "/api/auth/google/callback");
+          const callback = new URL("/api/auth/google/callback", origin);
+          callback.searchParams.set("state", authorize.searchParams.get("state"));
+          callback.searchParams.set("code", code);
+          const response = await context.request.get(callback.href, { maxRedirects: 0 });
+          assert.equal(response.status(), 302);
+          assert.equal(response.headers().location, origin + destination);
+          const jar = await context.cookies();
+          assert.ok(jar.some(c => c.name === cookieName && c.httpOnly && c.value === expected));
+          assert.ok(!jar.some(c => c.name === attempt.name));
+          const count = calls.length;
+          const replay = await context.request.get(callback.href, { maxRedirects: 0 });
+          assert.match(replay.headers().location, /regionalSignIn=failed/);
+          assert.equal(calls.length, count, "a consumed attempt cannot exchange a second code");
         }
       } finally {
         await browser.close();
