@@ -146,3 +146,24 @@ fixture through Hub, approves and activates via the project API, and checks
 both tour and practice on visibility refresh. The second test uses a mock
 Registry to exercise the real 30-second timer and reject tampered model bytes.
 Neither test covers hosted authentication, CDN caching or a physical device.
+
+### Forest drafts
+
+Filter by object category and select a point on the map or from the scope
+selector. The whole group is a fallback. A point choice overrides the group,
+and removing that choice restores inheritance. Drafts with per-point choices
+or built-in variants export as schema 2. Plain group-only model hashes retain
+schema 1. The editor validates point ownership, category and geometry on import
+from local storage. Downloaded JSON is a portable record, not a publication.
+
+Packages with `mapDraft: 1` can preview the local draft in the 3D tour. A
+normal tour and practice ignore local drafts. The preview resolves saved
+digests against the approved library again, with a limit of 16 distinct
+target/digest pairs and eight pages per target. It also accepts built-in
+variants of the same category. The engine checks fit per instance. An
+incompatible model leaves the original visible.
+
+The ten butterfly anchors follow the game's mirrored healing pickup layout.
+Their four wing colors are presentation choices for the tour. They do not
+create Hub requirements or alter gameplay. Public Hub activation still
+operates on the reviewed requirement as a whole.

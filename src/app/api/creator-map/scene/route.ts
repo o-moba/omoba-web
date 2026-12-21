@@ -2,6 +2,7 @@ import { marketFeatures } from "@/lib/market-profile.mjs";
 import { ekzaConfig, studioOrigin } from "@/lib/ekza-link.mjs";
 import { registryRequest } from "@/lib/market-server.mjs";
 import { readMap } from "@/lib/creator-map-server";
+import { forestGroups } from "@/lib/creator-map-models";
 import map from "@/lib/verdant-creator-map.json";
 
 const headers = { "Cache-Control": "no-store" };
@@ -56,7 +57,10 @@ export async function GET(request: Request) {
           name: t.instanceKey.replaceAll("_", " "),
           points: [[...t.position, t.instanceKey]],
         })),
-        ...map.groups.map((g) => ({
+        ...(new URL(request.url).searchParams.has("forest")
+          ? forestGroups
+          : map.groups
+        ).map((g) => ({
           id: g.requirementId,
           kind: g.kind,
           name: g.name,
