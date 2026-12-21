@@ -2,7 +2,7 @@ import { acceptedEdition } from '@/lib/registration-terms.mjs';
 import { NextRequest, NextResponse } from 'next/server';
 import { cookies } from 'next/headers';
 import { randomBytes } from 'node:crypto';
-import { accountUpstreamHeaders, allowedPath, cookieNames, cookieOptions, expireCookie, matchesAccountRegion, mutationAllowed, portalConfig, socialTicketBody } from '@/lib/security.mjs';
+import { accountUpstreamHeaders, allowedPath, leaderboardAccess, cookieNames, cookieOptions, expireCookie, matchesAccountRegion, mutationAllowed, portalConfig, socialTicketBody } from '@/lib/security.mjs';
 import { marketFeatures, marketName, paymentProviders } from '@/lib/market-profile.mjs';
 import { CHECKOUT_COOKIE_SECONDS, CHECKOUT_PATH, PAYMENTS_PATH, attemptFinished, attemptId, checkoutAttempt, checkoutCookie, checkoutFingerprint, checkoutFinished, checkoutRequest, confirmationUrl, parseCheckoutCookie } from '@/lib/checkout-attempt.mjs';
 import { contourHostProblem, contourName, requestHostname } from '@/lib/contour.mjs';
@@ -21,6 +21,7 @@ async function handle(request: NextRequest, context: { params: Promise<{path:str
   const path = (await context.params).path.join('/');
   // Routes of a feature or payment provider this market does not serve (Ekza library,
   // Supporter, Solana or YooKassa, VK ID) are 404.
+  if (config.leaderboardOnly && !leaderboardAccess(path, request.method)) return fail('not_found', 404);
   const ticket = request.cookies.get(cookieNames(config.secure).social)?.value;
   const regionalTicket = marketName() === 'global' && /^[a-f0-9]{64}$/.test(ticket || '')
     && request.method === 'POST' && /^auth\/social\/(?:attach|ticket|enrollment)$/.test(path);

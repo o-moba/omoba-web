@@ -39,6 +39,7 @@ export function saveAttempt(response: NextResponse, secure: boolean, method: Met
 export async function regionalMethods({ config, upstream }: SignInContext) {
   const accountRegion = marketName();
   const unavailable = { methods: [], emailPassword: false };
+  if (config.leaderboardOnly) return unavailable;
   try {
     const response = await fetch(config.api + '/v1/auth/methods', {
       headers: upstream, cache: 'no-store', redirect: 'error', signal: AbortSignal.timeout(2500),
@@ -74,6 +75,7 @@ export function signInContext(request: NextRequest) {
     const config = portalConfig();
     if (contourHostProblem(contourName(), requestHostname(request.headers.get('host')))) return fail('configuration_unavailable', 503);
     if (!config.accountEnabled || marketName() === 'cn') return fail('not_found', 404);
+    if (config.leaderboardOnly && request.nextUrl.pathname !== '/api/auth/methods') return fail('not_found', 404);
     const upstream = accountUpstreamHeaders(request.headers);
     if (!upstream) return fail('trusted_ingress_required', 503);
     const provider = !['/api/auth/methods', '/api/auth/terms'].includes(request.nextUrl.pathname);

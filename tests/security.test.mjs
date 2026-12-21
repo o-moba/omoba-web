@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import nextCookies from 'next/dist/compiled/@edge-runtime/cookies/index.js';
-import { allowedPath, mutationAllowed, portalConfig, cookieNames, cookieOptions, expireCookie } from '../src/lib/security.mjs';
+import { leaderboardAccess, allowedPath, mutationAllowed, portalConfig, cookieNames, cookieOptions, expireCookie } from '../src/lib/security.mjs';
 
 test('BFF denies arbitrary proxies, trusted methods and native proofs',()=>{
   for(const path of ['https://evil.example','../me','auth/pairings/approve','matches/../../me','me/rating']) assert.equal(allowedPath(path,'POST'),false);
@@ -70,4 +70,24 @@ test('cookie expiry keeps the attributes a __Host- cookie was set with',()=>{
     assert.equal(attributes.includes('Secure'),secure,line);
     assert.equal(attributes.some(a=>a.startsWith('Domain=')),false,line);
   }
+});
+
+test('international leaderboard accepts only game pairing and read-only standings', () => {
+  const env = { OMOBA_MARKET: 'global', OMOBA_ACCOUNT_MODE: 'leaderboard',
+    OMOBA_PORTAL_ORIGIN: 'https://app.omoba.io', OMOBA_ACCOUNT_API_URL: 'https://account.omoba.io',
+    OMOBA_ACCOUNT_INGRESS_KEY: 'a'.repeat(64), OMOBA_TRUST_LOOPBACK_PROXY: '1', VERCEL: '1' };
+  assert.equal(portalConfig(env).leaderboardOnly, true);
+  assert.equal(portalConfig({}).leaderboardOnly, undefined);
+  for (const change of [{ OMOBA_MARKET: 'ru' }, { OMOBA_PORTAL_ORIGIN: 'https://omoba.ru' },
+    { OMOBA_ACCOUNT_API_URL: 'https://account.omoba.ru' }, { OMOBA_ACCOUNT_INGRESS_KEY: '' },
+    { OMOBA_TRUST_LOOPBACK_PROXY: '0' }, { VERCEL: '0' }])
+    assert.throws(() => portalConfig({...env,...change}));
+  for (const path of ['me','leaderboard','csrf']) {
+    assert.ok(leaderboardAccess(path,'GET'));
+    assert.ok(!leaderboardAccess(path,'POST'));
+  }
+  for (const path of ['auth/pairings','auth/pairings/status','auth/pairings/complete','auth/pairings/cancel','auth/logout'])
+    assert.ok(leaderboardAccess(path,'POST'));
+  for (const path of ['auth/pairings/approve','auth/pairings/lookup','auth/register','me/supporter','me/settings','me/devices'])
+    for (const method of ['POST','PATCH','DELETE','GET']) assert.ok(!leaderboardAccess(path,method));
 });

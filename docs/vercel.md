@@ -4,7 +4,24 @@ Use the Next.js framework preset, repository root, `npm ci` and `npm run build`.
 
 The linked project is `omoba-app` in team `wotoris-projects-c784733b`. The canonical production URL is `https://app.omoba.io`, with `https://omoba-app.vercel.app` as the verified Vercel fallback. The custom domain is assigned to this project; Name.com DNS and HTTPS were verified on 2026-10-10.
 
-For the initial public guest prototype, configure these server-only production environment variables:
+## International production leaderboard
+
+Configure the production target only. Keep preview deployments in disabled mode and keep the ingress key out of previews, logs, client code and source control.
+
+```text
+OMOBA_PORTAL_ORIGIN=https://app.omoba.io
+OMOBA_ACCOUNT_MODE=leaderboard
+OMOBA_ACCOUNT_API_URL=https://account.omoba.io
+OMOBA_TRUST_LOOPBACK_PROXY=1
+```
+
+Set `OMOBA_ACCOUNT_INGRESS_KEY` as a sensitive server variable matching a dedicated random 32-byte key in lowercase hex at the international ingress. Enable Vercel system environment variables. Only the authenticated portal may forward the edge IP. Restrict this credential to GET `/v1/me` and `/v1/leaderboard`, POST `/v1/auth/pairings`, its `status`, `complete` and `cancel` actions, and POST `/v1/auth/logout`. Keep region discovery available. Approval stays in the game. This mode does not enable provider sign-in, registration, profile edits or account purchases.
+
+Run `node tests/leaderboard-access.e2e.mjs` after a production build with Chrome installed. For the RU build set `OMOBA_MARKET=ru` for both commands. The test uses local accounts and seasonal fixtures. Stage the merged revision in Frankfurt and verify its project, region and revision before promotion. Check the public leaderboard, unauthenticated API rejection, code creation, status, cancellation and protected routes after promotion. Keep the previous deployment ID and server configuration for rollback.
+
+## Guest mode
+
+For a guest-only deployment use these settings without the ingress key:
 
 ```text
 OMOBA_PORTAL_ORIGIN=https://app.omoba.io

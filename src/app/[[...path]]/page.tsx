@@ -45,8 +45,11 @@ export default async function Page({params}:{params:Promise<{path?:string[]}>}) 
   if (!portalShellRoute('/' + path.join('/'))) notFound();
   // Supporter pages exist only in markets that sell Hero (not ru, cn).
   if (!routeEnabled('/'+path.join('/'), marketFeatures())) notFound();
+  const { leaderboardOnly } = portalConfig();
+  if (leaderboardOnly && !['leaderboard', 'login', 'download'].includes(path.join('/'))) redirect('/leaderboard');
   const initial=await initialAccount();
+  if (leaderboardOnly && initial.account && path[0] === 'login') redirect('/leaderboard');
   // An unlinked VK ID sign-in only matters without a session.
-  const socialTicket=initial.account||initial.disabled ? null : await initialSocialTicket();
-  return <Portal siteUrl={contourSiteUrl()} initialAccount={initial.account} initiallyUnavailable={initial.unavailable} accountDisabled={initial.disabled === true} socialTicket={socialTicket}/>;
+  const socialTicket=leaderboardOnly||initial.account||initial.disabled ? null : await initialSocialTicket();
+  return <Portal leaderboardOnly={leaderboardOnly} siteUrl={contourSiteUrl()} initialAccount={initial.account} initiallyUnavailable={initial.unavailable} accountDisabled={initial.disabled === true} socialTicket={socialTicket}/>;
 }

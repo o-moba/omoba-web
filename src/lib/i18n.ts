@@ -1,4 +1,10 @@
 const ru = {
+  ladderUnlisted: 'Ваш профиль скрыт из таблицы лидеров.',
+  ladderPair: 'Получите код и подтвердите вход в своём игровом профиле. Никому не сообщайте код.',
+  ladderSignIn: 'Войдите, чтобы увидеть первую сотню игроков и своё место в этом сезоне.',
+  ladderUnavailable: 'В этом регионе таблица пока недоступна. Свой рейтинг можно посмотреть в игре.',
+  ladderPlacement: 'Для калибровки учитываются только рейтинговые матчи.',
+
   remade:'Ремейк', matchSurrender:'Матч завершён сдачей команды.', unratedRemake:'Ранний ремейк: обычных наград и сыгранного матча нет. Личный штраф подтверждённого ливера сохраняется.',
   overview:'Обзор', matches:'Матчи', players:'Игроки', friends:'Друзья', profile:'Профиль', stats:'Статистика', settings:'Настройки', download:'Скачать игру',
   title:'Твоя игра. В деталях.', intro:'Результаты матчей, прогресс и люди, с которыми хочется играть снова.',
@@ -7,7 +13,7 @@ const ru = {
   empty:'Здесь пока пусто', noMatches:'Сохранённых матчей пока нет. Офлайн-тренировка не записывается в карьеру; матчи на сервере появятся здесь после завершения.',
   unavailable:'Сервис аккаунтов сейчас недоступен. Попробуй ещё раз немного позже.', private:'Страница не найдена или доступ к ней ограничен.',
   loginNeeded:'Войди, чтобы посмотреть свой аккаунт и результаты.', createPair:'Получить код',
-  pairHelp:'Открой в игре «Profile → Connect website», введи этот код и подтверди свой аккаунт. Подтверждай только код со своего браузера.',
+  pairHelp:'Открой в игре «Профиль → Сайт игрока», введи этот код и подтверди свой аккаунт. Подтверждай только код со своего браузера.',
   awaiting:'Ожидаем подтверждение в игре', expired:'Код истёк или был отменён. Получи новый.', denied:'Вход отклонён в игре.', cancel:'Отменить',
   pairingIntro:'Подключите свой игровой аккаунт. Портал сможет управлять устройствами, резервными кодами, косметикой, друзьями и настройками профиля. Приватный ключ остаётся на устройстве.',
   newPlayer:'Ещё не играл? Установи клиент и создай игровой профиль на сервере с сохранением прогресса.',
@@ -42,16 +48,28 @@ const ru = {
   listedHelp:'Ник и рейтинг уже видны соперникам в отчётах о матчах; этот переключатель скрывает только строку в таблице лидеров.',
 };
 const en: typeof ru = {
+  ladderUnlisted: 'Your profile is hidden from the leaderboard.',
+  ladderPair: 'Get a code and confirm it in your game profile. Keep the code private.',
+  ladderSignIn: 'Sign in to see the top 100 and your place this season.',
+  ladderUnavailable: 'Standings are unavailable in this region right now. You can check your rating in the game.',
+  ladderPlacement: 'Only Ranked matches count toward placement.',
+
   remade:'Remade', matchSurrender:'The match ended by surrender.', unratedRemake:'Early remake: no ordinary awards or played totals. A proven leaver keeps the individual penalty.',
   overview:'Overview',matches:'Matches',players:'Players',friends:'Friends',profile:'Profile',stats:'Statistics',settings:'Settings',download:'Get the game',
   friendSearchHelp:'Friend nickname and four digits after #',handleTaken:'This nickname and tag are taken. Choose another four digits.',playerNotFound:'Player not found. Check the name and four-digit tag.',handleHelp:'Use 1–20 name characters, then # and exactly 4 digits. Both can be changed.',
   title:'Your game. In detail.',intro:'Match results, your progress, and the people you want to play with again.',login:'Connect your game',logout:'Sign out',refresh:'Refresh',retry:'Try again',loading:'Loading…',
   empty:'Nothing here yet',noMatches:'No saved matches yet. Finish a match on a server with saved progression. Local practice is not recorded.',unavailable:'The account service is unavailable. Please try again shortly.',private:'This page does not exist or is private.',loginNeeded:'Sign in to see your account and results.',createPair:'Get a code',
-  pairHelp:'Open “Profile → Connect website” in the game, enter this code and confirm your account. Only approve a code from your own browser.',awaiting:'Waiting for confirmation in the game',expired:'This code expired or was cancelled. Get a new one.',denied:'Sign-in was declined in the game.',cancel:'Cancel',pairingIntro:'Use your existing game account. The portal can manage devices, recovery codes, cosmetics, friends and profile settings. Your private key stays on your device.',newPlayer:'New player? Install the client and create a game profile on a server with saved progression.',
+  pairHelp:'Open “Profile → Player website” in the game, enter this code and confirm your account. Only approve a code from your own browser.',awaiting:'Waiting for confirmation in the game',expired:'This code expired or was cancelled. Get a new one.',denied:'Sign-in was declined in the game.',cancel:'Cancel',pairingIntro:'Use your existing game account. The portal can manage devices, recovery codes, cosmetics, friends and profile settings. Your private key stays on your device.',newPlayer:'New player? Install the client and create a game profile on a server with saved progression.',
   level:'Level',rating:'Rating',wins:'Wins',losses:'Losses',abandons:'Leaves / AFK',playerAbandoned:'Leaving or AFK was confirmed in this match.',winRate:'Win rate',ratedMatches:'Rated matches',newcomer:'Newcomer',latest:'Recent matches',allMatches:'Match history',victory:'Victory',defeat:'Defeat',interrupted:'Interrupted',abandoned:'Abandoned',rated:'Rated',unrated:'Unrated',all:'All',hero:'Class',period:'Period',days:'days',allTime:'All time',outcome:'Outcome',duration:'Duration',damage:'Hero damage',structures:'Structure damage',creeps:'Creep damage',taken:'Damage taken',minions:'Minion last hits',jungle:'Jungle last hits',towers:'Structures destroyed',finalLevel:'Match level',dmgMinute:'Hero damage / min',sample:'Matches in sample',smallSample:'Small sample: fewer than 5 matches. Results do not establish a reliable trend yet.',updating:'Statistics are updating',asOf:'As of',byClass:'By class',ratingHistory:'Rating changes',next:'Next',previous:'Back',open:'Open',search:'Find',searchHelp:'Exact nickname#1234 or a discoverable nickname',friendCode:'Your player tag',copy:'Copy',copied:'Copied',incoming:'Incoming',outgoing:'Sent',addFriend:'Add friend',accept:'Accept',reject:'Decline',remove:'Remove',online:'Online in client',playing:'Playing',offline:'Offline',unknown:'Unknown status',nickname:'Player tag',save:'Save',saved:'Saved',privacy:'Profile visibility',publicProfile:'Public profile card',publicStats:'Publish summary statistics',discoverable:'Find me by nickname',privacyHelp:'Your match history and friends remain private. An exact nickname#tag can be used to add you; partial-name discovery is separate. Game contacts can view basic profile statistics.',language:'Language',timezone:'Time zone',sessions:'Browser sessions',currentSession:'Current',revoke:'End session',revokeHelp:'To revoke other sessions, confirm sign-in through the game again within the last 10 minutes.',downloadsTitle:'Continue in the game',downloadsHelp:'Only published and verified builds appear here.',noRelease:'Public downloads have not been published yet.',noReward:'No rating award for the match result. Leaving/AFK penalties are separate.',historical:'Names and appearances are preserved as they were in this match.',bot:'Bot',disconnected:'Disconnected',team:'Team',loadError:'The action could not be completed. Refresh and try again.',conflict:'The data changed. Refresh before trying again.',rateLimited:'Too many requests. Please wait a moment.',freshLogin:'Confirm sign-in through the game again.',kdaHelp:'KDA = total kills plus assists / max(1, total deaths).',xp:'XP',ratedOne:'Rated',unratedOne:'Unrated',unratedCasual:'Casual PvP matches never change rating.',unratedBots:'Bots filled open seats, so this match is unrated.',unratedServer:'The server stopped before the match finished.',unratedNotCompleted:'The match did not finish normally.',unratedAbandoned:'The match ended because no active players remained. Proven leaving and AFK penalties still apply.',unratedCapped:'The match reached its time limit. No leaving or AFK penalties apply.',unratedOther:'The match ended abnormally and does not change rating.',newcomerProgress:'Newcomer · {n}/{total} rated matches',newcomerHelp:'The first {total} rated matches are played among newcomers; the rating is still calibrating.',leaderboard:'Leaderboard',leaderboardIntro:'The top players by rating. The table lists players with at least {total} rated matches.',yourPlace:'Your rank',leaderboardNewcomer:'You are in the newcomer bracket: {n}/{total} rated matches played. Your place appears after {total} matches.',leaderboardHidden:'You are hidden from the leaderboard (Settings → Visibility)',leaderboardEmpty:'Nobody has played {total} rated matches yet. Be the first!',rank:'Rank',player:'Player',winsLosses:'W / L',listedOnLeaderboard:'Show me on the leaderboard',listedHelp:'Your nickname and rating are already visible to opponents in match reports; this switch only hides your row in the leaderboard.',
   account:'Player account',contacts:'Contact',public:'Public profile',limitedStats:'This player has not published their statistics.',
 };
 const zh: typeof ru = {
+  ladderUnlisted: '你的个人资料已从排行榜隐藏。',
+  ladderPair: '获取连接码并在游戏个人资料中确认。请勿与他人分享连接码。',
+  ladderSignIn: '登录即可查看本赛季前 100 名玩家和你的排名。',
+  ladderUnavailable: '此地区的排行榜暂不可用。你可以在游戏中查看自己的评分。',
+  ladderPlacement: '只有排位赛计入定位赛进度。',
+
   remade:'重新比赛', matchSurrender:'队伍投降，比赛结束。', unratedRemake:'提前重新比赛：不计常规奖励或场次。已确认离开的玩家仍承受个人处罚。',
   abandons:'离开对局 / 挂机', playerAbandoned:'本局已确认离开或挂机。', unratedAbandoned:'对局因没有活跃玩家而结束。已确认的离开或挂机仍会受罚。', unratedCapped:'对局已达到时间上限，不会处罚离开或挂机。',
 
@@ -80,7 +98,7 @@ const zh: typeof ru = {
   "private": "页面不存在或无权访问。",
   "loginNeeded": "登录后查看账号和比赛结果。",
   "createPair": "获取连接码",
-  "pairHelp": "在游戏中打开“个人资料 → 连接网站”，输入此连接码并确认账号。只批准来自你自己浏览器的连接码。",
+  "pairHelp": "在游戏中打开“个人资料 → 玩家网站”，输入此连接码并确认账号。只批准来自你自己浏览器的连接码。",
   "awaiting": "等待在游戏中确认",
   "expired": "连接码已过期或取消，请获取新码。",
   "denied": "已在游戏中拒绝登录。",
