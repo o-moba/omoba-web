@@ -1,4 +1,5 @@
 'use client';
+import { FeedbackLink } from './feedback-link';
 import { Trailer } from './trailer';
 import { practice } from './browser-hint';
 import Link from 'next/link';
@@ -44,7 +45,7 @@ function Capture({ file, alt, title }: { file: string; alt: string; title: strin
  * catalog with SHA-256 and size, and the age sign comes from the market's legal table.
  * Legal documents, support and community links are in the page footer.
  */
-export function GuestHome({ home, loginHref, signInLabel }: { home: GuestHomeData; loginHref: string; signInLabel: string }) {
+export function GuestHome({ home, loginHref, signInLabel, feedback }: { feedback: boolean; home: GuestHomeData; loginHref: string; signInLabel: string }) {
   const { t, locale } = useLocale();
   const { features, legal } = useMarket();
   const w = dictionaries[locale];
@@ -60,6 +61,7 @@ export function GuestHome({ home, loginHref, signInLabel }: { home: GuestHomeDat
           <a className="button" href="#trailer">{practice[locale].trailer}</a>
           <a className="button" href="#screenshots">{t('Screenshots')}</a>
           <a className="button" href="#download">{t('Download the game')} ↓</a>
+          {feedback && <FeedbackLink className="button"/>}
           <Link className="button" href={loginHref}>{signInLabel} →</Link>
         </div>
         <p className="landing-badges">

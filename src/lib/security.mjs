@@ -153,6 +153,7 @@ export function safeEqual(a, b) {
  * @param {readonly string[]} [providers]
  */
 export function allowedPath(path, method, features = marketFeatures(process.env), providers = paymentProviders(marketName(process.env), features)) {
+  if (path === 'feedback') return method === 'POST';
   if (path === "me/face-submissions") return features.ekza && (method === "GET" || method === "POST");
   if (/^me\/ekza-library(?:\/|$)/.test(path) && !features.ekza) return false;
   if ((/^me\/supporter(?:\/|$)/.test(path) || path === 'supporters') && !features.supporter) return false;
@@ -228,6 +229,6 @@ export function expireCookie(jar, name, secure) {
 /** Read the player's season and the ladder with a game-approved web session. */
 export function leaderboardAccess(path, method) {
   if (method === 'GET') return path === 'me' || path === 'leaderboard' || path === 'csrf';
-  return method === 'POST' && ['auth/pairings', 'auth/pairings/status',
+  return method === 'POST' && ['feedback', 'auth/pairings', 'auth/pairings/status',
     'auth/pairings/complete', 'auth/pairings/cancel', 'auth/logout'].includes(path);
 }

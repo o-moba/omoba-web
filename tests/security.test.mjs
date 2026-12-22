@@ -91,3 +91,11 @@ test('international leaderboard accepts only game pairing and read-only standing
   for (const path of ['auth/pairings/approve','auth/pairings/lookup','auth/register','me/supporter','me/settings','me/devices'])
     for (const method of ['POST','PATCH','DELETE','GET']) assert.ok(!leaderboardAccess(path,method));
 });
+
+test('guest feedback permits only the exact write endpoint, including the leaderboard deployment', () => {
+  for (const check of [allowedPath, leaderboardAccess]) {
+    assert.equal(check('feedback', 'POST'), true);
+    for (const verb of ['GET', 'PATCH', 'DELETE']) assert.equal(check('feedback', verb), false);
+    assert.equal(check('feedback/admin', 'POST'), false);
+  }
+});
