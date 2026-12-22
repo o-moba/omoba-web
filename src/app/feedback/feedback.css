@@ -1,0 +1,35 @@
+.feedback-page {
+  max-width: 610px;
+  margin: auto;
+  padding: 16px 14px 40px;
+}
+.feedback-page > header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 20px; }
+.feedback-page header .omoba-brand > img { width: 46px; height: 46px; }
+.feedback-panel {
+  background: linear-gradient(150deg, #162b47, var(--omoba-surface) 45%);
+  border: 1px solid var(--omoba-line);
+  border-radius: 20px;
+  padding: clamp(16px, 4vw, 32px);
+}
+.feedback-panel h1 { font: 700 clamp(28px, 6vw, 40px)/1.12 var(--omoba-display); margin: 0 0 24px; }
+.feedback-panel fieldset, .feedback-panel legend { min-width: 0; border: none; margin: 0; padding: 0; }
+.feedback-topics { display: grid; grid-template-columns: repeat(4, 1fr); gap: 7px; margin-top: 8px; }
+.feedback-topics button, .feedback-panel select, .feedback-panel textarea {
+  background: var(--omoba-void);
+  color: var(--omoba-silver);
+  border: 1px solid var(--omoba-line);
+  border-radius: 10px;
+  font: inherit;
+  min-height: 44px;
+  padding: 8px;
+}
+.feedback-topics button[aria-pressed="true"] { color: var(--omoba-crystal); border-color: currentColor; background: #103346; }
+.feedback-panel label { display: block; margin: 18px 0 8px; }
+.feedback-panel label span { float: right; color: var(--omoba-muted); font-size: 13px; }
+.feedback-panel select, .feedback-panel textarea { width: 100%; font-size: 16px; display: block; padding: 11px; }
+.feedback-panel textarea { resize: vertical; }
+.feedback-panel p { font-size: 14px; color: #b7c7db; margin: 16px 0; }
+.feedback-panel p a { color: var(--omoba-crystal); }
+.feedback-panel p[role="alert"] { color: var(--omoba-error); }
+.feedback-panel .button { width: 100%; min-height: 48px; }
+@media (max-width: 490px) { .feedback-topics { grid-template-columns: repeat(2, 1fr); } }

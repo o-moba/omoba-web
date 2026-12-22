@@ -1,5 +1,6 @@
 'use client';
 
+import { FeedbackLink } from './feedback-link';
 import { practice, touchControls } from './browser-hint';
 import Link from 'next/link';
 import { useEffect, useRef, useState } from 'react';
@@ -112,6 +113,6 @@ export function BrowserPlay({displayName, socialName, accountDisabled, accountUn
         </aside>
       </div>
     </main>
-    <footer className="play-footer"><a href={siteUrl}>{w.about} ↗</a><span>OMOBA · {new Date().getFullYear()}</span><LegalLinks/></footer>
+    <footer className="play-footer"><a href={siteUrl}>{w.about} ↗</a><span>OMOBA · {new Date().getFullYear()}</span>{!accountDisabled && <FeedbackLink/>}<LegalLinks/></footer>
   </div>;
 }

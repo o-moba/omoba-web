@@ -22,6 +22,7 @@ async function handle(request: NextRequest, context: { params: Promise<{path:str
   // Routes of a feature or payment provider this market does not serve (Ekza library,
   // Supporter, Solana or YooKassa, VK ID) are 404.
   if (config.leaderboardOnly && !leaderboardAccess(path, request.method)) return fail('not_found', 404);
+  if (path === 'feedback' && (marketName() === 'cn' || request.nextUrl.search)) return fail('not_found', 404);
   const ticket = request.cookies.get(cookieNames(config.secure).social)?.value;
   const regionalTicket = marketName() === 'global' && /^[a-f0-9]{64}$/.test(ticket || '')
     && request.method === 'POST' && /^auth\/social\/(?:attach|ticket|enrollment)$/.test(path);
@@ -62,14 +63,14 @@ async function handle(request: NextRequest, context: { params: Promise<{path:str
     if (!body || Array.isArray(body) || typeof body !== 'object') return fail('invalid_json',400);
     // Preserve duplicate fields and numeric spellings for the authoritative
     // Rust parser; normalizing here would silently accept an invalid document.
-    if (path === 'me/face-submissions' || path === 'me/supporter/recognition' || path === CHECKOUT_PATH || /^me\/class-builds(?:\/[0-9a-f]{64})?$/.test(path)) rawStrictBody=raw;
+    if (path === 'feedback' || path === 'me/face-submissions' || path === 'me/supporter/recognition' || path === CHECKOUT_PATH || /^me\/class-builds(?:\/[0-9a-f]{64})?$/.test(path)) rawStrictBody=raw;
   }
   const token = jar.get(names.session)?.value;
   // Ingress key (non-loopback API only) and the player's X-Real-IP from the portal's own ingress.
   const headers = accountUpstreamHeaders(request.headers);
   if (!headers) return fail('trusted_ingress_required',503);
   headers['Content-Type']='application/json';
-  if (token) headers.Authorization='Bearer '+token;
+  if (token && path !== 'feedback') headers.Authorization='Bearer '+token;
   const operation = request.headers.get('idempotency-key');
   if (operation && /^[A-Za-z0-9_-]{16,128}$/.test(operation)) headers['Idempotency-Key']=operation;
   // A YooKassa payment: the Idempotency-Key is the BFF's, one per attempt, kept in an
